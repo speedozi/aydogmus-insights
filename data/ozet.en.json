@@ -1,0 +1,92 @@
+{
+  "id": "w202612120315",
+  "createdAt": "2026-12-12T03:15:00+03:00",
+  "researchDate": "2026-12-12",
+  "dataCutoff": "12 December 2026, 02:50 Istanbul time (US markets: 11 December close; gold, FX and Bitcoin: 12 December 02:49)",
+  "summary": "US stocks closed mixed on Friday, 11 December: S&P 500 +0.28% to 7,066, Nasdaq +1.09%, Dow −0.31%. Broadcom (6–9%) and Micron (+6.6%) led the rebound; Nvidia hit a new 52-week low of $123.88 intraday before closing at $127.53. The S&P 500 ended the week down 3.2%, and the VIX eased from 26.23 to 23.25. Brent fell 6.3% to $84.5 (its lowest since August) on hopes of easing tension with Iran, while the 10-year yield slipped to 4.88–4.90% and the dollar index to 105.5; gold rose 1.15% to $3,726 an ounce (6,125 TL per gram) and Bitcoin was flat near $46,900. In Japan the 10-year bond yield dropped to a 7-month low of 2.54%, the Nikkei fell about 3.8% and USD/JPY stood at 161.3; the BoJ is expected to raise its rate to 1.50% on 18 December. The candidate list is unchanged from the previous analysis; XOM's growth score fell from 2.5 to 2 after the oil drop, and NVDA's and MU's data scores rose on current prices. In the latest market risk reading (11 December) the VIX/VIX3M ratio had inverted to 1.015 while the high-yield credit spread stayed calm at 3.60 points; Friday's VIX drop to 23.25 suggests the ratio may be back below 1. Key events this week: Oracle results after the close on 14 December, Micron on 17 December, and the BoE, ECB and BoJ decisions on 17–18 December.",
+  "disclaimer": "This analysis is for research and decision support and is not personal investment advice. Labels are the tool's research classes. Analyst price targets are not return forecasts. Past performance does not guarantee future results. Investments can lose value.",
+  "candidates": [
+    {"kind": "stock", "symbol": "AVGO", "name": "Broadcom", "scores": {"temel": 4.5, "buyume": 5, "kalite": 4.5, "degerleme": 3.5, "analist": 4.5, "risk": 2, "veri": 3.5}, "why": "Rose more than 6% in the morning of 11 December after strong Q4 FY26 results. Trailing 12-month revenue $89.1bn (+48.7%), EPS $7.83 (+100%)."},
+    {"kind": "stock", "symbol": "NVDA", "name": "NVIDIA", "scores": {"temel": 4.5, "buyume": 5, "kalite": 2.5, "degerleme": 4.5, "analist": 3.5, "risk": 1, "veri": 4}, "why": "After falling 5.5% to $125.57 on 10 December, closed 11 December up 1.56% at $127.53, with a new 52-week intraday low of $123.88. Trailing 12-month revenue $361.8bn (+93%)."},
+    {"kind": "stock", "symbol": "MU", "name": "Micron", "scores": {"temel": 4.5, "buyume": 5, "kalite": 4, "degerleme": 3, "analist": 4, "risk": 1.5, "veri": 3.5}, "why": "Closed 11 December up 6.62% at $756.75; reports Q1 FY27 results after the close on 17 December, with gross margin guided at about 86.25%."},
+    {"kind": "stock", "symbol": "MSFT", "name": "Microsoft", "scores": {"temel": 4.5, "buyume": 4, "kalite": 5, "degerleme": 4, "analist": 4.5, "risk": 3, "veri": 3}, "why": "Fell to about $454 intraday on 9 December and lost more than $100bn in market value in the 10 December sell-off. Trailing 12-month revenue $346.5bn (+17.9%), EPS $19.15 (+36%)."},
+    {"kind": "stock", "symbol": "GOOGL", "name": "Alphabet", "scores": {"temel": 4.5, "buyume": 4, "kalite": 4.5, "degerleme": 4, "analist": 4.5, "risk": 3, "veri": 2.5}, "why": "Lost more than $100bn in market value on 10 December; JPMorgan named Alphabet among its top internet picks for 2027. Trailing 12-month EPS $19.12 (+88.8%)."},
+    {"kind": "stock", "symbol": "AMZN", "name": "Amazon", "scores": {"temel": 4, "buyume": 4, "kalite": 4, "degerleme": 3, "analist": 4.5, "risk": 3, "veri": 2.5}, "why": "Among JPMorgan's 2027 picks; AWS focused on AI agents at re:Invent. Average target of 62 analysts: $326."},
+    {"kind": "stock", "symbol": "LLY", "name": "Eli Lilly", "scores": {"temel": 4.5, "buyume": 5, "kalite": 5, "degerleme": 2, "analist": 3.5, "risk": 3.5, "veri": 2.5}, "why": "Trailing 12-month revenue $86.5bn (+45.5%), EPS $30.81 (+50.7%); trading near its 52-week high. UBS raised its target to $1,720."},
+    {"kind": "stock", "symbol": "JPM", "name": "JPMorgan Chase", "scores": {"temel": 4, "buyume": 3, "kalite": 4, "degerleme": 3.5, "analist": 3.5, "risk": 3.5, "veri": 2}, "why": "Forward P/E 12.9, dividend yield 2.0%; high rates support net interest income."},
+    {"kind": "stock", "symbol": "XOM", "name": "ExxonMobil", "scores": {"temel": 3.5, "buyume": 2, "kalite": 3.5, "degerleme": 3.5, "analist": 3.5, "risk": 3, "veri": 2}, "why": "Brent fell 6.3% to $84.5 on 11 December. The company targets about 5m barrels a day of output and $20bn of buybacks in 2027."},
+    {"kind": "stock", "symbol": "COST", "name": "Costco", "scores": {"temel": 4, "buyume": 3, "kalite": 5, "degerleme": 1.5, "analist": 3, "risk": 4, "veri": 2.5}, "why": "Q1 FY27 results beat expectations; comparable sales excluding gasoline and FX +7.7%. Very expensive at a forward P/E of 48.5."},
+    {"kind": "stock", "symbol": "PG", "name": "Procter & Gamble", "scores": {"temel": 3.5, "buyume": 2, "kalite": 4.5, "degerleme": 2.5, "analist": 3.5, "risk": 4.5, "veri": 2}, "why": "Announced up to $10bn of productivity savings for 2027–2030 at its investor day; defensive cash flow."},
+    {"kind": "stock", "symbol": "ECHO", "name": "EchoStar", "scores": {"temel": 2, "buyume": 1.5, "kalite": 1.5, "degerleme": null, "analist": 4, "risk": 1.5, "veri": 1.5}, "why": "Closed 11 December at $94.14; subsidiary Hughes Satellite Systems filed for Chapter 11 in August. Data is incomplete."},
+    {"kind": "ETF", "symbol": "VOO", "name": "Vanguard S&P 500 ETF", "scores": {"temel": 4.5, "buyume": 3.5, "kalite": 5, "degerleme": 3, "analist": null, "risk": 4, "veri": 4}, "why": "Very low cost (0.03%) and broad diversification; the S&P 500 is about 10% below its peak."},
+    {"kind": "ETF", "symbol": "SGOV", "name": "iShares 0-3 Month Treasury Bond ETF", "scores": {"temel": 5, "buyume": 1, "kalite": 5, "degerleme": 4, "analist": null, "risk": 5, "veri": 3}, "why": "The Fed's signal of two more hikes in 2027 keeps short-term yields high; very low price risk."},
+    {"kind": "ETF", "symbol": "GLDM", "name": "SPDR Gold MiniShares", "scores": {"temel": 3.5, "buyume": 2, "kalite": 4.5, "degerleme": 3.5, "analist": null, "risk": 3, "veri": 2.5}, "why": "One of the cheapest physical gold funds (0.10%); gold rebounded 1.15% on 11 December and central bank reserves are rising."},
+    {"kind": "ETF", "symbol": "IAU", "name": "iShares Gold Trust", "scores": {"temel": 3.5, "buyume": 2, "kalite": 4.5, "degerleme": 3, "analist": null, "risk": 3, "veri": 2}, "why": "Deeper liquidity and tighter spreads; costs 2.5 times as much as GLDM."},
+    {"kind": "ETF", "symbol": "SMH", "name": "VanEck Semiconductor ETF", "scores": {"temel": 4, "buyume": 4.5, "kalite": 4, "degerleme": 3.5, "analist": null, "risk": 1.5, "veri": 2.5}, "why": "Broadcom and Micron rebounded on 11 December and forward multiples are low; Nvidia weight is 18%."},
+    {"kind": "ETF", "symbol": "SOXQ", "name": "Invesco PHLX Semiconductor ETF", "scores": {"temel": 4, "buyume": 4.5, "kalite": 4, "degerleme": 3.5, "analist": null, "risk": 1.5, "veri": 2.5}, "why": "Cheaper than SMH (0.19%) with more balanced weights; about 37% below its peak."},
+    {"kind": "ETF", "symbol": "XLV", "name": "Health Care Select Sector SPDR", "scores": {"temel": 4, "buyume": 3.5, "kalite": 4.5, "degerleme": 3, "analist": null, "risk": 4, "veri": 2.5}, "why": "Defensive growth with low correlation to tech sell-offs; 1-year return 20.6%."},
+    {"kind": "ETF", "symbol": "XLF", "name": "Financial Select Sector SPDR", "scores": {"temel": 4, "buyume": 3, "kalite": 4, "degerleme": 3.5, "analist": null, "risk": 3, "veri": 2}, "why": "High rates and reasonable valuations; market sell-offs have weighed on the sector."},
+    {"kind": "ETF", "symbol": "IBIT", "name": "iShares Bitcoin Trust", "scores": {"temel": 2.5, "buyume": 2, "kalite": 3.5, "degerleme": 3, "analist": null, "risk": 1, "veri": 3}, "why": "Spot Bitcoin ETFs took in a net $768m on 7–10 December; Bitcoin is 63% below its peak and very volatile."}
+  ],
+  "agenda": {
+    "asOf": "12 December 2026, 03:15 Istanbul time",
+    "todayISO": "2026-12-12",
+    "tzNote": "Times are Istanbul time (UTC+3). In US winter time, US data comes out at US Eastern time + 8 hours (early November to mid-March); in summer time, + 7.",
+    "expectations": [
+      {"title": "Market mood", "text": "On Friday the S&P 500 rose 0.28% to 7,066 and the Nasdaq 1.09%, while the Dow fell 0.31%; chipmakers (Broadcom, Micron) rebounded and the VIX eased to 23.25. For the week the S&P fell 3.2%, its worst week since mid-November."},
+      {"title": "Theme of the week: testing AI financing", "text": "Oracle after Monday's close (company guidance: EPS $1.85–1.93, revenue growth 30–34%), the end of a lock-up on about 303m Anthropic shares on Tuesday, and Micron after Thursday's close (gross margin guidance about 86.25%) will test AI infrastructure demand and its financing."},
+      {"title": "Central bank week", "text": "The Fed raised rates to 4.00–4.25% on 9 December and signalled two hikes in 2027; according to Waller, a January hike is about 75% priced. The BoE (a hike about 90% priced) and the ECB (rate 2.5%) decide on 17 December, and the BoJ (1.25% → consensus 1.50%) on 18 December."},
+      {"title": "Oil and gold", "text": "Brent fell 6.3% on Friday to $84.5, its lowest since August, on hopes of easing tension with Iran; gold rose 1.15% to $3,726 an ounce, or 6,125 TL per gram."},
+      {"title": "Turkey", "text": "The Turkish central bank held its policy rate at 36% on 10 December; the next MPC meeting is on 21 January 2027. USD/TRY 51.15, EUR/TRY 55.33 (12 December 02:49)."}
+    ],
+    "week": {
+      "label": "14–18 December",
+      "days": [
+        {"iso": "2026-12-14", "label": "Mon 14 Dec", "items": [
+          {"time": "Time not confirmed", "event": "India November CPI", "short": "India CPI", "detail": "Consensus 6.30%, previous 6.09%.", "why": "Inflation path after the RBI's 50 bp hike.", "imp": "düşük"},
+          {"time": "After US close", "event": "Oracle Q2 FY27 results", "short": "Oracle results", "detail": "Company guidance: revenue growth 30–34%, adjusted EPS $1.85–1.93. Order backlog $664bn, about half tied to OpenAI.", "why": "First big test of worries about AI cloud and data centre financing.", "imp": "yüksek"}
+        ]},
+        {"iso": "2026-12-15", "label": "Tue 15 Dec", "items": [
+          {"time": "16:30", "event": "US November PPI and Empire State manufacturing index", "short": "US PPI", "detail": "October PPI 6.5% year on year; November consensus not available (time estimated).", "why": "Pipeline inflation and expectations for a January Fed hike.", "imp": "orta"},
+          {"time": "During the day", "event": "End of the lock-up on Anthropic shares", "short": "Anthropic lock-up ends", "detail": "About 303m shares (about 21% of the float) become sellable.", "why": "A test for AI valuations and risk appetite.", "imp": "orta"}
+        ]},
+        {"iso": "2026-12-16", "label": "Wed 16 Dec", "items": [
+          {"time": "11:30", "event": "Sweden Riksbank rate decision", "short": "Riksbank decision", "detail": "Rate 2% (raised on 4 November).", "why": "Simultaneous tightening in Europe.", "imp": "düşük"},
+          {"time": "16:30", "event": "US November retail sales", "short": "US retail sales", "detail": "Consensus not available (time estimated).", "why": "Strength of consumer demand before the oil drop.", "imp": "orta"},
+          {"time": "17:15", "event": "US November industrial production and capacity utilisation", "short": "US industrial output", "detail": "Consensus not available.", "why": "Growth momentum.", "imp": "düşük"},
+          {"time": "After US close", "event": "Lennar results", "short": "Lennar results", "detail": "(estimated) EPS forecast $1.45, revenue $8.74bn.", "why": "Housing under high rates.", "imp": "düşük"}
+        ]},
+        {"iso": "2026-12-17", "label": "Thu 17 Dec", "items": [
+          {"time": "15:00", "event": "Bank of England rate decision", "short": "BoE decision", "detail": "Rate 4%; a hike is about 90% priced.", "why": "Global synchronised tightening, the dollar and gold.", "imp": "orta"},
+          {"time": "16:15", "event": "ECB rate decision", "short": "ECB decision", "detail": "Rate 2.5% (unchanged on 29 October).", "why": "The euro, the dollar and global rates; EUR/TRY.", "imp": "orta"},
+          {"time": "16:30", "event": "US jobless claims, housing starts, Philly Fed", "short": "US data", "detail": "Consensus not available.", "why": "Labour market resilience and Fed expectations.", "imp": "orta"},
+          {"time": "After US close", "event": "Micron Q1 FY27 results", "short": "Micron results", "detail": "Gross margin guidance about 86.25% (previous quarter 87%); about $1bn of one-off costs may cloud the reading.", "why": "The clearest gauge of the memory cycle and AI demand.", "imp": "yüksek"},
+          {"time": "Before US open / after US close", "event": "Accenture, Nike, Cintas, Paychex results", "short": "Accenture, Nike results", "detail": "(estimated) EPS forecasts: Accenture $3.95, Nike $0.39, Cintas $1.37, Paychex $1.28.", "why": "Corporate AI spending (Accenture) and consumer demand (Nike).", "imp": "orta"}
+        ]},
+        {"iso": "2026-12-18", "label": "Fri 18 Dec", "items": [
+          {"time": "02:30", "event": "Japan November national core CPI", "short": "Japan CPI", "detail": "Consensus 2.6%, previous 2.2%.", "why": "Last inflation reading hours before the BoJ decision.", "imp": "orta"},
+          {"time": "06:00 (estimated)", "event": "BoJ rate decision and policy statement", "short": "BoJ decision", "detail": "Rate 1.25%; consensus 1.50%.", "why": "Critical for the yen carry trade, US yields and risk assets.", "imp": "yüksek"},
+          {"time": "18:00", "event": "US Michigan consumer sentiment (final)", "short": "Michigan sentiment", "detail": "Consensus not available.", "why": "Consumer inflation expectations.", "imp": "düşük"},
+          {"time": "Time not confirmed", "event": "Carnival results", "short": "Carnival results", "detail": "(estimated) EPS forecast $0.23.", "why": "Effect of the oil drop on travel companies.", "imp": "düşük"}
+        ]}
+      ]
+    },
+    "horizon": [
+      {"time": "23 December 16:30 (estimated)", "event": "US Q3 GDP third estimate, November personal income/PCE and durable goods", "detail": "Consensus not available.", "why": "The Fed's preferred inflation gauge.", "imp": "yüksek"},
+      {"time": "25 December", "event": "US Christmas holiday (markets closed)", "detail": "", "why": "Thin year-end liquidity.", "imp": "düşük"},
+      {"time": "30 December 22:00", "event": "Minutes of the 8–9 December FOMC meeting", "detail": "", "why": "Clues on the 2027 hiking path.", "imp": "orta"},
+      {"time": "21 January 2027, 14:00", "event": "Turkish central bank rate decision", "detail": "Policy rate 36% (held on 10 December).", "why": "TL assets and banks.", "imp": "yüksek"}
+    ],
+    "notes": "Consensus figures for US data could not be read; times are based on the New York Fed calendar and are provisional. The BoJ decision time is not confirmed.",
+    "sources": [
+      {"title": "Yahoo Finance: Stock market live blog (11 December 2026)", "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-11-dow-sp-500-nasdaq-091820304.html", "date": "2026-12-11"},
+      {"title": "24/7 Wall St: Oracle ahead of earnings", "url": "https://247wallst.com/investing/2026/12/11/oracle-stock-is-down-61-before-earnings-buy-the-dip/", "date": "2026-12-11"},
+      {"title": "FinanceCalendar: Central bank calendar", "url": "https://www.financecalendar.com/events/category/central-banks-monetary-policy/day/2026-12-14/", "date": "2026-12-11"},
+      {"title": "Trading Economics: Brent crude", "url": "https://tradingeconomics.com/commodity/brent-crude-oil", "date": "2026-12-11"},
+      {"title": "BloombergHT: USD/TRY", "url": "https://www.bloomberght.com/doviz/dolar", "date": "2026-12-12"},
+      {"title": "New York Fed: Economic indicators calendar (December 2026)", "url": "https://www.newyorkfed.org/research/calendars/i-dec26.html", "date": "2026-10-26"},
+      {"title": "Motley Fool: Micron reports on 17 December", "url": "https://fool.com/investing/2026/12/04/micron-reports-dec-17-the-memory-cycle-number-to-watch", "date": "2026-12-04"},
+      {"title": "Trading Economics: BoJ interest rate", "url": "https://tradingeconomics.com/japan/interest-rate", "date": "2026-12-11"}
+    ]
+  }
+}

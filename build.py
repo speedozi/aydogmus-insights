@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build index.html from src/template.html + data/ozet.json + data/risk.json.
+"""Build index.html from src/template.html and the Turkish + English data files:
+data/ozet.json, data/ozet.en.json, data/risk.json, data/risk.en.json.
 
 Checks the data before publishing:
   * both files parse and have the fields the page needs;
@@ -17,6 +18,8 @@ OUT = ROOT / "index.html"
 PRIVATE_PATTERNS = [
     r"portf[oö]y", r"stop seviye", r"\bstop\b", r"alış(ın|ı|lar)", r"ortalama maliyet(iniz)?\b(?!i)",
     r"pozisyon(unuz|larınız|lar)", r"holdings", r"kullanıcının",
+    # English
+    r"portfolio", r"stop[- ]loss", r"your (position|holding|cost)", r"purchase price", r"average cost", r"the user",
 ]
 PRIVATE_RE = re.compile("|".join(PRIVATE_PATTERNS), re.IGNORECASE)
 
@@ -88,29 +91,50 @@ def strings(x, path=""):
             yield from strings(v, f"{path}[{i}]")
 
 
+def load(name):
+    return json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
+
+
+def risk_list(x):
+    x = x if isinstance(x, list) else [x]
+    x.sort(key=lambda r: str(r.get("createdAt", "")), reverse=True)
+    return clean_risk(x)
+
+
 def main():
     errors = []
-    ozet = json.loads((ROOT / "data" / "ozet.json").read_text(encoding="utf-8"))
-    risk = json.loads((ROOT / "data" / "risk.json").read_text(encoding="utf-8"))
-    if not isinstance(risk, list):
-        risk = [risk]
-    risk.sort(key=lambda r: str(r.get("createdAt", "")), reverse=True)
+    oz = {"tr": clean_ozet(load("ozet.json")), "en": clean_ozet(load("ozet.en.json"))}
+    rk = {"tr": risk_list(load("risk.json")), "en": risk_list(load("risk.en.json"))}
 
-    ozet, risk = clean_ozet(ozet), clean_risk(risk)
+    for lg in ("tr", "en"):
+        o, r = oz[lg], rk[lg]
+        for k in ("summary", "candidates", "researchDate"):
+            if not o.get(k):
+                errors.append(f"ozet ({lg}): '{k}' eksik")
+        if not r or not r[0].get("indicators"):
+            errors.append(f"risk ({lg}): en az bir ölçüm ve 'indicators' gerekli")
+        for c in o.get("candidates", []):
+            if not c.get("symbol") or not isinstance(c.get("scores"), dict):
+                errors.append(f"aday eksik ({lg}): {c}")
+        for path, s in list(strings(o, f"ozet.{lg}")) + list(strings(r, f"risk.{lg}")):
+            m = PRIVATE_RE.search(s)
+            if m:
+                errors.append(f"Gizli içerik şüphesi ({m.group(0)!r}) → {path}: {s[:120]}")
 
-    for k in ("summary", "candidates", "researchDate"):
-        if not ozet.get(k):
-            errors.append(f"ozet.json: '{k}' eksik")
-    if not risk or not risk[0].get("indicators"):
-        errors.append("risk.json: en az bir ölçüm ve 'indicators' gerekli")
-    for c in ozet.get("candidates", []):
-        if not c.get("symbol") or not isinstance(c.get("scores"), dict):
-            errors.append(f"aday eksik: {c}")
-
-    for path, s in list(strings(ozet, "ozet")) + list(strings(risk, "risk")):
-        m = PRIVATE_RE.search(s)
-        if m:
-            errors.append(f"Gizli içerik şüphesi ({m.group(0)!r}) → {path}: {s[:120]}")
+    # The two languages must describe the same data.
+    if oz["tr"].get("id") != oz["en"].get("id"):
+        errors.append(f"ozet id farklı: tr {oz['tr'].get('id')} / en {oz['en'].get('id')}")
+    sc = lambda o: [(c.get("symbol"), json.dumps(c.get("scores"), sort_keys=True)) for c in o.get("candidates", [])]
+    if sc(oz["tr"]) != sc(oz["en"]):
+        errors.append("TR ve EN aday listeleri veya puanları farklı")
+    if [r.get("id") for r in rk["tr"]] != [r.get("id") for r in rk["en"]]:
+        errors.append("TR ve EN risk ölçüm listeleri farklı")
+    else:
+        for a, b in zip(rk["tr"], rk["en"]):
+            va = {k: (v.get("value"), v.get("prev")) for k, v in a["indicators"].items()}
+            vb = {k: (v.get("value"), v.get("prev")) for k, v in b["indicators"].items()}
+            if va != vb:
+                errors.append(f"Risk {a.get('id')}: TR ve EN gösterge değerleri farklı")
 
     if errors:
         print("YAYIN DURDURULDU:\n - " + "\n - ".join(errors), file=sys.stderr)
@@ -121,13 +145,16 @@ def main():
 
     built = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     html = TEMPLATE.read_text(encoding="utf-8")
-    for token in ("__OZET_JSON__", "__RISK_JSON__", "__BUILT_AT__"):
+    tokens = {"__OZET_JSON__": embed(oz["tr"]), "__OZET_EN_JSON__": embed(oz["en"]),
+              "__RISK_JSON__": embed(rk["tr"]), "__RISK_EN_JSON__": embed(rk["en"]), "__BUILT_AT__": built}
+    for token in tokens:
         if html.count(token) != 1:
             print(f"Şablonda {token} tam bir kez bulunmalı", file=sys.stderr)
             sys.exit(1)
-    html = html.replace("__OZET_JSON__", embed(ozet)).replace("__RISK_JSON__", embed(risk)).replace("__BUILT_AT__", built)
+    for token, val in tokens.items():
+        html = html.replace(token, val)
     OUT.write_text(html, encoding="utf-8")
-    print(f"index.html yazıldı ({len(html):,} bayt): özet {ozet.get('researchDate')}, risk {risk[0].get('asOf')}, {len(ozet['candidates'])} aday")
+    print(f"index.html yazıldı ({len(html):,} bayt): özet {oz['tr'].get('researchDate')}, risk {rk['tr'][0].get('asOf')}, {len(oz['tr']['candidates'])} aday, TR+EN")
 
 
 if __name__ == "__main__":

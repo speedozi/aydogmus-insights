@@ -126,53 +126,135 @@ ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 details summary{cursor:pointer;font-weight:600}
 .foot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;max-width:95ch}
 .disc{background:var(--takip-bg);border:1px solid color-mix(in srgb,var(--takip) 40%,transparent);border-radius:8px;padding:10px 14px;font-size:13px}
+.site .right{display:flex;align-items:center;gap:14px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{border:0;background:var(--surface);color:var(--muted);font:inherit;font-family:var(--f-mono);font-size:12px;font-weight:500;padding:4px 10px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav class="site" aria-label="Site">
-    <a href="/">← aydogmus.org</a>
-    <span class="muted mono" style="font-size:12px" id="built"></span>
+    <a href="/" data-i18n="home">← aydogmus.org</a>
+    <div class="right">
+      <span class="muted mono" style="font-size:12px" id="built"></span>
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </nav>
 
   <header class="top">
     <div class="brand">
-      <span class="eyebrow">Araştırma notları · ABD piyasaları</span>
-      <h1>Piyasa Notları</h1>
-      <span class="sub">Makro, sektör, hisse ve ETF taramasının günlük özeti ile ABD hisse piyasası için risk ölçümü. Claude ile web kaynaklarından derlenir ve hafta içi her sabah güncellenir.</span>
+      <span class="eyebrow" data-i18n="eyebrow"></span>
+      <h1 data-i18n="title"></h1>
+      <span class="sub" data-i18n="sub"></span>
     </div>
   </header>
 
-  <p class="disc"><b>Yatırım tavsiyesi değildir.</b> Bu sayfa kişisel araştırma notlarıdır; kimsenin finansal durumu dikkate alınmadan hazırlanır. Etiketler (AL adayı, TAKİP ET, STAR adayı, YETERSİZ VERİ) aracın kendi araştırma sınıflarıdır, alım-satım önerisi değildir. Veriler hatalı veya eski olabilir; kaynaklarını kontrol edin.</p>
+  <p class="disc" data-i18n-html="disc"></p>
 
-  <section class="status" aria-label="Veri durumu">
-    <div class="kv"><span class="eyebrow">Araştırma tarihi</span><b id="stDate">—</b></div>
-    <div class="kv"><span class="eyebrow">Veri kapsamı</span><b id="stCut">—</b></div>
-    <div class="kv"><span class="eyebrow">Risk ölçümü</span><b id="stRisk">—</b></div>
+  <section class="status" aria-label="Status">
+    <div class="kv"><span class="eyebrow" data-i18n="stDate"></span><b id="stDate">—</b></div>
+    <div class="kv"><span class="eyebrow" data-i18n="stCut"></span><b id="stCut">—</b></div>
+    <div class="kv"><span class="eyebrow" data-i18n="stRisk"></span><b id="stRisk">—</b></div>
   </section>
 
   <nav class="tabs" role="tablist" id="tabs">
-    <button class="tab" role="tab" data-k="ozet">Özet</button>
-    <button class="tab" role="tab" data-k="risk">Piyasa riski</button>
+    <button class="tab" role="tab" data-k="ozet" data-i18n="tabOzet"></button>
+    <button class="tab" role="tab" data-k="risk" data-i18n="tabRisk"></button>
   </nav>
   <main id="pane" class="pane"></main>
 
-  <p class="foot">Bu sayfa araştırma ve bilgilendirme amaçlıdır; yatırım danışmanlığı kapsamında değildir. Analist hedef fiyatları getiri beklentisi değildir. Geçmiş performans gelecekteki sonuçları garanti etmez; yatırımlar değer kaybedebilir. © <span id="yr"></span> aydogmus.org</p>
+  <p class="foot"><span data-i18n="foot"></span> © <span id="yr"></span> aydogmus.org</p>
 </div>
 
 <script id="ozet-data" type="application/json">__OZET_JSON__</script>
+<script id="ozet-en-data" type="application/json">__OZET_EN_JSON__</script>
 <script id="risk-data" type="application/json">__RISK_JSON__</script>
+<script id="risk-en-data" type="application/json">__RISK_EN_JSON__</script>
 <script>
 (() => {
 "use strict";
 const BUILT = "__BUILT_AT__";
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const txt = v => (v === null || v === undefined || v === "") ? '<span class="muted">—</span>' : esc(v);
 const arr = v => Array.isArray(v) ? v : [];
-const fmt = (v, d=2) => (v===null||v===undefined||!isFinite(v)) ? "—" : Number(v).toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});
-const fmtDate = iso => { try { return new Date(iso).toLocaleString("tr-TR",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Istanbul"}); } catch { return iso || "—"; } };
 const read = id => { try { return JSON.parse($(id).textContent); } catch { return null; } };
+const DATA = {tr: {oz: read("ozet-data"), risk: arr(read("risk-data"))}, en: {oz: read("ozet-en-data"), risk: arr(read("risk-en-data"))}};
+
+/* ---------- language ---------- */
+const T = {
+ tr: {
+  loc:"tr-TR", home:"← aydogmus.org", eyebrow:"Araştırma notları · ABD piyasaları", title:"Piyasa Notları", docTitle:"Piyasa Notları · aydogmus.org",
+  sub:"Makro, sektör, hisse ve ETF taramasının günlük özeti ile ABD hisse piyasası için risk ölçümü. Claude ile web kaynaklarından derlenir ve hafta içi her sabah güncellenir.",
+  disc:"<b>Yatırım tavsiyesi değildir.</b> Bu sayfa kişisel araştırma notlarıdır; kimsenin finansal durumu dikkate alınmadan hazırlanır. Etiketler (AL adayı, TAKİP ET, STAR adayı, YETERSİZ VERİ) aracın kendi araştırma sınıflarıdır, alım-satım önerisi değildir. Veriler hatalı veya eski olabilir; kaynaklarını kontrol edin.",
+  stDate:"Araştırma tarihi", stCut:"Veri kapsamı", stRisk:"Risk ölçümü", tabOzet:"Özet", tabRisk:"Piyasa riski", built:"Son yayın: ",
+  foot:"Bu sayfa araştırma ve bilgilendirme amaçlıdır; yatırım danışmanlığı kapsamında değildir. Analist hedef fiyatları getiri beklentisi değildir. Geçmiş performans gelecekteki sonuçları garanti etmez; yatırımlar değer kaybedebilir.",
+  labels:{al:"AL adayı",takip:"TAKİP ET",star:"STAR adayı",yv:"YETERSİZ VERİ"},
+  noOzet:"Henüz yayınlanmış özet yok.", shortSum:"Kısa özet", cands:"Araştırma adayları",
+  candHead:["Sembol","Ad","Tür","Puan","Etiket","Öne çıkan"], scoring:"Puanlama",
+  scoringText:"Her ölçüt 0–5 arası puanlanır: temel görünüm %20, büyüme %20, finansal kalite %15, değerleme %15, analist görüşü %10, risk %10 (5 = düşük risk), verinin güncelliği %10. STAR adayı: toplam ≥ 4,00, veri puanı ≥ 3 ve hiçbir ölçüt ≤ 1 değil. AL adayı: toplam ≥ 3,40. TAKİP ET: 3,40’ın altı. YETERSİZ VERİ: veri puanı 2’nin altında veya ikiden fazla ölçüt puanlanamadı. Etiketler araştırma sınıflarıdır, tavsiye değildir.",
+  agTitle:"Bugün ve bu hafta: beklentiler", agNone:"Bu gün için önemli bir olay yok.", agStale:d => `Beklentiler ${d} tarihli; bir sonraki güncellemede yenilenecek.`,
+  agToday:"Bugün", agWeek:"Takvim", agHorizon:"Ufukta", agImp:n => `${n} önemli`, sources:n => `Kaynaklar (${n})`, tz:"Saatler TSİ.",
+  noRisk:"Henüz yayınlanmış risk ölçümü yok.", riskEyebrow:"Piyasa riski", riskTitle:"ABD hisse piyasası risk ölçümü",
+  tGen:"Genel risk", tGenSub:"0,6 × stres + 0,4 × kırılganlık", tS:"Anlık stres", tSSub:c => `Kredi, oynaklık, trend, finansal koşullar · veri kapsamı %${c}`,
+  tF:"Kırılganlık", tFSub:c => `Değerleme, rahatlık, döngü · veri kapsamı %${c}`,
+  chg:"1 ay önceye göre", chgN:n => `(${n} göstergeye göre)`, signal:"Sinyal",
+  scale:"Ölçek: 0–2 çok düşük · 2–4 düşük · 4–6 orta · 6–8 yüksek · 8–10 çok yüksek. Stres “şu an piyasa zorlanıyor mu?”, kırılganlık “bir şok gelirse düşüş ne kadar sert olabilir?” sorusunu yanıtlar.",
+  groups:"Gruplar (0–100 risk puanı)", gS:"stres", gF:"kırılganlık", hS:"Anlık stres göstergeleri", hF:"Kırılganlık göstergeleri",
+  context:"Bağlam", history:"Geçmiş ölçümler", histHead:["Tarih","Genel","Stres","Kırılganlık","Sinyal"],
+  noData:"veri yok", prev:"1 ay önce", riskPts:"risk puanı", calc:"hesap", source:"Kaynak",
+  method:"Yöntem", methodText:"Her gösterge, uzun dönem tarihsel aralığına göre belirlenmiş eşiklerle 0–100 arası bir risk puanına çevrilir (0 = en düşük risk). Puanlar ağırlıklandırılarak iki ayrı skor üretilir ve 10'luk ölçeğe indirilir: <b>anlık stres</b> (kredi primleri, oynaklık, trend ve genişlik, finansal koşul endeksleri) ve <b>kırılganlık</b> (değerleme, yatırımcı rahatlığı, getiri eğrisi ve endeks yoğunlaşması). Eksik veri olan göstergenin ağırlığı diğerlerine dağıtılır. 1 aylık değişim yalnızca 1 ay önceki değeri bilinen göstergelerle hesaplanır.",
+  bands:"Eşik tablosu ve ağırlıklar", bandHead:["Gösterge","Grup","Ağırlık","Eşikler (değer → risk puanı)"],
+  methodFoot:"Bu ölçüm eğitim ve bilgilendirme amaçlıdır; piyasa zamanlaması aracı ya da kişiye özel tavsiye değildir. Eşikler tarihsel davranışa dayanır ve gelecekte farklı çalışabilir.",
+  rl:["Çok düşük","Düşük","Orta","Yüksek","Çok yüksek"],
+  pillars:{kredi:"Kredi", vol:"Oynaklık", trend:"Trend ve genişlik", fin:"Finansal koşullar", deger:"Değerleme", duygu:"Rahatlık ve duyarlılık", yapi:"Döngü ve yapı"},
+  sig:{none:"Veri yok", off:["Riskten kaçış","Stres göstergeleri yüksek."], up:["Stres artıyor","Stres orta seviyede ve son bir ayda yükseldi."], down:["Stres orta ama geriliyor","Stres orta seviyede, son bir ayda geriledi."],
+    early:"Erken uyarı: stres düşük ama yükseliyor", earlyD:(n, names, w, b) => `Stres seviyesi hâlâ düşük; ancak son bir ayda ${n} stres grubunda (${names}) risk puanı yükseldi; belirgin kötüleşen gösterge sayısı ${w}, iyileşen ${b}. Bu bir satış sinyali değil, izleme sinyalidir: stres skorunun 4'ü aşması, HY kredi priminin %4'e yaklaşması ya da VIX/VIX3M oranının 1'i geçmesi teyit olur.`,
+    ok:["Risk iştahı sağlıklı","Stres göstergeleri düşük ve belirgin bir bozulma yok."]}
+ },
+ en: {
+  loc:"en-US", home:"← aydogmus.org", eyebrow:"Research notes · US markets", title:"Market Notes", docTitle:"Market Notes · aydogmus.org",
+  sub:"A daily summary of a macro, sector, stock and ETF screen, plus a risk gauge for the US stock market. Compiled from web sources with Claude and updated every weekday morning.",
+  disc:"<b>Not investment advice.</b> These are personal research notes, prepared without regard to anyone's financial situation. The labels (Buy candidate, Watch, Star candidate, Insufficient data) are the tool's own research classes, not recommendations to buy or sell. Data may be wrong or out of date; check the sources.",
+  stDate:"Research date", stCut:"Data as of", stRisk:"Risk reading", tabOzet:"Summary", tabRisk:"Market risk", built:"Last published: ",
+  foot:"This page is for research and information only and is not investment advice. Analyst price targets are not return forecasts. Past performance does not guarantee future results; investments can lose value.",
+  labels:{al:"Buy candidate",takip:"Watch",star:"Star candidate",yv:"Insufficient data"},
+  noOzet:"No summary published yet.", shortSum:"Summary", cands:"Research candidates",
+  candHead:["Symbol","Name","Type","Score","Label","Highlights"], scoring:"Scoring",
+  scoringText:"Each criterion is scored 0–5: fundamentals 20%, growth 20%, financial quality 15%, valuation 15%, analyst view 10%, risk 10% (5 = low risk), data freshness 10%. Star candidate: total ≥ 4.00, data score ≥ 3 and no criterion ≤ 1. Buy candidate: total ≥ 3.40. Watch: below 3.40. Insufficient data: data score below 2 or more than two criteria could not be scored. Labels are research classes, not advice.",
+  agTitle:"Today and this week: what to expect", agNone:"No major events for this day.", agStale:d => `Expectations are dated ${d}; they will be refreshed in the next update.`,
+  agToday:"Today", agWeek:"Calendar", agHorizon:"Further ahead", agImp:n => `${n} major`, sources:n => `Sources (${n})`, tz:"Times are Istanbul time.",
+  noRisk:"No risk reading published yet.", riskEyebrow:"Market risk", riskTitle:"US stock market risk gauge",
+  tGen:"Overall risk", tGenSub:"0.6 × stress + 0.4 × fragility", tS:"Current stress", tSSub:c => `Credit, volatility, trend, financial conditions · data coverage ${c}%`,
+  tF:"Fragility", tFSub:c => `Valuation, complacency, cycle · data coverage ${c}%`,
+  chg:"vs. 1 month ago", chgN:n => `(based on ${n} indicators)`, signal:"Signal",
+  scale:"Scale: 0–2 very low · 2–4 low · 4–6 moderate · 6–8 high · 8–10 very high. Stress answers “is the market under strain right now?”; fragility answers “if a shock hits, how hard could the fall be?”",
+  groups:"Groups (0–100 risk score)", gS:"stress", gF:"fragility", hS:"Current stress indicators", hF:"Fragility indicators",
+  context:"Context", history:"Past readings", histHead:["Date","Overall","Stress","Fragility","Signal"],
+  noData:"no data", prev:"1 month ago", riskPts:"risk score", calc:"calc", source:"Source",
+  method:"Method", methodText:"Each indicator is converted into a 0–100 risk score using thresholds based on its long-run historical range (0 = lowest risk). Weighted scores produce two separate composites on a 10-point scale: <b>current stress</b> (credit spreads, volatility, trend and breadth, financial condition indices) and <b>fragility</b> (valuation, investor complacency, the yield curve and index concentration). When an indicator is missing, its weight is spread across the others. The 1-month change uses only indicators whose value a month ago is known.",
+  bands:"Thresholds and weights", bandHead:["Indicator","Group","Weight","Thresholds (value → risk score)"],
+  methodFoot:"This gauge is for education and information only; it is not a market-timing tool or personal advice. Thresholds are based on historical behaviour and may work differently in the future.",
+  rl:["Very low","Low","Moderate","High","Very high"],
+  pillars:{kredi:"Credit", vol:"Volatility", trend:"Trend and breadth", fin:"Financial conditions", deger:"Valuation", duygu:"Complacency and sentiment", yapi:"Cycle and structure"},
+  sig:{none:"No data", off:["Risk-off","Stress indicators are high."], up:["Stress rising","Stress is moderate and has risen over the past month."], down:["Stress moderate but easing","Stress is moderate and has eased over the past month."],
+    early:"Early warning: stress low but rising", earlyD:(n, names, w, b) => `Stress is still low, but over the past month the risk score rose in ${n} stress groups (${names}); ${w} indicators worsened notably and ${b} improved. This is a signal to watch, not to sell: confirmation would be the stress score rising above 4, the HY credit spread nearing 4%, or the VIX/VIX3M ratio moving above 1.`,
+    ok:["Healthy risk appetite","Stress indicators are low with no notable deterioration."]}
+ }
+};
+let lang = "tr";
+try { const q = new URLSearchParams(location.search).get("lang"); const s = localStorage.getItem("insights.lang"); lang = (q === "en" || q === "tr") ? q : (s === "en" ? "en" : "tr"); } catch {}
+const L = () => T[lang];
+const OZ = () => DATA[lang].oz || DATA.tr.oz;
+const RISK = () => DATA[lang].risk.length ? DATA[lang].risk : DATA.tr.risk;
+const fmt = (v, d=2) => (v===null||v===undefined||!isFinite(v)) ? "—" : Number(v).toLocaleString(L().loc,{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtDate = iso => { try { return new Date(iso).toLocaleString(L().loc,{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Istanbul"}); } catch { return iso || "—"; } };
+const txt = v => (v === null || v === undefined || v === "") ? '<span class="muted">—</span>' : esc(v);
+const tr2 = o => (o && typeof o === "object") ? (o[lang] ?? o.tr) : o;
 function linkify(s){
   if (!s) return "";
   if (typeof s === "object"){
@@ -183,11 +265,8 @@ function linkify(s){
 }
 function table(head, rows){ return `<div class="tablewrap"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`; }
 
-const OZ = read("ozet-data"), RISK = arr(read("risk-data"));
-
 /* ---------- scoring (same rules as the research tool) ---------- */
 const WEIGHTS = [["temel",20],["buyume",20],["kalite",15],["degerleme",15],["analist",10],["risk",10],["veri",10]];
-const LABELS = {al:"AL adayı",takip:"TAKİP ET",star:"STAR adayı",yv:"YETERSİZ VERİ"};
 function scoreOf(item){
   const s = item && item.scores || {};
   let sum = 0, w = 0, missing = 0, low = false;
@@ -204,148 +283,164 @@ function scoreOf(item){
   else key = "takip";
   return {total, key};
 }
-const labelHtml = k => `<span class="lbl ${k}">${LABELS[k]}</span>`;
-const scoreHtml = sc => sc.total === null ? '<span class="muted mono">—</span>' : `<span class="score"><span class="meter"><i style="width:${(sc.total/5*100).toFixed(0)}%"></i></span><span class="mono">${sc.total.toFixed(2)}</span></span>`;
+const labelHtml = k => `<span class="lbl ${k}">${L().labels[k]}</span>`;
+const scoreHtml = sc => sc.total === null ? '<span class="muted mono">—</span>' : `<span class="score"><span class="meter"><i style="width:${(sc.total/5*100).toFixed(0)}%"></i></span><span class="mono">${fmt(sc.total,2)}</span></span>`;
 
-/* ---------- Özet ---------- */
+/* ---------- Summary ---------- */
 function localISO(){ const d = new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Istanbul"})); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function agendaHtml(ag){
   if (!ag || typeof ag !== "object") return "";
-  const today = localISO();
+  const today = localISO(), t = L();
   const row = i => `<li class="agi imp-${esc(i.imp||"orta")}"><div class="agt mono">${esc(i.time||"")}</div>
     <div><div class="age">${esc(i.event||"")}</div>${i.detail ? `<div class="agd">${esc(i.detail)}</div>` : ""}${i.why ? `<div class="agw muted">${esc(i.why)}</div>` : ""}</div></li>`;
-  const list = items => arr(items).length ? `<ul class="aglist">${arr(items).map(row).join("")}</ul>` : `<p class="muted">Bu gün için önemli bir olay yok.</p>`;
+  const list = items => arr(items).length ? `<ul class="aglist">${arr(items).map(row).join("")}</ul>` : `<p class="muted">${t.agNone}</p>`;
   const stale = ag.todayISO && ag.todayISO < today;
-  const t = ag.today || {};
+  const td = ag.today || {};
   const days = arr((ag.week||{}).days).filter(d => !d.iso || d.iso >= today);
   return `<div class="card">
-    <div class="head"><span class="eyebrow">Bugün ve bu hafta: beklentiler</span><span class="mono muted" style="font-size:12px">${esc(ag.asOf||"")}</span></div>
+    <div class="head"><span class="eyebrow">${t.agTitle}</span><span class="mono muted" style="font-size:12px">${esc(ag.asOf||"")}</span></div>
     ${arr(ag.expectations).length ? `<div class="agexp">${arr(ag.expectations).map(e => `<div class="agx"><h4>${esc(e.title||"")}</h4><p>${esc(e.text||"")}</p></div>`).join("")}</div>` : ""}
-    ${stale ? `<p class="agstale">Beklentiler ${esc(ag.asOf||ag.todayISO)} tarihli; bir sonraki güncellemede yenilenecek.</p>` : ""}
-    ${!stale && arr(t.items).length ? `<h3 class="agh">Bugün · ${esc(t.label||"")}</h3>${list(t.items)}` : ""}
-    ${days.length ? `<h3 class="agh">Takvim · ${esc((ag.week||{}).label||"")}</h3>${days.map(d => { const its = arr(d.items), hi = its.filter(i => i.imp === "yüksek").length;
-      return `<details class="agday ${d.iso===today?"is-today":""}" ${d.iso===today?"open":""}><summary><span class="agdl">${esc(d.label||"")}</span><span class="agsum">${its.map(i => esc(i.short || String(i.event||"").split(":")[0])).join(" · ")}</span>${hi ? `<span class="aghi">${hi} önemli</span>` : ""}</summary>${list(its)}</details>`; }).join("")}` : ""}
-    ${arr(ag.horizon).length ? `<h3 class="agh">Ufukta</h3>${list(ag.horizon)}` : ""}
-    <p class="foot">${esc(ag.tzNote||"Saatler TSİ.")} ${esc(ag.notes||"")}</p>
-    ${arr(ag.sources).length ? `<details><summary>Kaynaklar (${arr(ag.sources).length})</summary><ul class="clean">${arr(ag.sources).map(s => `<li>${linkify(s)}</li>`).join("")}</ul></details>` : ""}
+    ${stale ? `<p class="agstale">${esc(t.agStale(ag.asOf||ag.todayISO))}</p>` : ""}
+    ${!stale && arr(td.items).length ? `<h3 class="agh">${t.agToday} · ${esc(td.label||"")}</h3>${list(td.items)}` : ""}
+    ${days.length ? `<h3 class="agh">${t.agWeek} · ${esc((ag.week||{}).label||"")}</h3>${days.map(d => { const its = arr(d.items), hi = its.filter(i => i.imp === "yüksek").length;
+      return `<details class="agday ${d.iso===today?"is-today":""}" ${d.iso===today?"open":""}><summary><span class="agdl">${esc(d.label||"")}</span><span class="agsum">${its.map(i => esc(i.short || String(i.event||"").split(":")[0])).join(" · ")}</span>${hi ? `<span class="aghi">${t.agImp(hi)}</span>` : ""}</summary>${list(its)}</details>`; }).join("")}` : ""}
+    ${arr(ag.horizon).length ? `<h3 class="agh">${t.agHorizon}</h3>${list(ag.horizon)}` : ""}
+    <p class="foot">${esc(ag.tzNote||t.tz)} ${esc(ag.notes||"")}</p>
+    ${arr(ag.sources).length ? `<details><summary>${t.sources(arr(ag.sources).length)}</summary><ul class="clean">${arr(ag.sources).map(s => `<li>${linkify(s)}</li>`).join("")}</ul></details>` : ""}
   </div>`;
 }
 function renderOzet(){
-  const P = $("pane");
-  if (!OZ){ P.innerHTML = '<div class="card"><p class="muted">Henüz yayınlanmış özet yok.</p></div>'; return; }
-  const all = arr(OZ.candidates).map(x => ({...x, _sc: scoreOf(x)}));
+  const P = $("pane"), oz = OZ(), t = L();
+  if (!oz){ P.innerHTML = `<div class="card"><p class="muted">${t.noOzet}</p></div>`; return; }
+  const all = arr(oz.candidates).map(x => ({...x, _sc: scoreOf(x)}));
   const count = k => all.filter(x => x._sc.key === k).length;
   const sorted = [...all].sort((a,b) => (b._sc.total ?? -1) - (a._sc.total ?? -1));
   P.innerHTML = `
     <div class="card">
-      <span class="eyebrow">Kısa özet</span>
-      <p class="summary">${txt(OZ.summary)}</p>
+      <span class="eyebrow">${t.shortSum}</span>
+      <p class="summary">${txt(oz.summary)}</p>
       <div class="counts">${["star","al","takip","yv"].map(k => `${labelHtml(k)} <span class="mono">${count(k)}</span>`).join("&nbsp;&nbsp;")}</div>
     </div>
-    ${agendaHtml(OZ.agenda)}
-    <h2>Araştırma adayları</h2>
-    ${table(["Sembol","Ad","Tür","Puan","Etiket","Öne çıkan"], sorted.map(x => `<tr><td class="sym">${esc(x.symbol)}</td><td class="min">${txt(x.name)}</td><td>${esc(x.kind||"")}</td><td>${scoreHtml(x._sc)}</td><td>${labelHtml(x._sc.key)}</td><td class="min2">${txt(x.why)}</td></tr>`))}
-    <div class="card"><h3>Puanlama</h3>
-      <p class="muted" style="font-size:13px">Her ölçüt 0–5 arası puanlanır: temel görünüm %20, büyüme %20, finansal kalite %15, değerleme %15, analist görüşü %10, risk %10 (5 = düşük risk), verinin güncelliği %10. STAR adayı: toplam ≥ 4,00, veri puanı ≥ 3 ve hiçbir ölçüt ≤ 1 değil. AL adayı: toplam ≥ 3,40. TAKİP ET: 3,40’ın altı. YETERSİZ VERİ: veri puanı 2’nin altında veya ikiden fazla ölçüt puanlanamadı. Etiketler araştırma sınıflarıdır, tavsiye değildir.</p></div>
-    ${OZ.disclaimer ? `<p class="foot">${esc(OZ.disclaimer)}</p>` : ""}`;
+    ${agendaHtml(oz.agenda)}
+    <h2>${t.cands}</h2>
+    ${table(t.candHead, sorted.map(x => `<tr><td class="sym">${esc(x.symbol)}</td><td class="min">${txt(x.name)}</td><td>${esc(x.kind||"")}</td><td>${scoreHtml(x._sc)}</td><td>${labelHtml(x._sc.key)}</td><td class="min2">${txt(x.why)}</td></tr>`))}
+    <div class="card"><h3>${t.scoring}</h3><p class="muted" style="font-size:13px">${t.scoringText}</p></div>
+    ${oz.disclaimer ? `<p class="foot">${esc(oz.disclaimer)}</p>` : ""}`;
 }
 
-/* ---------- Piyasa riski ---------- */
-const RISK_PILLARS = {kredi:["Kredi","S"], vol:["Oynaklık","S"], trend:["Trend ve genişlik","S"], fin:["Finansal koşullar","S"], deger:["Değerleme","F"], duygu:["Rahatlık ve duyarlılık","F"], yapi:["Döngü ve yapı","F"]};
+/* ---------- Market risk ---------- */
+const PILLAR_G = {kredi:"S", vol:"S", trend:"S", fin:"S", deger:"F", duygu:"F", yapi:"F"};
 const RISK_IND = [
- {key:"hy_oas", name:"Yüksek getirili kredi primi (HY OAS)", pillar:"kredi", w:12, unit:"%", dec:2, bands:[[2.5,0],[3,15],[4,35],[5,60],[6.5,80],[8,100]],
-  levels:[[3,"Çok dar: kredi piyasası rahat, şirket borcuna talep güçlü"],[4,"Dar-normal: stres yok"],[5,"Normal: uzun dönem ortalamasına yakın"],[6.5,"Genişliyor: kredi stresi başlıyor"],[99,"Kriz bölgesi: kredi piyasası kapanıyor"]],
-  explain:"Riskli şirket tahvillerinin hazineye göre ek getirisi. Hisse piyasasından genellikle önce bozulur; durgunlukta %6-10'a çıkar."},
- {key:"hy_chg", name:"HY primi – 1 aylık değişim", pillar:"kredi", w:10, unit:" bp", dec:0, bands:[[-50,0],[0,20],[50,50],[100,75],[200,100]],
-  derive: d => { const h = d.hy_oas; return h && isFinite(h.value) && h.value !== null && isFinite(h.prev) && h.prev !== null ? {value:(h.value-h.prev)*100, date:h.date, prevDate:h.prevDate, source:h.source, noPrev:true} : null; },
-  levels:[[-20,"Daralıyor: risk iştahı artıyor"],[20,"Yatay"],[60,"Hızlı genişleme: erken uyarı"],[120,"Sert genişleme: stres yayılıyor"],[9999,"Panik genişlemesi"]],
-  explain:"Seviyeden çok hız önemlidir: bir ayda 50 baz puanı aşan genişleme çoğu düzeltmeden önce görülür."},
- {key:"ig_oas", name:"Yatırım yapılabilir kredi primi (IG OAS)", pillar:"kredi", w:8, unit:"%", dec:2, bands:[[0.8,0],[1,20],[1.3,45],[1.6,70],[2,90],[2.5,100]],
-  levels:[[1,"Çok dar"],[1.3,"Normal-dar"],[1.6,"Normal"],[2,"Genişliyor"],[99,"Stres"]],
-  explain:"Büyük, yüksek notlu şirketlerin borçlanma primi; bankacılık ve fonlama stresinde yükselir."},
- {key:"vix", name:"VIX (S&P 500 1 aylık beklenen oynaklık)", pillar:"vol", w:12, unit:"", dec:2, bands:[[12,0],[15,15],[20,40],[25,60],[30,80],[40,100]],
-  levels:[[13,"Çok düşük: rehavet"],[17,"Normal-düşük"],[22,"Normal"],[30,"Yüksek: korku var"],[999,"Panik"]],
-  explain:"Opsiyon fiyatlarından türetilen beklenen oynaklık; uzun dönem ortalaması ~19-20."},
- {key:"vix_term", name:"VIX / VIX3M (oynaklık vade yapısı)", pillar:"vol", w:10, unit:"", dec:3, bands:[[0.8,0],[0.9,25],[1,60],[1.1,85],[1.2,100]],
-  levels:[[0.9,"Normal (contango): yakın vadede korku yok"],[1,"Düzleşiyor: yakın vade riski fiyatlanıyor"],[1.1,"Ters (backwardation): akut stres"],[99,"Belirgin ters: panik"]],
-  explain:"Kısa vadeli oynaklığın 3 aylığa oranı. 1'in üstü, piyasanın 'şimdi' korktuğunu gösterir."},
- {key:"move", name:"MOVE (ABD tahvil oynaklığı)", pillar:"vol", w:8, unit:"", dec:1, bands:[[70,0],[90,25],[110,50],[130,75],[160,100]],
-  levels:[[80,"Düşük"],[100,"Normal"],[120,"Yüksek: faiz belirsizliği"],[999,"Çok yüksek: tahvil piyasası stresi"]],
-  explain:"Tahvil piyasasının VIX'i. Faiz şokları hisse değerlemelerine ve kredi koşullarına aktarılır."},
- {key:"spx_200", name:"S&P 500 – 200 günlük ortalamaya uzaklık", pillar:"trend", w:10, unit:"%", dec:1, bands:[[-15,100],[-10,90],[-5,70],[0,45],[5,15],[10,0]],
-  levels:[[-5,"Belirgin düşüş trendi"],[0,"200 günlüğün altında: trend bozuk"],[5,"Üstünde, yakın: trend zayıflıyor olabilir"],[12,"Sağlıklı yükseliş trendi"],[999,"Çok gerilmiş"]],
-  explain:"Uzun vadeli trend filtresi. Ortalamanın altında geçen dönemler tarihsel olarak daha oynak ve düşüş ağırlıklıdır."},
- {key:"dd", name:"S&P 500 – 52 haftalık zirveden uzaklık", pillar:"trend", w:7, unit:"%", dec:1, bands:[[-30,100],[-20,85],[-10,50],[-5,25],[0,0]],
-  levels:[[-20,"Ayı piyasası"],[-10,"Düzeltme"],[-5,"Geri çekilme"],[0.01,"Zirveye yakın"]],
-  explain:"Endeksin son 52 haftanın zirvesinden yüzde uzaklığı."},
- {key:"breadth", name:"200 günlük ortalamanın üstündeki S&P 500 hisseleri", pillar:"trend", w:8, unit:"%", dec:1, bands:[[15,100],[25,85],[40,60],[50,40],[60,20],[75,0]],
-  levels:[[25,"Çok zayıf genişlik"],[40,"Zayıf: yükseliş birkaç hisseye dayanıyor"],[60,"Orta"],[75,"Sağlıklı"],[101,"Çok güçlü"]],
-  explain:"Endeks yükselirken bu oran düşüyorsa yükseliş daralıyor demektir."},
- {key:"nfci", name:"Chicago Fed finansal koşullar endeksi (NFCI)", pillar:"fin", w:8, unit:"", dec:3, bands:[[-0.6,0],[-0.4,15],[-0.2,35],[0,60],[0.3,85],[0.6,100]],
-  levels:[[-0.4,"Gevşek: kredi ve likidite bol"],[-0.1,"Ortalamadan gevşek"],[0.1,"Ortalama"],[0.5,"Sıkı"],[99,"Çok sıkı"]],
-  explain:"Para, borç ve hisse piyasalarındaki 105 göstergeden üretilir; 0 tarihsel ortalamadır. Haftalık."},
- {key:"stlfsi", name:"St. Louis Fed finansal stres endeksi", pillar:"fin", w:7, unit:"", dec:2, bands:[[-1,0],[-0.5,15],[0,40],[1,70],[2,90],[3,100]],
-  levels:[[-0.5,"Stres ortalamanın belirgin altında"],[0,"Ortalamanın altında"],[1,"Ortalamanın üstünde"],[99,"Yüksek stres"]],
-  explain:"Faiz, kredi primi ve oynaklık serilerinden üretilen haftalık stres endeksi; 0 normaldir."},
- {key:"fwd_pe", name:"S&P 500 ileri 12 ay F/K", pillar:"deger", w:20, unit:"", dec:1, bands:[[14,0],[16,20],[18,45],[20,65],[22,85],[24,100]],
-  levels:[[16,"Ucuz"],[18,"Makul"],[20,"Ortalamanın üstü"],[22,"Pahalı"],[99,"Çok pahalı"]],
-  explain:"Değerleme kısa vadeli düşüşü öngörmez ama bir şok geldiğinde düşüşün ne kadar derin olabileceğini belirler."},
- {key:"erp", name:"Hisse risk primi (ileri kâr getirisi − 10Y reel faiz)", pillar:"deger", w:20, unit:"%", dec:2, bands:[[0,100],[1,90],[2,70],[3,45],[4,20],[5,0]],
-  derive: d => { const pe = d.fwd_pe, tp = d.tips10; if (!(pe && tp && pe.value > 0 && isFinite(tp.value) && tp.value !== null)) return null;
-    const pv = pe.prev > 0 && isFinite(tp.prev) && tp.prev !== null ? 100 / pe.prev - tp.prev : null;
+ {key:"hy_oas", pillar:"kredi", w:12, unit:"%", dec:2, bands:[[2.5,0],[3,15],[4,35],[5,60],[6.5,80],[8,100]],
+  name:{tr:"Yüksek getirili kredi primi (HY OAS)", en:"High-yield credit spread (HY OAS)"},
+  levels:[[3,"Çok dar: kredi piyasası rahat, şirket borcuna talep güçlü","Very tight: credit markets relaxed, strong demand for corporate debt"],[4,"Dar-normal: stres yok","Tight to normal: no stress"],[5,"Normal: uzun dönem ortalamasına yakın","Normal: near the long-run average"],[6.5,"Genişliyor: kredi stresi başlıyor","Widening: credit stress building"],[99,"Kriz bölgesi: kredi piyasası kapanıyor","Crisis zone: credit markets shutting"]],
+  explain:{tr:"Riskli şirket tahvillerinin hazineye göre ek getirisi. Hisse piyasasından genellikle önce bozulur; durgunlukta %6-10'a çıkar.", en:"Extra yield on risky corporate bonds over Treasuries. It usually deteriorates before stocks do and rises to 6–10% in recessions."}},
+ {key:"hy_chg", pillar:"kredi", w:10, unit:" bp", dec:0, bands:[[-50,0],[0,20],[50,50],[100,75],[200,100]],
+  derive: d => { const h = d.hy_oas; return h && okNum(h.value) && okNum(h.prev) ? {value:(h.value-h.prev)*100, date:h.date, prevDate:h.prevDate, source:h.source, noPrev:true} : null; },
+  name:{tr:"HY primi – 1 aylık değişim", en:"HY spread – 1-month change"},
+  levels:[[-20,"Daralıyor: risk iştahı artıyor","Tightening: risk appetite rising"],[20,"Yatay","Flat"],[60,"Hızlı genişleme: erken uyarı","Fast widening: early warning"],[120,"Sert genişleme: stres yayılıyor","Sharp widening: stress spreading"],[9999,"Panik genişlemesi","Panic widening"]],
+  explain:{tr:"Seviyeden çok hız önemlidir: bir ayda 50 baz puanı aşan genişleme çoğu düzeltmeden önce görülür.", en:"Speed matters more than level: widening of more than 50 bp in a month has preceded most corrections."}},
+ {key:"ig_oas", pillar:"kredi", w:8, unit:"%", dec:2, bands:[[0.8,0],[1,20],[1.3,45],[1.6,70],[2,90],[2.5,100]],
+  name:{tr:"Yatırım yapılabilir kredi primi (IG OAS)", en:"Investment-grade credit spread (IG OAS)"},
+  levels:[[1,"Çok dar","Very tight"],[1.3,"Normal-dar","Normal to tight"],[1.6,"Normal","Normal"],[2,"Genişliyor","Widening"],[99,"Stres","Stress"]],
+  explain:{tr:"Büyük, yüksek notlu şirketlerin borçlanma primi; bankacılık ve fonlama stresinde yükselir.", en:"Borrowing spread for large, highly rated companies; rises in banking and funding stress."}},
+ {key:"vix", pillar:"vol", w:12, unit:"", dec:2, bands:[[12,0],[15,15],[20,40],[25,60],[30,80],[40,100]],
+  name:{tr:"VIX (S&P 500 1 aylık beklenen oynaklık)", en:"VIX (S&P 500 1-month expected volatility)"},
+  levels:[[13,"Çok düşük: rehavet","Very low: complacency"],[17,"Normal-düşük","Low to normal"],[22,"Normal","Normal"],[30,"Yüksek: korku var","High: fear present"],[999,"Panik","Panic"]],
+  explain:{tr:"Opsiyon fiyatlarından türetilen beklenen oynaklık; uzun dönem ortalaması ~19-20.", en:"Expected volatility implied by option prices; long-run average around 19–20."}},
+ {key:"vix_term", pillar:"vol", w:10, unit:"", dec:3, bands:[[0.8,0],[0.9,25],[1,60],[1.1,85],[1.2,100]],
+  name:{tr:"VIX / VIX3M (oynaklık vade yapısı)", en:"VIX / VIX3M (volatility term structure)"},
+  levels:[[0.9,"Normal (contango): yakın vadede korku yok","Normal (contango): no near-term fear"],[1,"Düzleşiyor: yakın vade riski fiyatlanıyor","Flattening: near-term risk being priced"],[1.1,"Ters (backwardation): akut stres","Inverted (backwardation): acute stress"],[99,"Belirgin ters: panik","Deeply inverted: panic"]],
+  explain:{tr:"Kısa vadeli oynaklığın 3 aylığa oranı. 1'in üstü, piyasanın 'şimdi' korktuğunu gösterir.", en:"Short-term volatility relative to 3-month volatility. Above 1 means the market is afraid right now."}},
+ {key:"move", pillar:"vol", w:8, unit:"", dec:1, bands:[[70,0],[90,25],[110,50],[130,75],[160,100]],
+  name:{tr:"MOVE (ABD tahvil oynaklığı)", en:"MOVE (US Treasury volatility)"},
+  levels:[[80,"Düşük","Low"],[100,"Normal","Normal"],[120,"Yüksek: faiz belirsizliği","High: rate uncertainty"],[999,"Çok yüksek: tahvil piyasası stresi","Very high: bond market stress"]],
+  explain:{tr:"Tahvil piyasasının VIX'i. Faiz şokları hisse değerlemelerine ve kredi koşullarına aktarılır.", en:"The bond market's VIX. Rate shocks feed through to equity valuations and credit conditions."}},
+ {key:"spx_200", pillar:"trend", w:10, unit:"%", dec:1, bands:[[-15,100],[-10,90],[-5,70],[0,45],[5,15],[10,0]],
+  name:{tr:"S&P 500 – 200 günlük ortalamaya uzaklık", en:"S&P 500 – distance from 200-day average"},
+  levels:[[-5,"Belirgin düşüş trendi","Clear downtrend"],[0,"200 günlüğün altında: trend bozuk","Below the 200-day: trend broken"],[5,"Üstünde, yakın: trend zayıflıyor olabilir","Just above: trend may be weakening"],[12,"Sağlıklı yükseliş trendi","Healthy uptrend"],[999,"Çok gerilmiş","Very stretched"]],
+  explain:{tr:"Uzun vadeli trend filtresi. Ortalamanın altında geçen dönemler tarihsel olarak daha oynak ve düşüş ağırlıklıdır.", en:"Long-term trend filter. Periods below the average have historically been more volatile and skewed to the downside."}},
+ {key:"dd", pillar:"trend", w:7, unit:"%", dec:1, bands:[[-30,100],[-20,85],[-10,50],[-5,25],[0,0]],
+  name:{tr:"S&P 500 – 52 haftalık zirveden uzaklık", en:"S&P 500 – distance from 52-week high"},
+  levels:[[-20,"Ayı piyasası","Bear market"],[-10,"Düzeltme","Correction"],[-5,"Geri çekilme","Pullback"],[0.01,"Zirveye yakın","Near the high"]],
+  explain:{tr:"Endeksin son 52 haftanın zirvesinden yüzde uzaklığı.", en:"Percentage distance of the index from its 52-week high."}},
+ {key:"breadth", pillar:"trend", w:8, unit:"%", dec:1, bands:[[15,100],[25,85],[40,60],[50,40],[60,20],[75,0]],
+  name:{tr:"200 günlük ortalamanın üstündeki S&P 500 hisseleri", en:"S&P 500 stocks above their 200-day average"},
+  levels:[[25,"Çok zayıf genişlik","Very weak breadth"],[40,"Zayıf: yükseliş birkaç hisseye dayanıyor","Weak: gains rest on a few stocks"],[60,"Orta","Moderate"],[75,"Sağlıklı","Healthy"],[101,"Çok güçlü","Very strong"]],
+  explain:{tr:"Endeks yükselirken bu oran düşüyorsa yükseliş daralıyor demektir.", en:"If this share falls while the index rises, the rally is narrowing."}},
+ {key:"nfci", pillar:"fin", w:8, unit:"", dec:3, bands:[[-0.6,0],[-0.4,15],[-0.2,35],[0,60],[0.3,85],[0.6,100]],
+  name:{tr:"Chicago Fed finansal koşullar endeksi (NFCI)", en:"Chicago Fed National Financial Conditions Index (NFCI)"},
+  levels:[[-0.4,"Gevşek: kredi ve likidite bol","Loose: ample credit and liquidity"],[-0.1,"Ortalamadan gevşek","Looser than average"],[0.1,"Ortalama","Average"],[0.5,"Sıkı","Tight"],[99,"Çok sıkı","Very tight"]],
+  explain:{tr:"Para, borç ve hisse piyasalarındaki 105 göstergeden üretilir; 0 tarihsel ortalamadır. Haftalık.", en:"Built from 105 money, debt and equity market measures; 0 is the historical average. Weekly."}},
+ {key:"stlfsi", pillar:"fin", w:7, unit:"", dec:2, bands:[[-1,0],[-0.5,15],[0,40],[1,70],[2,90],[3,100]],
+  name:{tr:"St. Louis Fed finansal stres endeksi", en:"St. Louis Fed Financial Stress Index"},
+  levels:[[-0.5,"Stres ortalamanın belirgin altında","Stress well below average"],[0,"Ortalamanın altında","Below average"],[1,"Ortalamanın üstünde","Above average"],[99,"Yüksek stres","High stress"]],
+  explain:{tr:"Faiz, kredi primi ve oynaklık serilerinden üretilen haftalık stres endeksi; 0 normaldir.", en:"Weekly stress index built from rates, credit spreads and volatility; 0 is normal."}},
+ {key:"fwd_pe", pillar:"deger", w:20, unit:"", dec:1, bands:[[14,0],[16,20],[18,45],[20,65],[22,85],[24,100]],
+  name:{tr:"S&P 500 ileri 12 ay F/K", en:"S&P 500 forward 12-month P/E"},
+  levels:[[16,"Ucuz","Cheap"],[18,"Makul","Reasonable"],[20,"Ortalamanın üstü","Above average"],[22,"Pahalı","Expensive"],[99,"Çok pahalı","Very expensive"]],
+  explain:{tr:"Değerleme kısa vadeli düşüşü öngörmez ama bir şok geldiğinde düşüşün ne kadar derin olabileceğini belirler.", en:"Valuation does not predict short-term declines, but it shapes how deep a fall can be when a shock hits."}},
+ {key:"erp", pillar:"deger", w:20, unit:"%", dec:2, bands:[[0,100],[1,90],[2,70],[3,45],[4,20],[5,0]],
+  derive: d => { const pe = d.fwd_pe, tp = d.tips10; if (!(pe && tp && pe.value > 0 && okNum(tp.value))) return null;
+    const pv = pe.prev > 0 && okNum(tp.prev) ? 100 / pe.prev - tp.prev : null;
     return {value: 100 / pe.value - tp.value, prev: pv, date: pe.date + " / " + tp.date, source: tp.source, calc: `100 / ${fmt(pe.value,1)} − ${fmt(tp.value,2)}`}; },
-  levels:[[1,"Neredeyse yok: hisse tahvile göre çok pahalı"],[2,"Düşük"],[3,"İnce"],[4,"Normal"],[99,"Cazip"]],
-  explain:"Hisse sahibi olmanın risksiz reel getiriye göre ek getirisi. Prim inceldikçe faiz şoklarına karşı yastık azalır."},
- {key:"hy_tight", name:"Kredi rahatlığı (HY primi ne kadar dar?)", pillar:"duygu", w:15, unit:"%", dec:2, bands:[[2.5,100],[3,75],[3.5,50],[4.5,20],[6,0]],
+  name:{tr:"Hisse risk primi (ileri kâr getirisi − 10Y reel faiz)", en:"Equity risk premium (forward earnings yield − 10Y real yield)"},
+  levels:[[1,"Neredeyse yok: hisse tahvile göre çok pahalı","Almost none: stocks very expensive vs. bonds"],[2,"Düşük","Low"],[3,"İnce","Thin"],[4,"Normal","Normal"],[99,"Cazip","Attractive"]],
+  explain:{tr:"Hisse sahibi olmanın risksiz reel getiriye göre ek getirisi. Prim inceldikçe faiz şoklarına karşı yastık azalır.", en:"Extra return for owning stocks over the risk-free real yield. The thinner the premium, the smaller the cushion against rate shocks."}},
+ {key:"hy_tight", pillar:"duygu", w:15, unit:"%", dec:2, bands:[[2.5,100],[3,75],[3.5,50],[4.5,20],[6,0]],
   derive: d => d.hy_oas ? {...d.hy_oas} : null,
-  levels:[[3,"Çok dar: kredi riski düşük fiyatlanıyor (rehavet)"],[4,"Dar"],[5,"Normal"],[99,"Geniş: risk zaten fiyatlanmış"]],
-  explain:"Aynı veri, ters okuma: primin çok dar olması riskin ucuz fiyatlandığını, bir şokta genişleme payının büyük olduğunu gösterir."},
- {key:"aaii", name:"AAII bireysel yatırımcı (boğa − ayı)", pillar:"duygu", w:15, unit:" puan", dec:1, bands:[[-20,0],[-10,15],[0,35],[15,60],[30,85],[40,100]],
-  levels:[[-15,"Belirgin karamsarlık (ters gösterge: olumlu)"],[0,"Temkinli"],[15,"Ortalama iyimserlik"],[30,"Yüksek iyimserlik"],[999,"Aşırı iyimserlik: kırılgan"]],
-  explain:"Ters göstergedir: herkes iyimserken düşüş riski artar. Haftalık anket; tarihsel ortalama yaklaşık +6,5 puan."},
- {key:"curve", name:"Getiri eğrisi (10 yıl − 3 ay)", pillar:"yapi", w:15, unit:" puan", dec:2, bands:[[-1,90],[-0.5,75],[0,55],[0.25,40],[1,20],[2,0]],
-  levels:[[0,"Ters: durgunluk riski"],[0.5,"Düz"],[1.5,"Normal eğim"],[99,"Dik"]],
-  explain:"Ters eğri tarihsel olarak 6-18 ay sonra gelen durgunlukların güvenilir öncülerinden biridir."},
- {key:"conc", name:"Endeks yoğunlaşması (en büyük 7 hissenin S&P 500 ağırlığı)", pillar:"yapi", w:15, unit:"%", dec:0, bands:[[20,0],[25,30],[30,60],[35,85],[40,100]],
-  levels:[[25,"Normal"],[30,"Yüksek"],[35,"Çok yüksek"],[99,"Tarihi uç"]],
-  explain:"Endeks birkaç hisseye dayandıkça bu hisselerdeki bir düşüş tüm endeksi sürükler."}
+  name:{tr:"Kredi rahatlığı (HY primi ne kadar dar?)", en:"Credit complacency (how tight is the HY spread?)"},
+  levels:[[3,"Çok dar: kredi riski düşük fiyatlanıyor (rehavet)","Very tight: credit risk priced cheaply (complacency)"],[4,"Dar","Tight"],[5,"Normal","Normal"],[99,"Geniş: risk zaten fiyatlanmış","Wide: risk already priced in"]],
+  explain:{tr:"Aynı veri, ters okuma: primin çok dar olması riskin ucuz fiyatlandığını, bir şokta genişleme payının büyük olduğunu gösterir.", en:"Same data, read the other way: a very tight spread means risk is priced cheaply and has a lot of room to widen in a shock."}},
+ {key:"aaii", pillar:"duygu", w:15, unit:"", dec:1, bands:[[-20,0],[-10,15],[0,35],[15,60],[30,85],[40,100]],
+  name:{tr:"AAII bireysel yatırımcı (boğa − ayı)", en:"AAII individual investors (bulls − bears)"},
+  levels:[[-15,"Belirgin karamsarlık (ters gösterge: olumlu)","Clear pessimism (contrarian: positive)"],[0,"Temkinli","Cautious"],[15,"Ortalama iyimserlik","Average optimism"],[30,"Yüksek iyimserlik","High optimism"],[999,"Aşırı iyimserlik: kırılgan","Extreme optimism: fragile"]],
+  explain:{tr:"Ters göstergedir: herkes iyimserken düşüş riski artar. Haftalık anket; tarihsel ortalama yaklaşık +6,5 puan.", en:"A contrarian gauge: when everyone is optimistic, downside risk rises. Weekly survey; historical average about +6.5 points."}},
+ {key:"curve", pillar:"yapi", w:15, unit:"", dec:2, bands:[[-1,90],[-0.5,75],[0,55],[0.25,40],[1,20],[2,0]],
+  name:{tr:"Getiri eğrisi (10 yıl − 3 ay)", en:"Yield curve (10-year − 3-month)"},
+  levels:[[0,"Ters: durgunluk riski","Inverted: recession risk"],[0.5,"Düz","Flat"],[1.5,"Normal eğim","Normal slope"],[99,"Dik","Steep"]],
+  explain:{tr:"Ters eğri tarihsel olarak 6-18 ay sonra gelen durgunlukların güvenilir öncülerinden biridir.", en:"An inverted curve has historically been one of the more reliable leading signs of recessions 6–18 months later."}},
+ {key:"conc", pillar:"yapi", w:15, unit:"%", dec:0, bands:[[20,0],[25,30],[30,60],[35,85],[40,100]],
+  name:{tr:"Endeks yoğunlaşması (en büyük 7 hissenin S&P 500 ağırlığı)", en:"Index concentration (weight of the 7 largest stocks in the S&P 500)"},
+  levels:[[25,"Normal","Normal"],[30,"Yüksek","High"],[35,"Çok yüksek","Very high"],[99,"Tarihi uç","Historic extreme"]],
+  explain:{tr:"Endeks birkaç hisseye dayandıkça bu hisselerdeki bir düşüş tüm endeksi sürükler.", en:"The more the index depends on a few stocks, the more a fall in them drags down the whole index."}}
 ];
+function okNum(v){ return v !== null && v !== undefined && v !== "" && isFinite(Number(v)); }
 const riskInterp = (b, x) => { const a = [...b].sort((p,q) => p[0]-q[0]); if (x <= a[0][0]) return a[0][1]; if (x >= a[a.length-1][0]) return a[a.length-1][1];
   for (let i = 1; i < a.length; i++) if (x <= a[i][0]){ const [x0,y0] = a[i-1], [x1,y1] = a[i]; return y0 + (y1-y0) * (x-x0) / (x1-x0); } return a[a.length-1][1]; };
-const riskLevel = (lv, x) => { for (const [mx, t] of lv) if (x < mx) return t; return lv[lv.length-1][1]; };
-const riskLabel = v => v === null ? {t:"—", c:"mix"} : v < 2 ? {t:"Çok düşük", c:"pos"} : v < 4 ? {t:"Düşük", c:"pos"} : v < 6 ? {t:"Orta", c:"mix"} : v < 8 ? {t:"Yüksek", c:"neg"} : {t:"Çok yüksek", c:"neg"};
+const riskLevel = (lv, x) => { const i = lang === "en" ? 2 : 1; for (const l of lv) if (x < l[0]) return l[i]; return lv[lv.length-1][i]; };
+const riskLabel = v => { const r = L().rl; return v === null ? {t:"—", c:"mix"} : v < 2 ? {t:r[0], c:"pos"} : v < 4 ? {t:r[1], c:"pos"} : v < 6 ? {t:r[2], c:"mix"} : v < 8 ? {t:r[3], c:"neg"} : {t:r[4], c:"neg"}; };
 const subColor = v => v < 25 ? "var(--al)" : v < 50 ? "var(--c2)" : v < 70 ? "var(--takip)" : "var(--neg)";
-const okNum = v => v !== null && v !== undefined && v !== "" && isFinite(Number(v));
 function riskCompute(doc){
-  const raw = (doc && doc.indicators) || {};
+  const raw = (doc && doc.indicators) || {}, t = L();
   const rows = RISK_IND.map(def => {
     const d = def.derive ? def.derive(raw) : raw[def.key];
     if (!d || !okNum(d.value)) return {def, ok:false};
     const v = Number(d.value), pv = d.noPrev ? null : (okNum(d.prev) ? Number(d.prev) : null);
     const sub = riskInterp(def.bands, v), psub = pv === null ? null : riskInterp(def.bands, pv);
-    return {def, ok:true, d, v, pv, sub, psub, delta: psub === null ? null : sub - psub, level: riskLevel(def.levels, v)};
+    return {def, ok:true, d, v, pv, sub, delta: psub === null ? null : sub - psub, level: riskLevel(def.levels, v)};
   });
-  const comp = g => { const r = rows.filter(x => RISK_PILLARS[x.def.pillar][1] === g);
-    const tw = r.reduce((t,x)=>t+x.def.w,0), aw = r.filter(x=>x.ok).reduce((t,x)=>t+x.def.w,0);
-    const score = aw ? r.filter(x=>x.ok).reduce((t,x)=>t+x.sub*x.def.w,0) / aw / 10 : null;
-    const ch = r.filter(x => x.ok && x.delta !== null), cw = ch.reduce((t,x)=>t+x.def.w,0);
-    return {score, coverage: tw ? aw/tw : 0, change: cw ? ch.reduce((t,x)=>t+x.delta*x.def.w,0) / cw / 10 : null, nChange: ch.length,
+  const comp = g => { const r = rows.filter(x => PILLAR_G[x.def.pillar] === g);
+    const tw = r.reduce((s,x)=>s+x.def.w,0), aw = r.filter(x=>x.ok).reduce((s,x)=>s+x.def.w,0);
+    const score = aw ? r.filter(x=>x.ok).reduce((s,x)=>s+x.sub*x.def.w,0) / aw / 10 : null;
+    const ch = r.filter(x => x.ok && x.delta !== null), cw = ch.reduce((s,x)=>s+x.def.w,0);
+    return {score, coverage: tw ? aw/tw : 0, change: cw ? ch.reduce((s,x)=>s+x.delta*x.def.w,0) / cw / 10 : null, nChange: ch.length,
       worse: ch.filter(x => x.delta >= 5).length, better: ch.filter(x => x.delta <= -5).length}; };
   const S = comp("S"), F = comp("F");
-  const pillars = Object.entries(RISK_PILLARS).map(([k,[name,g]]) => { const r = rows.filter(x => x.def.pillar === k && x.ok);
-    const w = r.reduce((t,x)=>t+x.def.w,0), ch = r.filter(x => x.delta !== null), cw = ch.reduce((t,x)=>t+x.def.w,0);
-    return {k, name, g, score: w ? r.reduce((t,x)=>t+x.sub*x.def.w,0)/w : null, change: cw ? ch.reduce((t,x)=>t+x.delta*x.def.w,0)/cw : null}; });
+  const pillars = Object.keys(PILLAR_G).map(k => { const r = rows.filter(x => x.def.pillar === k && x.ok);
+    const w = r.reduce((s,x)=>s+x.def.w,0), ch = r.filter(x => x.delta !== null), cw = ch.reduce((s,x)=>s+x.def.w,0);
+    return {k, name: t.pillars[k], g: PILLAR_G[k], score: w ? r.reduce((s,x)=>s+x.sub*x.def.w,0)/w : null, change: cw ? ch.reduce((s,x)=>s+x.delta*x.def.w,0)/cw : null}; });
   const total = S.score !== null && F.score !== null ? 0.6*S.score + 0.4*F.score : (S.score ?? F.score);
+  const conf = pillars.filter(p => p.g === "S" && p.change !== null && p.change > 3), sg = t.sig;
   let sig;
-  const conf = pillars.filter(p => p.g === "S" && p.change !== null && p.change > 3);
-  if (S.score === null) sig = {t:"Veri yok", c:"mix", d:""};
-  else if (S.score >= 6) sig = {t:"Riskten kaçış", c:"neg", d:"Stres göstergeleri yüksek."};
-  else if (S.score >= 4) sig = S.change !== null && S.change > 0 ? {t:"Stres artıyor", c:"neg", d:"Stres orta seviyede ve son bir ayda yükseldi."} : {t:"Stres orta ama geriliyor", c:"mix", d:"Stres orta seviyede, son bir ayda geriledi."};
-  else if (conf.length >= 2 || (S.worse >= 3 && S.worse > S.better)) sig = {t:"Erken uyarı: stres düşük ama yükseliyor", c:"mix", d:`Stres seviyesi hâlâ düşük; ancak son bir ayda ${conf.length} stres grubunda (${conf.map(p => p.name).join(", ") || "—"}) risk puanı yükseldi; belirgin kötüleşen gösterge sayısı ${S.worse}, iyileşen ${S.better}. Bu bir satış sinyali değil, izleme sinyalidir: stres skorunun 4'ü aşması, HY kredi priminin %4'e yaklaşması ya da VIX/VIX3M oranının 1'i geçmesi teyit olur.`};
-  else sig = {t:"Risk iştahı sağlıklı", c:"pos", d:"Stres göstergeleri düşük ve belirgin bir bozulma yok."};
+  if (S.score === null) sig = {t:sg.none, c:"mix", d:""};
+  else if (S.score >= 6) sig = {t:sg.off[0], c:"neg", d:sg.off[1]};
+  else if (S.score >= 4) sig = S.change !== null && S.change > 0 ? {t:sg.up[0], c:"neg", d:sg.up[1]} : {t:sg.down[0], c:"mix", d:sg.down[1]};
+  else if (conf.length >= 2 || (S.worse >= 3 && S.worse > S.better)) sig = {t:sg.early, c:"mix", d:sg.earlyD(conf.length, conf.map(p => p.name).join(", ") || "—", S.worse, S.better)};
+  else sig = {t:sg.ok[0], c:"pos", d:sg.ok[1]};
   return {rows, S, F, total, pillars, sig};
 }
-const chg10 = (v, n) => v === null ? '<span class="muted">1 ay önceye göre: —</span>' : `<span style="color:${v > 0.05 ? "var(--neg)" : v < -0.05 ? "var(--al)" : "var(--muted)"}">1 ay önceye göre ${v > 0 ? "+" : ""}${fmt(v,1)}</span>${n ? ` <span class="muted">(${n} göstergeye göre)</span>` : ""}`;
+const chg10 = (v, n) => { const t = L(); return v === null ? `<span class="muted">${t.chg}: —</span>` : `<span style="color:${v > 0.05 ? "var(--neg)" : v < -0.05 ? "var(--al)" : "var(--muted)"}">${t.chg} ${v > 0 ? "+" : ""}${fmt(v,1)}</span>${n ? ` <span class="muted">${t.chgN(n)}</span>` : ""}`; };
 function riskTile(title, v, change, sub, n){
   const l = riskLabel(v);
   return `<div class="rtile"><span class="eyebrow">${title}</span><div class="rnum"><b>${v === null ? "—" : fmt(v,1)}</b><span>/10</span></div>
@@ -353,59 +448,72 @@ function riskTile(title, v, change, sub, n){
     <span class="small">${chg10(change, n)}</span><span class="small muted">${sub}</span></div>`;
 }
 function riskIndCard(x){
-  const def = x.def;
-  if (!x.ok) return `<div class="rind off"><div class="rindh"><b>${esc(def.name)}</b><span class="dir mix">veri yok</span></div><p class="muted">${esc(def.explain)}</p></div>`;
-  const u = def.unit, prev = x.pv !== null ? `${fmt(x.pv, def.dec)}${u}${x.d.prevDate ? " (" + esc(x.d.prevDate) + ")" : ""}` : "—";
-  const dl = x.delta === null ? "" : ` · risk puanı ${x.delta > 0 ? "+" : ""}${fmt(x.delta,0)}`;
-  return `<div class="rind"><div class="rindh"><b>${esc(def.name)}</b><span class="rsub" style="background:${subColor(x.sub)}">${fmt(x.sub,0)}</span></div>
+  const def = x.def, t = L();
+  if (!x.ok) return `<div class="rind off"><div class="rindh"><b>${esc(tr2(def.name))}</b><span class="dir mix">${t.noData}</span></div><p class="muted">${esc(tr2(def.explain))}</p></div>`;
+  const u = def.unit === " bp" ? " bp" : def.unit;
+  const prev = x.pv !== null ? `${fmt(x.pv, def.dec)}${u}${x.d.prevDate ? " (" + esc(x.d.prevDate) + ")" : ""}` : "—";
+  const dl = x.delta === null ? "" : ` · ${t.riskPts} ${x.delta > 0 ? "+" : ""}${fmt(x.delta,0)}`;
+  return `<div class="rind"><div class="rindh"><b>${esc(tr2(def.name))}</b><span class="rsub" style="background:${subColor(x.sub)}">${fmt(x.sub,0)}</span></div>
     <div class="rval"><b class="mono">${fmt(x.v, def.dec)}${u}</b>${x.d.date ? ` <span class="muted mono" style="font-size:12px">${esc(x.d.date)}</span>` : ""}</div>
     <div class="rbar"><i style="width:${x.sub}%;background:${subColor(x.sub)}"></i></div>
     <p><b>${esc(x.level)}</b></p>
-    <p class="muted" style="font-size:12.5px">1 ay önce: ${prev}${dl}${x.d.calc ? ` · hesap: ${esc(x.d.calc)}` : ""}</p>
+    <p class="muted" style="font-size:12.5px">${t.prev}: ${prev}${dl}${x.d.calc ? ` · ${t.calc}: ${esc(x.d.calc)}` : ""}</p>
     ${x.d.note ? `<p style="font-size:12.5px">${esc(x.d.note)}</p>` : ""}
-    <p class="muted" style="font-size:12.5px">${esc(def.explain)}</p>
-    ${x.d.source ? `<p class="muted" style="font-size:12px">Kaynak: ${linkify(x.d.source)}</p>` : ""}</div>`;
+    <p class="muted" style="font-size:12.5px">${esc(tr2(def.explain))}</p>
+    ${x.d.source ? `<p class="muted" style="font-size:12px">${t.source}: ${linkify(x.d.source)}</p>` : ""}</div>`;
 }
 function renderRisk(){
-  const P = $("pane"), d = RISK[0];
-  if (!d){ P.innerHTML = '<div class="card"><p class="muted">Henüz yayınlanmış risk ölçümü yok.</p></div>'; return; }
+  const P = $("pane"), docs = RISK(), d = docs[0], t = L();
+  if (!d){ P.innerHTML = `<div class="card"><p class="muted">${t.noRisk}</p></div>`; return; }
   const R = riskCompute(d);
-  const group = g => R.rows.filter(x => RISK_PILLARS[x.def.pillar][1] === g);
-  const pill = R.pillars.map(p => `<div class="rpil"><span>${esc(p.name)} <span class="muted" style="font-size:12px">(${p.g === "S" ? "stres" : "kırılganlık"})</span></span>
+  const group = g => R.rows.filter(x => PILLAR_G[x.def.pillar] === g);
+  const pill = R.pillars.map(p => `<div class="rpil"><span>${esc(p.name)} <span class="muted" style="font-size:12px">(${p.g === "S" ? t.gS : t.gF})</span></span>
       <div class="rbar"><i style="width:${p.score ?? 0}%;background:${subColor(p.score ?? 0)}"></i></div><b class="mono">${p.score === null ? "—" : fmt(p.score,0)}</b>
       <span class="muted mono" style="font-size:12px">${p.change === null ? "" : (p.change > 0 ? "+" : "") + fmt(p.change,0)}</span></div>`).join("");
-  const hist = RISK.slice(0, 12).map(x => { const c = riskCompute(x); return `<tr><td class="mono">${esc(x.asOf || fmtDate(x.createdAt))}</td><td class="num">${c.total === null ? "—" : fmt(c.total,1)}</td><td class="num">${c.S.score === null ? "—" : fmt(c.S.score,1)}</td><td class="num">${c.F.score === null ? "—" : fmt(c.F.score,1)}</td><td>${esc(c.sig.t)}</td></tr>`; });
+  const hist = docs.slice(0, 12).map(x => { const c = riskCompute(x); return `<tr><td class="mono">${esc(x.asOf || fmtDate(x.createdAt))}</td><td class="num">${c.total === null ? "—" : fmt(c.total,1)}</td><td class="num">${c.S.score === null ? "—" : fmt(c.S.score,1)}</td><td class="num">${c.F.score === null ? "—" : fmt(c.F.score,1)}</td><td>${esc(c.sig.t)}</td></tr>`; });
   P.innerHTML = `
-    <div class="card"><span class="eyebrow">Piyasa riski · ${esc(d.asOf || "")}</span><h3>ABD hisse piyasası risk ölçümü</h3>${d.summary ? `<p>${esc(d.summary)}</p>` : ""}</div>
+    <div class="card"><span class="eyebrow">${t.riskEyebrow} · ${esc(d.asOf || "")}</span><h3>${t.riskTitle}</h3>${d.summary ? `<p>${esc(d.summary)}</p>` : ""}</div>
     <div class="rtiles">
-      ${riskTile("Genel risk", R.total, R.S.change !== null && R.F.change !== null ? 0.6*R.S.change + 0.4*R.F.change : R.S.change, "0,6 × stres + 0,4 × kırılganlık", R.S.nChange + R.F.nChange)}
-      ${riskTile("Anlık stres", R.S.score, R.S.change, `Kredi, oynaklık, trend, finansal koşullar · veri kapsamı %${fmt(R.S.coverage*100,0)}`, R.S.nChange)}
-      ${riskTile("Kırılganlık", R.F.score, R.F.change, `Değerleme, rahatlık, döngü · veri kapsamı %${fmt(R.F.coverage*100,0)}`, R.F.nChange)}
+      ${riskTile(t.tGen, R.total, R.S.change !== null && R.F.change !== null ? 0.6*R.S.change + 0.4*R.F.change : R.S.change, t.tGenSub, R.S.nChange + R.F.nChange)}
+      ${riskTile(t.tS, R.S.score, R.S.change, t.tSSub(fmt(R.S.coverage*100,0)), R.S.nChange)}
+      ${riskTile(t.tF, R.F.score, R.F.change, t.tFSub(fmt(R.F.coverage*100,0)), R.F.nChange)}
     </div>
-    <div class="card"><div class="head"><h3>Sinyal</h3><span class="dir ${R.sig.c}">${esc(R.sig.t)}</span></div><p>${esc(R.sig.d)}</p>
-      <p class="muted" style="font-size:12.5px">Ölçek: 0–2 çok düşük · 2–4 düşük · 4–6 orta · 6–8 yüksek · 8–10 çok yüksek. Stres “şu an piyasa zorlanıyor mu?”, kırılganlık “bir şok gelirse düşüş ne kadar sert olabilir?” sorusunu yanıtlar.</p></div>
-    <div class="card"><h3>Gruplar (0–100 risk puanı)</h3><div class="rpils">${pill}</div></div>
-    <h2>Anlık stres göstergeleri</h2><div class="rgrid">${group("S").map(riskIndCard).join("")}</div>
-    <h2>Kırılganlık göstergeleri</h2><div class="rgrid">${group("F").map(riskIndCard).join("")}</div>
-    ${arr(d.context).length ? `<div class="card"><h3>Bağlam</h3><ul class="clean">${arr(d.context).map(c => `<li>${esc(typeof c === "string" ? c : c.text)}${c && c.source ? ` <span class="muted" style="font-size:12px">(${linkify(c.source)})</span>` : ""}</li>`).join("")}</ul></div>` : ""}
-    ${RISK.length > 1 ? `<div class="card"><h3>Geçmiş ölçümler</h3>${table(["Tarih","Genel","Stres","Kırılganlık","Sinyal"], hist)}</div>` : ""}
-    <div class="card"><h3>Yöntem</h3>
-      <p>Her gösterge, uzun dönem tarihsel aralığına göre belirlenmiş eşiklerle 0–100 arası bir risk puanına çevrilir (0 = en düşük risk). Puanlar ağırlıklandırılarak iki ayrı skor üretilir ve 10'luk ölçeğe indirilir: <b>anlık stres</b> (kredi primleri, oynaklık, trend ve genişlik, finansal koşul endeksleri) ve <b>kırılganlık</b> (değerleme, yatırımcı rahatlığı, getiri eğrisi ve endeks yoğunlaşması). Eksik veri olan göstergenin ağırlığı diğerlerine dağıtılır. 1 aylık değişim yalnızca 1 ay önceki değeri bilinen göstergelerle hesaplanır.</p>
-      <details><summary>Eşik tablosu ve ağırlıklar</summary>${table(["Gösterge","Grup","Ağırlık","Eşikler (değer → risk puanı)"], RISK_IND.map(x => `<tr><td class="min">${esc(x.name)}</td><td>${esc(RISK_PILLARS[x.pillar][0])}</td><td class="num">${x.w}</td><td class="min2 mono" style="font-size:12px">${[...x.bands].sort((a,b)=>a[0]-b[0]).map(b => `${fmt(b[0], x.dec)} → ${b[1]}`).join(" · ")}</td></tr>`))}</details>
-      <p class="foot">Bu ölçüm eğitim ve bilgilendirme amaçlıdır; piyasa zamanlaması aracı ya da kişiye özel tavsiye değildir. Eşikler tarihsel davranışa dayanır ve gelecekte farklı çalışabilir.</p></div>`;
+    <div class="card"><div class="head"><h3>${t.signal}</h3><span class="dir ${R.sig.c}">${esc(R.sig.t)}</span></div><p>${esc(R.sig.d)}</p>
+      <p class="muted" style="font-size:12.5px">${t.scale}</p></div>
+    <div class="card"><h3>${t.groups}</h3><div class="rpils">${pill}</div></div>
+    <h2>${t.hS}</h2><div class="rgrid">${group("S").map(riskIndCard).join("")}</div>
+    <h2>${t.hF}</h2><div class="rgrid">${group("F").map(riskIndCard).join("")}</div>
+    ${arr(d.context).length ? `<div class="card"><h3>${t.context}</h3><ul class="clean">${arr(d.context).map(c => `<li>${esc(typeof c === "string" ? c : c.text)}${c && c.source ? ` <span class="muted" style="font-size:12px">(${linkify(c.source)})</span>` : ""}</li>`).join("")}</ul></div>` : ""}
+    ${docs.length > 1 ? `<div class="card"><h3>${t.history}</h3>${table(t.histHead, hist)}</div>` : ""}
+    <div class="card"><h3>${t.method}</h3><p>${t.methodText}</p>
+      <details><summary>${t.bands}</summary>${table(t.bandHead, RISK_IND.map(x => `<tr><td class="min">${esc(tr2(x.name))}</td><td>${esc(t.pillars[x.pillar])}</td><td class="num">${x.w}</td><td class="min2 mono" style="font-size:12px">${[...x.bands].sort((a,b)=>a[0]-b[0]).map(b => `${fmt(b[0], x.dec)} → ${b[1]}`).join(" · ")}</td></tr>`))}</details>
+      <p class="foot">${t.methodFoot}</p></div>`;
 }
 
 /* ---------- boot ---------- */
 let tab = (location.hash || "").replace("#","") === "risk" ? "risk" : "ozet";
 function render(){
+  const t = L(), oz = OZ(), rk = RISK();
+  document.documentElement.lang = lang;
+  document.title = t.docTitle;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t[el.dataset.i18nHtml]; });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.k === tab)));
+  $("stDate").textContent = oz ? (oz.researchDate || fmtDate(oz.createdAt)) : "—";
+  $("stCut").textContent = oz ? (oz.dataCutoff || "—") : "—";
+  $("stRisk").textContent = rk[0] ? (rk[0].asOf || fmtDate(rk[0].createdAt)) : "—";
+  $("built").textContent = t.built + fmtDate(BUILT);
   if (tab === "risk") renderRisk(); else renderOzet();
 }
-$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = b.dataset.k; try { history.replaceState(null, "", "#" + tab); } catch {} render(); });
-$("stDate").textContent = OZ ? (OZ.researchDate || fmtDate(OZ.createdAt)) : "—";
-$("stCut").textContent = OZ ? (OZ.dataCutoff || "—") : "—";
-$("stRisk").textContent = RISK[0] ? (RISK[0].asOf || fmtDate(RISK[0].createdAt)) : "—";
-$("built").textContent = "Son yayın: " + fmtDate(BUILT);
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = b.dataset.k; try { history.replaceState(null, "", location.pathname + location.search + "#" + tab); } catch {} render(); });
+document.querySelector(".lang").addEventListener("click", e => {
+  const b = e.target.closest("[data-lang]"); if (!b || b.dataset.lang === lang) return;
+  lang = b.dataset.lang;
+  try { localStorage.setItem("insights.lang", lang); } catch {}
+  try { const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); } catch {}
+  render();
+});
 $("yr").textContent = new Date().getFullYear();
 render();
 })();

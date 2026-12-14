@@ -5,7 +5,7 @@ Public page with two sections taken from the private **SE Finder Radar** researc
 - **Özet**: daily market summary, this week's calendar and the research candidates with their scores
 - **Piyasa riski**: US equity market risk gauge (stress and fragility)
 
-Personal portfolio data is never published. `build.py` only embeds fields on an allow-list and refuses to build if public text looks like it mentions personal holdings.
+The page has a TR / EN switch (remembered in the browser; `?lang=en` opens the English version). Personal portfolio data is never published. `build.py` only embeds fields on an allow-list and refuses to build if public text looks like it mentions personal holdings, or if the Turkish and English files disagree on candidates, scores or indicator values.
 
 ## Files
 
@@ -13,8 +13,8 @@ Personal portfolio data is never published. `build.py` only embeds fields on an 
 |---|---|
 | `index.html` | The built page. This is the only file the web server needs. |
 | `src/template.html` | Page layout and rendering code. Data is injected at build time. |
-| `data/ozet.json` | Public summary data (latest analysis, cleaned). |
-| `data/risk.json` | Risk measurements, newest first, at most 12. |
+| `data/ozet.json`, `data/ozet.en.json` | Public summary data in Turkish and English (latest analysis, cleaned). |
+| `data/risk.json`, `data/risk.en.json` | Risk measurements in Turkish and English, newest first, at most 12. |
 | `build.py` | Validates the data and writes `index.html`. |
 
 ## Updating

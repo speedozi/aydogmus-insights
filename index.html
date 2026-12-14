@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piyasa Notları · aydogmus.org</title>
+<meta name="description" content="ABD piyasaları için günlük araştırma özeti ve piyasa riski ölçümü. Yatırım tavsiyesi değildir.">
+<meta property="og:title" content="Piyasa Notları · aydogmus.org">
+<meta property="og:description" content="ABD piyasaları için günlük araştırma özeti ve piyasa riski ölçümü.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#EEF2F0; --surface:#FFFFFF; --surface-2:#F6F8F7; --ink:#15201C; --muted:#5A6762; --line:#D5DDD9;
+  --accent:#1D5C86; --accent-soft:#E1ECF4;
+  --al:#237A4B; --al-bg:#E2F2E8; --takip:#9A6412; --takip-bg:#F8ECD6;
+  --star:#5443B8; --star-bg:#E9E6FA; --yv:#5E6664; --yv-bg:#E8EBEA;
+  --neg:#A63A2E; --neg-bg:#F7E3E0; --c2:#6E8F3A;
+  --f-disp:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0E1412; --surface:#151D1A; --surface-2:#1A2320; --ink:#E3EAE7; --muted:#95A29D; --line:#2A3531;
+    --accent:#6AB0DE; --accent-soft:#16303F;
+    --al:#6FCB96; --al-bg:#16301F; --takip:#E3B060; --takip-bg:#35290F;
+    --star:#A99BF5; --star-bg:#26214A; --yv:#A5AEAB; --yv-bg:#232B28;
+    --neg:#F08C7F; --neg-bg:#3A1C18; --c2:#9CC06A;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.55;padding:0 16px}
+a{color:var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 56px;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3,h4{font-family:var(--f-disp);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:28px;font-weight:700}
+h2{font-size:19px;font-weight:600}
+h3{font-size:15.5px;font-weight:600}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.site{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px}
+.site a{text-decoration:none;font-weight:500}
+.site a:hover{text-decoration:underline}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.brand{display:flex;flex-direction:column;gap:4px;max-width:70ch}
+.brand .sub{color:var(--muted);font-size:13.5px}
+.status{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.status .kv{display:flex;flex-direction:column;gap:1px;min-width:0}
+.status .kv b{font-family:var(--f-mono);font-weight:500;font-size:13px}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tab{border:0;background:none;padding:9px 14px;cursor:pointer;color:var(--muted);font:inherit;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pane{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.summary{font-size:15.5px;line-height:1.65;max-width:80ch}
+.counts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.sym{font-family:var(--f-mono);font-weight:500;white-space:nowrap}
+td.num{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+td .small{font-size:12px;color:var(--muted);display:block;margin-top:3px}
+.min{min-width:160px}.min2{min-width:240px}
+.lbl{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:500;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.lbl.al{color:var(--al);background:var(--al-bg)}
+.lbl.takip{color:var(--takip);background:var(--takip-bg)}
+.lbl.star{color:var(--star);background:var(--star-bg)}
+.lbl.yv{color:var(--yv);background:var(--yv-bg)}
+.dir{font-family:var(--f-mono);font-size:11.5px;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.dir.pos{color:var(--al);background:var(--al-bg)}
+.dir.neg{color:var(--neg);background:var(--neg-bg)}
+.dir.mix{color:var(--takip);background:var(--takip-bg)}
+.score{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.meter{width:64px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent)}
+.agexp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.agx{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.agx h4{margin:0 0 4px;font-size:14px;font-weight:600}
+.agx p{font-size:13.5px;line-height:1.5}
+.agstale{background:var(--takip-bg);color:var(--takip);padding:8px 10px;border-radius:6px;font-size:13.5px}
+.agh{margin:8px 0 2px;font-size:15px}
+.aglist{list-style:none;margin:0;padding:0}
+.agi{display:grid;grid-template-columns:130px 1fr;gap:10px;padding:8px 0 8px 10px;border-top:1px solid var(--line);border-left:3px solid transparent}
+.agi.imp-yüksek{border-left-color:var(--neg)}
+.agi.imp-orta{border-left-color:var(--takip)}
+.agi.imp-düşük{border-left-color:var(--line)}
+.agt{font-size:12.5px;color:var(--muted)}
+.age{font-weight:600}
+.agd{font-size:13.5px;margin-top:2px}
+.agw{font-size:13px;margin-top:2px}
+.agday{border-top:1px solid var(--line)}
+.agday summary{cursor:pointer;padding:9px 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.agdl{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.agday.is-today .agdl{color:var(--accent)}
+.agsum{font-size:13.5px;flex:1;min-width:0}
+.aghi{font-family:var(--f-mono);font-size:11px;color:var(--neg);border:1px solid currentColor;border-radius:99px;padding:0 6px}
+@media (max-width:640px){.agi{grid-template-columns:1fr;gap:2px}}
+.rtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.rtile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.rtile .rnum{display:flex;align-items:baseline;gap:4px}
+.rtile .rnum b{font-family:var(--f-disp);font-size:40px;line-height:1}
+.rtile .rnum span{color:var(--muted)}
+.rtile .small{font-size:12.5px;display:block}
+.rmeter,.rbar{width:100%;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.rmeter i,.rbar i{display:block;height:100%}
+.rpils{display:flex;flex-direction:column;gap:8px}
+.rpil{display:grid;grid-template-columns:minmax(150px,260px) minmax(0,1fr) 36px 36px;gap:10px;align-items:center;font-size:13.5px}
+@media (max-width:560px){.rpil{grid-template-columns:minmax(0,1fr) 36px 30px}.rpil .rbar{grid-column:1/-1;grid-row:2}}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.rind{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;min-width:0}
+.rind.off{opacity:.75}
+.rindh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.rsub{font-family:var(--f-mono);font-size:12px;font-weight:600;color:#fff;border-radius:4px;padding:2px 7px;min-width:34px;text-align:center}
+.rval b{font-size:18px}
+.head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+details summary{cursor:pointer;font-weight:600}
+.foot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;max-width:95ch}
+.disc{background:var(--takip-bg);border:1px solid color-mix(in srgb,var(--takip) 40%,transparent);border-radius:8px;padding:10px 14px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="site" aria-label="Site">
+    <a href="/">← aydogmus.org</a>
+    <span class="muted mono" style="font-size:12px" id="built"></span>
+  </nav>
+
+  <header class="top">
+    <div class="brand">
+      <span class="eyebrow">Araştırma notları · ABD piyasaları</span>
+      <h1>Piyasa Notları</h1>
+      <span class="sub">Makro, sektör, hisse ve ETF taramasının günlük özeti ile ABD hisse piyasası için risk ölçümü. Claude ile web kaynaklarından derlenir ve hafta içi her sabah güncellenir.</span>
+    </div>
+  </header>
+
+  <p class="disc"><b>Yatırım tavsiyesi değildir.</b> Bu sayfa kişisel araştırma notlarıdır; kimsenin finansal durumu dikkate alınmadan hazırlanır. Etiketler (AL adayı, TAKİP ET, STAR adayı, YETERSİZ VERİ) aracın kendi araştırma sınıflarıdır, alım-satım önerisi değildir. Veriler hatalı veya eski olabilir; kaynaklarını kontrol edin.</p>
+
+  <section class="status" aria-label="Veri durumu">
+    <div class="kv"><span class="eyebrow">Araştırma tarihi</span><b id="stDate">—</b></div>
+    <div class="kv"><span class="eyebrow">Veri kapsamı</span><b id="stCut">—</b></div>
+    <div class="kv"><span class="eyebrow">Risk ölçümü</span><b id="stRisk">—</b></div>
+  </section>
+
+  <nav class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-k="ozet">Özet</button>
+    <button class="tab" role="tab" data-k="risk">Piyasa riski</button>
+  </nav>
+  <main id="pane" class="pane"></main>
+
+  <p class="foot">Bu sayfa araştırma ve bilgilendirme amaçlıdır; yatırım danışmanlığı kapsamında değildir. Analist hedef fiyatları getiri beklentisi değildir. Geçmiş performans gelecekteki sonuçları garanti etmez; yatırımlar değer kaybedebilir. © <span id="yr"></span> aydogmus.org</p>
+</div>
+
+<script id="ozet-data" type="application/json">{"researchDate":"2026-12-12","createdAt":"2026-12-12T03:15:00+03:00","disclaimer":"Bu analiz araştırma ve karar desteği içindir, kişiye özel yatırım tavsiyesi değildir. Etiketler aracın araştırma sınıflarıdır. Analist hedef fiyatları getiri beklentisi değildir. Geçmiş performans gelecekteki sonuçları garanti etmez. Yatırımlar değer kaybedebilir.","dataCutoff":"12 Aralık 2026, 02:50 TSİ (ABD piyasaları 11 Aralık kapanışı; altın, kur ve Bitcoin 12 Aralık 02:49)","candidates":[{"symbol":"AVGO","kind":"hisse","scores":{"buyume":5,"veri":3.5,"temel":4.5,"analist":4.5,"risk":2,"degerleme":3.5,"kalite":4.5},"why":"Güçlü Q4 FY26 sonuçlarından sonra 11 Aralık'ta sabah %6'nın üzerinde yükseldi. Son 12 ay geliri 89,1 mlr $ (+%48,7), HBK 7,83 $ (+%100).","name":"Broadcom"},{"symbol":"NVDA","kind":"hisse","scores":{"buyume":5,"veri":4,"temel":4.5,"analist":3.5,"risk":1,"degerleme":4.5,"kalite":2.5},"why":"10 Aralık'ta −%5,5 ile 125,57 $'a düştükten sonra 11 Aralık'ı +%1,56 ile 127,53 $'dan kapattı; gün içinde 123,88 $ ile yeni 52 haftalık dibi gördü. Son 12 ay geliri 361,8 mlr $ (+%93).","name":"NVIDIA"},{"symbol":"MU","kind":"hisse","scores":{"buyume":5,"veri":3.5,"temel":4.5,"analist":4,"risk":1.5,"degerleme":3,"kalite":4},"why":"11 Aralık'ı +%6,62 ile 756,75 $'dan kapattı; 17 Aralık'ta kapanış sonrası Q1 FY27 sonuçlarını açıklayacak, şirket brüt marjı ~%86,25 olarak yönlendirdi.","name":"Micron"},{"symbol":"MSFT","kind":"hisse","scores":{"buyume":4,"veri":3,"temel":4.5,"analist":4.5,"risk":3,"degerleme":4,"kalite":5},"why":"9 Aralık'ta gün içinde 454 $ civarına indi ve 10 Aralık satışında 100 mlr $'ın üzerinde değer kaybetti. Son 12 ay geliri 346,5 mlr $ (+%17,9), HBK 19,15 $ (+%36).","name":"Microsoft"},{"symbol":"GOOGL","kind":"hisse","scores":{"buyume":4,"veri":2.5,"temel":4.5,"analist":4.5,"risk":3,"degerleme":4,"kalite":4.5},"why":"10 Aralık'ta 100 mlr $'ın üzerinde değer kaybetti; JPMorgan 2027 için Alphabet'i en iyi internet seçimleri arasında saydı. Son 12 ay HBK 19,12 $ (+%88,8).","name":"Alphabet"},{"symbol":"AMZN","kind":"hisse","scores":{"buyume":4,"veri":2.5,"temel":4,"analist":4.5,"risk":3,"degerleme":3,"kalite":4},"why":"JPMorgan 2027 seçimleri arasında; AWS re:Invent'te yapay zekâ ajanlarına odaklandı. 62 analistin ortalama hedefi 326 $.","name":"Amazon"},{"symbol":"LLY","kind":"hisse","scores":{"buyume":5,"veri":2.5,"temel":4.5,"analist":3.5,"risk":3.5,"degerleme":2,"kalite":5},"why":"Son 12 ay geliri 86,5 mlr $ (+%45,5), HBK 30,81 $ (+%50,7); 52 haftalık zirveye yakın. UBS hedefini 1.720 $'a yükseltti.","name":"Eli Lilly"},{"symbol":"JPM","kind":"hisse","scores":{"buyume":3,"veri":2,"temel":4,"analist":3.5,"risk":3.5,"degerleme":3.5,"kalite":4},"why":"İleri F/K 12,9, temettü verimi %2,0; yüksek faiz ortamı net faiz gelirini destekliyor.","name":"JPMorgan Chase"},{"symbol":"XOM","kind":"hisse","scores":{"buyume":2,"veri":2,"temel":3.5,"analist":3.5,"risk":3,"degerleme":3.5,"kalite":3.5},"why":"Brent 11 Aralık'ta %6,3 düşüşle 84,5 $'a indi. Şirket 2027'de ~5 mn varil/gün üretim ve 20 mlr $ geri alım hedefliyor.","name":"ExxonMobil"},{"symbol":"COST","kind":"hisse","scores":{"buyume":3,"veri":2.5,"temel":4,"analist":3,"risk":4,"degerleme":1.5,"kalite":5},"why":"Q1 FY27 sonuçları beklentiyi aştı; benzer mağaza satışları benzin ve kur hariç +%7,7. İleri F/K 48,5 ile çok pahalı.","name":"Costco"},{"symbol":"PG","kind":"hisse","scores":{"buyume":2,"veri":2,"temel":3.5,"analist":3.5,"risk":4.5,"degerleme":2.5,"kalite":4.5},"why":"Yatırımcı gününde 2027–2030 için 10 mlr $'a kadar verimlilik tasarrufu planı açıkladı; defansif nakit akışı.","name":"Procter & Gamble"},{"symbol":"ECHO","kind":"hisse","scores":{"buyume":1.5,"veri":1.5,"temel":2,"analist":4,"risk":1.5,"degerleme":null,"kalite":1.5},"why":"11 Aralık'ı 94,14 $ ile kapattı; bağlı şirket Hughes Satellite Systems Ağustos'ta Chapter 11'e başvurdu. Veri eksik.","name":"EchoStar"},{"symbol":"VOO","kind":"ETF","scores":{"buyume":3.5,"veri":4,"temel":4.5,"analist":null,"risk":4,"degerleme":3,"kalite":5},"why":"Çok düşük masraf (%0,03) ve geniş çeşitlendirme; S&P 500 zirvenin ~%10 altında.","name":"Vanguard S&P 500 ETF"},{"symbol":"SGOV","kind":"ETF","scores":{"buyume":1,"veri":3,"temel":5,"analist":null,"risk":5,"degerleme":4,"kalite":5},"why":"Fed'in 2027'de iki ek artış sinyali kısa vadeli getiriyi yüksek tutuyor; fiyat riski çok düşük.","name":"iShares 0-3 Month Treasury Bond ETF"},{"symbol":"GLDM","kind":"ETF","scores":{"buyume":2,"veri":2.5,"temel":3.5,"analist":null,"risk":3,"degerleme":3.5,"kalite":4.5},"why":"En düşük masraflı fiziki altın fonlarından (%0,10); ons 11 Aralık'ta %1,15 toparlandı, merkez bankası rezervleri artıyor.","name":"SPDR Gold MiniShares"},{"symbol":"IAU","kind":"ETF","scores":{"buyume":2,"veri":2,"temel":3.5,"analist":null,"risk":3,"degerleme":3,"kalite":4.5},"why":"Daha derin likidite ve dar alım-satım farkı; masrafı GLDM'nin 2,5 katı.","name":"iShares Gold Trust"},{"symbol":"SMH","kind":"ETF","scores":{"buyume":4.5,"veri":2.5,"temel":4,"analist":null,"risk":1.5,"degerleme":3.5,"kalite":4},"why":"Broadcom ve Micron'un 11 Aralık toparlanması ve düşük ileri çarpanlar; Nvidia ağırlığı %18.","name":"VanEck Semiconductor ETF"},{"symbol":"SOXQ","kind":"ETF","scores":{"buyume":4.5,"veri":2.5,"temel":4,"analist":null,"risk":1.5,"degerleme":3.5,"kalite":4},"why":"SMH'den düşük masraf (%0,19) ve daha dengeli ağırlıklar; zirvenin ~%37 altında.","name":"Invesco PHLX Semiconductor ETF"},{"symbol":"XLV","kind":"ETF","scores":{"buyume":3.5,"veri":2.5,"temel":4,"analist":null,"risk":4,"degerleme":3,"kalite":4.5},"why":"Defansif büyüme ve teknoloji satışlarına düşük korelasyon; 1 yıllık getiri %20,6.","name":"Health Care Select Sector SPDR"},{"symbol":"XLF","kind":"ETF","scores":{"buyume":3,"veri":2,"temel":4,"analist":null,"risk":3,"degerleme":3.5,"kalite":4},"why":"Yüksek faiz ortamı ve makul değerlemeler; piyasa satışları sektörde baskı yarattı.","name":"Financial Select Sector SPDR"},{"symbol":"IBIT","kind":"ETF","scores":{"buyume":2,"veri":3,"temel":2.5,"analist":null,"risk":1,"degerleme":3,"kalite":3.5},"why":"7–10 Aralık'ta spot ETF'lere net +768 mn $ giriş; Bitcoin zirvenin %63 altında, çok yüksek oynaklık.","name":"iShares Bitcoin Trust"}],"id":"w202612120315","agenda":{"horizon":[{"detail":"Konsensüs okunmadı.","imp":"yüksek","event":"ABD Q3 GSYH 3. tahmini, Kasım kişisel gelir/PCE ve dayanıklı mallar","why":"Fed'in tercih ettiği enflasyon ölçüsü.","time":"23 Aralık 16:30 (tahmini)"},{"detail":"","imp":"düşük","event":"ABD Noel tatili (piyasalar kapalı)","why":"Yıl sonu düşük likidite.","time":"25 Aralık"},{"detail":"","imp":"orta","event":"FOMC 8–9 Aralık toplantı tutanakları","why":"2027 artış patikasına dair ipuçları.","time":"30 Aralık 22:00"},{"detail":"Politika faizi %36 (10 Aralık'ta sabit).","imp":"yüksek","event":"TCMB faiz kararı","why":"TL varlıklar ve bankalar.","time":"21 Ocak 2027, 14:00"}],"notes":"ABD verilerinin konsensüsleri bu çalıştırmada okunamadı; saatler NY Fed takvimine dayanıyor ve geçici. BoJ karar saati teyit edilmedi.","sources":[{"date":"2026-12-11","url":"https://finance.yahoo.com/markets/live/stock-market-today-friday-december-11-dow-sp-500-nasdaq-091820304.html","title":"Yahoo Finance: Borsa canlı blog (11 Aralık 2026)"},{"date":"2026-12-11","url":"https://247wallst.com/investing/2026/12/11/oracle-stock-is-down-61-before-earnings-buy-the-dip/","title":"24/7 Wall St: Oracle bilanço öncesi"},{"date":"2026-12-11","url":"https://www.financecalendar.com/events/category/central-banks-monetary-policy/day/2026-12-14/","title":"FinanceCalendar: Merkez bankası takvimi"},{"date":"2026-12-11","url":"https://tradingeconomics.com/commodity/brent-crude-oil","title":"Trading Economics: Brent petrol"},{"date":"2026-12-12","url":"https://www.bloomberght.com/doviz/dolar","title":"BloombergHT: Dolar/TL"},{"date":"2026-10-26","url":"https://www.newyorkfed.org/research/calendars/i-dec26.html","title":"New York Fed: Ekonomik gösterge takvimi (Aralık 2026)"},{"date":"2026-12-04","url":"https://fool.com/investing/2026/12/04/micron-reports-dec-17-the-memory-cycle-number-to-watch","title":"Motley Fool: Micron 17 Aralık'ta açıklıyor"},{"date":"2026-12-11","url":"https://tradingeconomics.com/japan/interest-rate","title":"Trading Economics: BoJ faiz oranı"}],"asOf":"12 Aralık 2026, 03:15 TSİ","expectations":[{"text":"Cuma günü S&P 500 +%0,28 ile 7.066'ya, Nasdaq +%1,09 ile yükseldi, Dow −%0,31 geriledi; yarı iletkenler (Broadcom, Micron) toparlandı, VIX 23,25'e indi. Haftalık bazda S&P −%3,2 ile Kasım ortasından beri en kötü haftasını geçirdi.","title":"Bugünün havası"},{"text":"Pazartesi kapanış sonrası Oracle (şirket rehberi HBK 1,85–1,93 $, gelir büyümesi %30–34), Salı Anthropic hisselerinde ~303 mn adetlik kilit sonu ve Perşembe kapanış sonrası Micron (brüt marj rehberi ~%86,25) yapay zekâ altyapı talebini ve finansmanını sınayacak.","title":"Haftanın ana konusu: yapay zekâ finansmanı testi"},{"text":"Fed 9 Aralık'ta faizi %4,00–4,25'e artırdı ve 2027 için iki artış sinyali verdi; Waller'a göre Ocak artışı ~%75 fiyatlanıyor. 17 Aralık'ta BoE (~%90 artış fiyatlanıyor) ve ECB (faiz %2,5), 18 Aralık'ta BoJ (%1,25 → konsensüs %1,50) karar verecek.","title":"Merkez bankası haftası"},{"text":"Brent İran geriliminin azalma umuduyla Cuma %6,3 düşüşle 84,5 $'a, Ağustos'tan beri en düşük seviyeye indi; ons altın +%1,15 ile 3.726 $, gram altın 6.125 TL.","title":"Petrol ve altın"},{"text":"TCMB 10 Aralık'ta politika faizini %36'da tuttu; sonraki PPK 21 Ocak 2027. Dolar/TL 51,15, Euro/TL 55,33 (12 Aralık 02:49).","title":"Türkiye"}],"week":{"label":"14–18 Aralık","days":[{"iso":"2026-12-14","label":"Pzt 14 Aralık","items":[{"detail":"Konsensüs %6,30, önceki %6,09.","imp":"düşük","short":"Hindistan TÜFE","event":"Hindistan Kasım TÜFE","why":"RBI'ın 50 bp artışından sonra enflasyonun seyri.","time":"Saat okunmadı"},{"detail":"Şirket rehberi: gelir büyümesi %30–34, düzeltilmiş HBK 1,85–1,93 $. Bekleyen sipariş 664 mlr $, yaklaşık yarısı OpenAI'ye bağlı.","imp":"yüksek","short":"Oracle bilançosu","event":"Oracle Q2 FY27 bilançosu","why":"Yapay zekâ bulutu ve veri merkezi finansmanı kaygısının ilk büyük testi.","time":"ABD kapanış sonrası"}]},{"iso":"2026-12-15","label":"Sal 15 Aralık","items":[{"detail":"Ekim ÜFE yıllık %6,5; Kasım konsensüsü okunmadı (saat tahmini).","imp":"orta","short":"ABD ÜFE","event":"ABD Kasım ÜFE ve Empire State imalat endeksi","why":"Boru hattı enflasyonu ve Ocak Fed artış beklentisi.","time":"16:30"},{"detail":"~303 mn hisse (dolaşımın ~%21'i) satılabilir hale geliyor.","imp":"orta","short":"Anthropic kilit sonu","event":"Anthropic hisselerinde satış kısıtlamasının bitmesi","why":"Yapay zekâ değerlemeleri ve risk iştahı için test.","time":"Gün içi"}]},{"iso":"2026-12-16","label":"Çar 16 Aralık","items":[{"detail":"Faiz %2 (4 Kasım'da artırıldı).","imp":"düşük","short":"Riksbank kararı","event":"İsveç Riksbank faiz kararı","why":"Avrupa'da eşzamanlı sıkılaşma.","time":"11:30"},{"detail":"Konsensüs okunmadı (saat tahmini).","imp":"orta","short":"ABD perakende","event":"ABD Kasım perakende satışlar","why":"Petrol düşüşü öncesi tüketici talebinin gücü.","time":"16:30"},{"detail":"Konsensüs okunmadı.","imp":"düşük","short":"ABD sanayi üretimi","event":"ABD Kasım sanayi üretimi ve kapasite kullanımı","why":"Büyüme momentumu.","time":"17:15"},{"detail":"(tahmini) HBK beklentisi 1,45 $, gelir 8,74 mlr $.","imp":"düşük","short":"Lennar bilançosu","event":"Lennar bilançosu","why":"Yüksek faizde konut sektörü.","time":"ABD kapanış sonrası"}]},{"iso":"2026-12-17","label":"Per 17 Aralık","items":[{"detail":"Faiz %4; artış ~%90 fiyatlanıyor.","imp":"orta","short":"BoE kararı","event":"İngiltere Merkez Bankası faiz kararı","why":"Küresel eşzamanlı sıkılaşma, dolar ve altın.","time":"15:00"},{"detail":"Faiz %2,5 (29 Ekim'de sabit).","imp":"orta","short":"ECB kararı","event":"ECB faiz kararı","why":"Euro, dolar ve küresel faizler; Euro/TL kuru.","time":"16:15"},{"detail":"Konsensüs okunmadı.","imp":"orta","short":"ABD veriler","event":"ABD işsizlik başvuruları, konut başlangıçları, Philly Fed","why":"İşgücü piyasasının dayanıklılığı ve Fed beklentisi.","time":"16:30"},{"detail":"Brüt marj rehberi ~%86,25 (önceki çeyrek %87); ~1 mlr $ tek seferlik maliyet okumayı bulandırabilir.","imp":"yüksek","short":"Micron bilançosu","event":"Micron Q1 FY27 bilançosu","why":"Bellek döngüsü ve yapay zekâ talebinin en net göstergesi.","time":"ABD kapanış sonrası"},{"detail":"(tahmini) HBK beklentileri: Accenture 3,95 $, Nike 0,39 $, Cintas 1,37 $, Paychex 1,28 $.","imp":"orta","short":"Accenture, Nike bilançoları","event":"Accenture, Nike, Cintas, Paychex bilançoları","why":"Kurumsal yapay zekâ harcaması (Accenture) ve tüketici talebi (Nike).","time":"ABD açılış öncesi/kapanış sonrası"}]},{"iso":"2026-12-18","label":"Cum 18 Aralık","items":[{"detail":"Konsensüs %2,6, önceki %2,2.","imp":"orta","short":"Japonya TÜFE","event":"Japonya Kasım ulusal çekirdek TÜFE","why":"BoJ kararından saatler önce son enflasyon verisi.","time":"02:30"},{"detail":"Faiz %1,25; konsensüs %1,50.","imp":"yüksek","short":"BoJ kararı","event":"BoJ faiz kararı ve politika açıklaması","why":"Yen carry trade, ABD getirileri ve riskli varlıklar için kritik.","time":"06:00 (tahmini)"},{"detail":"Konsensüs okunmadı.","imp":"düşük","short":"Michigan güveni","event":"ABD Michigan tüketici güveni (nihai)","why":"Tüketici enflasyon beklentileri.","time":"18:00"},{"detail":"(tahmini) HBK beklentisi 0,23 $.","imp":"düşük","short":"Carnival bilançosu","event":"Carnival bilançosu","why":"Petrol düşüşünün seyahat şirketlerine etkisi.","time":"Saat okunmadı"}]}]},"tzNote":"Saatler TSİ'dir (UTC+3). ABD verileri kış saatinde ABD Doğu saati + 8 saat (Kasım başı–Mart ortası); yaz saatinde + 7.","todayISO":"2026-12-12"},"summary":"11 Aralık Cuma günü ABD borsaları karışık kapandı: S&P 500 +%0,28 ile 7.066, Nasdaq +%1,09, Dow −%0,31. Broadcom (%6–9) ve Micron (+%6,6) toparlanmaya öncülük etti; Nvidia gün içinde 123,88 $ ile yeni 52 haftalık dibi gördükten sonra 127,53 $'dan kapattı. S&P 500 haftayı −%3,2 ile tamamladı, VIX 26,23'ten 23,25'e geriledi. Brent, İran geriliminin azalma umuduyla %6,3 düşüşle 84,5 $'a (Ağustos'tan beri en düşük) inerken 10 yıllık getiri %4,88–4,90'a, dolar endeksi 105,5'e geriledi; ons altın +%1,15 ile 3.726 $, gram altın 6.125 TL, Bitcoin ~46.900 $'da yatay. Japonya'da 10 yıllık tahvil getirisi %2,54 ile 7 ayın dibine indi, Nikkei ~%3,8 düştü, USD/JPY 161,3; BoJ'un 18 Aralık'ta faizi %1,50'ye artırması bekleniyor. Önceki analize göre aday listesi değişmedi; XOM'un büyüme puanı petrol düşüşüyle 2,5'ten 2'ye indi, NVDA ve MU'nun veri puanları güncel fiyatlarla yükseldi. Son piyasa riski ölçümünde (11 Aralık) VIX/VIX3M oranı 1,015 ile ters vade yapısına dönmüş, yüksek getirili kredi primi ise 3,60 puanda sakin kalmıştı; VIX'in Cuma 23,25'e inmesi oranın yeniden 1'in altına dönmüş olabileceğini düşündürüyor. Haftanın en önemli beklentileri: 14 Aralık kapanış sonrası Oracle ve 17 Aralık Micron bilançoları ile 17–18 Aralık'taki BoE, ECB ve BoJ kararları."}</script>
+<script id="risk-data" type="application/json">[{"id":"r202612110306","asOf":"11 Aralık 2026","summary":"VIX 10 Aralık'ta 26,23'e sıçrayıp 3 aylık VIX'i (25,83) geçti; oran 1,015 ile Kasım ortasından bu yana ilk kez ters vade yapısına döndü (1 ay önce 0,909), SPY ise 703,50 ile 52 haftalık zirvesinin %10 altına indi. Kredi primi buna henüz eşlik etmiyor: yüksek getirili prim 8 Aralık'ta 3,60 (1 ay önce 3,43), yatırım notlu prim 0,95 ve tahvil volatilitesi MOVE 9 Aralık'ta 88,74 ile bir ay öncesinin (98,43) altında; NFCI ve St. Louis stres endeksi de 4 Aralık itibarıyla gevşek bölgede. Piyasa genişliği zayıflıyor (200 günlük ortalama üstündeki hisse oranı 63,8'den 56,9'a), 10 yıl − 3 ay farkı 0,54'e yassıldı; AAII boğa-ayı farkı +5,7 ile 1 ay önceki −20,6'dan belirgin iyileşmiş ama anket 10 Aralık satışından önce yapıldı. Haftalık ve günlük verilerin çoğu 10 Aralık hareketini henüz yansıtmıyor; bu bir alım-satım önerisi değil, göstergelerin durum özetidir.","indicators":{"hy_oas":{"note":"Prim 3 Aralık'taki 3,48'den 7 Aralık'ta 3,63'e açıldı, 8 Aralık'ta 3,60; 25-26 Kasım zirvesi 3,77'nin altında.","date":"8 Aralık 2026","prev":3.43,"source":{"date":"2026-12-11","url":"https://fred.stlouisfed.org/series/BAMLH0A0HYM2","title":"FRED: ICE BofA US High Yield OAS (BAMLH0A0HYM2)"},"value":3.6,"prevDate":"2 Kasım 2026"},"ig_oas":{"note":"Yatırım notlu primde belirgin stres yok (3 Ara 0,93 → 7 Ara 0,96 → 8 Ara 0,95).","date":"8 Aralık 2026","prev":0.94,"source":{"date":"2026-12-11","url":"https://fred.stlouisfed.org/series/BAMLC0A0CM","title":"FRED: ICE BofA US Corporate OAS (BAMLC0A0CM)"},"value":0.95,"prevDate":"2 Kasım 2026"},"vix":{"note":"10 Aralık'ta tek günde +%26,5 (9 Ara 20,73); gün içi 26,53'e çıktı. 20 Kasım'daki 35,89 kapanış zirvesinin altında.","date":"10 Aralık 2026","prev":17.49,"source":{"date":"2026-12-11","url":"https://www.investing.com/indices/volatility-s-p-500","title":"Investing.com: CBOE VIX"},"value":26.23,"prevDate":"11 Kasım 2026"},"vix_term":{"note":"VIX 26,23 / VIX3M 25,83, 10 Ara: oran 1'i aştı, vade yapısı ters döndü (backwardation). Son 5 iş günü: 4 Ara 0,961, 7 Ara 0,977, 8 Ara 0,957, 9 Ara 0,939.","date":"10 Aralık 2026","prev":0.909,"source":{"date":"2026-12-11","url":"https://www.investing.com/indices/cboe-s-p500-3-m-volitlity-historical-data","title":"Investing.com: VIX3M tarihsel veri"},"calc":"26,23 / 25,83 = 1,015 (10 Ara kapanışları); önceki: 17,49 / 19,24 = 0,909 (11 Kas)","value":1.015,"prevDate":"11 Kasım 2026"},"move":{"note":"Tahvil volatilitesi 20 Kasım zirvesi 106,31'den geriledi; hisse tarafındaki gerginliğe tahvil tarafı eşlik etmiyor.","date":"9 Aralık 2026","prev":98.43,"source":{"date":"2026-12-11","url":"https://www.investing.com/indices/ice-bofaml-move-historical-data","title":"Investing.com: ICE BofAML MOVE tarihsel veri"},"value":88.74,"prevDate":"12 Kasım 2026"},"spx_200":{"note":"Kaynak sayfa bayat olduğu için değer güvenilir sayılmadı ve boş bırakıldı.","date":"11 Aralık 2026","prev":null,"source":{"date":"2026-12-11","url":"https://financhill.com/stock-price-chart/spy-technical-analysis","title":"Financhill: SPY teknik analiz"},"value":null,"prevDate":null},"dd":{"note":"SPY 10 Aralık'ta −%2,93 ile 703,50'de kapandı; 4 Aralık'taki −6,85'ten derinleşti ve düzeltme eşiğine (−%10) dayandı.","date":"10 Aralık 2026","prev":null,"source":{"date":"2026-12-11","url":"https://stockanalysis.com/etf/spy/","title":"StockAnalysis: SPY"},"calc":"(703,50 / 781,62 − 1) × 100 = −9,99","value":-9.99,"prevDate":null},"breadth":{"note":"3 Aralık'taki 61,75'ten dört gün üst üste geriledi; 20 Kasım dibi 45,92 idi.","date":"9 Aralık 2026","prev":63.81,"source":{"date":"2026-12-11","url":"https://www.investing.com/indices/sp-500-stocks-above-200-day-average-historical-data","title":"Investing.com: S&P 500 hisselerinin 200 günlük ortalama üstü oranı (S5TH)"},"value":56.88,"prevDate":"11 Kasım 2026"},"nfci":{"note":"Gevşek bölgede, beş haftadır çok hafif sıkılaşıyor; sonraki veri 16 Aralık.","date":"4 Aralık 2026","prev":-0.441,"source":{"date":"2026-12-11","url":"https://fred.stlouisfed.org/series/NFCI","title":"FRED: Chicago Fed National Financial Conditions Index (NFCI)"},"value":-0.422,"prevDate":"6 Kasım 2026"},"stlfsi":{"note":"27 Kasım'daki −0,1419'dan geriledi (stres azaldı); 10 Aralık satışını yansıtmıyor.","date":"4 Aralık 2026","prev":-0.4898,"source":{"date":"2026-12-11","url":"https://fred.stlouisfed.org/series/STLFSI4","title":"FRED: St. Louis Fed Financial Stress Index (STLFSI4)"},"value":-0.4519,"prevDate":"6 Kasım 2026"},"fwd_pe":{"note":"5 yıllık ortalama 19,7, 10 yıllık 19,1; 30 Eylül'de 19,0, 20 Kasım'da 17,1.","date":"4 Aralık 2026","prev":null,"source":{"date":"2026-12-11","url":"https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf","title":"FactSet Earnings Insight, 4 Aralık 2026"},"value":17.5,"prevDate":null},"tips10":{"note":"3 Aralık'taki 2,95'ten geriledi.","date":"8 Aralık 2026","prev":null,"source":{"date":"2026-12-11","url":"https://fred.stlouisfed.org/series/DFII10","title":"FRED: 10 yıllık TIPS reel getirisi (DFII10)"},"value":2.88,"prevDate":null},"aaii":{"note":"Boğa %41,5, nötr %22,6, ayı %35,8. Anket 10 Aralık satışından önce kapandı; tarihsel ortalamalar boğa 37,5, ayı 31,5.","date":"9 Aralık 2026","prev":-20.6,"source":{"date":"2026-12-11","url":"https://www.aaii.com/sentimentsurvey","title":"AAII Sentiment Survey"},"calc":"41,5 − 35,8 = 5,7; önceki: 30,8 − 51,4 = −20,6","value":5.7,"prevDate":"11 Kasım 2026"},"curve":{"note":"Eğri pozitif ama yassılaşıyor: 3 Ara 0,74 → 4 Ara 0,67 → 8 Ara 0,64 → 9 Ara 0,54.","date":"9 Aralık 2026","prev":null,"source":{"date":"2026-12-11","url":"https://fred.stlouisfed.org/series/T10Y3M","title":"FRED: 10 yıl − 3 ay Hazine farkı (T10Y3M)"},"value":0.54,"prevDate":null},"conc":{"note":"Motley Fool'un 7 Aralık güncellemesi; 10 Aralık'taki Nvidia düşüşünü yansıtmıyor olabilir.","date":"Aralık 2026","prev":null,"source":{"date":"2026-12-11","url":"https://www.fool.com/research/magnificent-seven-sp-500/","title":"Motley Fool: Magnificent Seven ve S&P 500"},"value":32.6,"prevDate":null}},"createdAt":"2026-12-11T03:06:00+03:00","context":[{"text":"10 Aralık'ta S&P 500 yapay zekâ finansmanı kaygısı ve şahin Fed beklentisiyle −%2,91 düşüşle 7.046,57'ye indi; SPY −%2,93 ile 703,50'de kapandı ve 52 haftalık zirvesinin yaklaşık %10 altına geldi.","source":{"date":"2026-12-11","url":"https://stockanalysis.com/etf/spy/","title":"StockAnalysis: SPY"}},{"text":"VIX 10 Aralık'ta 20,73'ten 26,23'e sıçradı ve 3 aylık VIX'i (25,83) geçti; bu, 20-25 Kasım stres dalgasından bu yana ilk ters vade yapısı. Kasım dalgasında VIX 20 Kasım'da 35,89, VIX3M 30,94 ile kapanmıştı.","source":{"date":"2026-12-11","url":"https://www.investing.com/indices/volatility-s-p-500-historical-data","title":"Investing.com: VIX tarihsel veri"}},{"text":"Kredi tarafında yüksek getirili prim 8 Aralık'ta 3,60 ile hafif açılırken MOVE 9 Aralık'ta 88,74'e geriledi; tahvil ve kredi piyasası hisse satışına henüz eşlik etmiyor.","source":{"date":"2026-12-11","url":"https://fred.stlouisfed.org/series/BAMLH0A0HYM2","title":"FRED: ICE BofA US High Yield OAS (BAMLH0A0HYM2)"}},{"text":"FactSet'in 4 Aralık raporuna göre 4. çeyrek kâr büyümesi beklentisi %29,5 (30 Eylül'de %27,6), 2026 için %34,4 ve 2027 için %16,5; kâr beklentileri yükselirken fiyat gerilediği için ileri F/K 17,5 ile 5 ve 10 yıllık ortalamaların altında.","source":{"date":"2026-12-11","url":"https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf","title":"FactSet Earnings Insight, 4 Aralık 2026"}}]}]</script>
+<script>
+(() => {
+"use strict";
+const BUILT = "2026-12-14T08:51:14+00:00";
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const txt = v => (v === null || v === undefined || v === "") ? '<span class="muted">—</span>' : esc(v);
+const arr = v => Array.isArray(v) ? v : [];
+const fmt = (v, d=2) => (v===null||v===undefined||!isFinite(v)) ? "—" : Number(v).toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtDate = iso => { try { return new Date(iso).toLocaleString("tr-TR",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Istanbul"}); } catch { return iso || "—"; } };
+const read = id => { try { return JSON.parse($(id).textContent); } catch { return null; } };
+function linkify(s){
+  if (!s) return "";
+  if (typeof s === "object"){
+    const t = esc(s.title || s.url || ""), d = s.date ? ` <span class="muted">(${esc(s.date)})</span>` : "";
+    return (s.url && /^https?:\/\//.test(s.url)) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">${t}</a>${d}` : t + d;
+  }
+  return esc(s);
+}
+function table(head, rows){ return `<div class="tablewrap"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`; }
+
+const OZ = read("ozet-data"), RISK = arr(read("risk-data"));
+
+/* ---------- scoring (same rules as the research tool) ---------- */
+const WEIGHTS = [["temel",20],["buyume",20],["kalite",15],["degerleme",15],["analist",10],["risk",10],["veri",10]];
+const LABELS = {al:"AL adayı",takip:"TAKİP ET",star:"STAR adayı",yv:"YETERSİZ VERİ"};
+function scoreOf(item){
+  const s = item && item.scores || {};
+  let sum = 0, w = 0, missing = 0, low = false;
+  for (const [k,wt] of WEIGHTS){
+    const v = s[k];
+    if (typeof v !== "number" || !isFinite(v)) { missing++; continue; }
+    const c = Math.max(0, Math.min(5, v)); sum += c*wt; w += wt; if (c <= 1) low = true;
+  }
+  const total = w ? sum / w : null, veri = typeof s.veri === "number" ? s.veri : null;
+  let key;
+  if (total === null || missing > 2 || (veri !== null && veri < 2)) key = "yv";
+  else if (total >= 4.0 && (veri ?? 0) >= 3 && !low) key = "star";
+  else if (total >= 3.4) key = "al";
+  else key = "takip";
+  return {total, key};
+}
+const labelHtml = k => `<span class="lbl ${k}">${LABELS[k]}</span>`;
+const scoreHtml = sc => sc.total === null ? '<span class="muted mono">—</span>' : `<span class="score"><span class="meter"><i style="width:${(sc.total/5*100).toFixed(0)}%"></i></span><span class="mono">${sc.total.toFixed(2)}</span></span>`;
+
+/* ---------- Özet ---------- */
+function localISO(){ const d = new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Istanbul"})); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function agendaHtml(ag){
+  if (!ag || typeof ag !== "object") return "";
+  const today = localISO();
+  const row = i => `<li class="agi imp-${esc(i.imp||"orta")}"><div class="agt mono">${esc(i.time||"")}</div>
+    <div><div class="age">${esc(i.event||"")}</div>${i.detail ? `<div class="agd">${esc(i.detail)}</div>` : ""}${i.why ? `<div class="agw muted">${esc(i.why)}</div>` : ""}</div></li>`;
+  const list = items => arr(items).length ? `<ul class="aglist">${arr(items).map(row).join("")}</ul>` : `<p class="muted">Bu gün için önemli bir olay yok.</p>`;
+  const stale = ag.todayISO && ag.todayISO < today;
+  const t = ag.today || {};
+  const days = arr((ag.week||{}).days).filter(d => !d.iso || d.iso >= today);
+  return `<div class="card">
+    <div class="head"><span class="eyebrow">Bugün ve bu hafta: beklentiler</span><span class="mono muted" style="font-size:12px">${esc(ag.asOf||"")}</span></div>
+    ${arr(ag.expectations).length ? `<div class="agexp">${arr(ag.expectations).map(e => `<div class="agx"><h4>${esc(e.title||"")}</h4><p>${esc(e.text||"")}</p></div>`).join("")}</div>` : ""}
+    ${stale ? `<p class="agstale">Beklentiler ${esc(ag.asOf||ag.todayISO)} tarihli; bir sonraki güncellemede yenilenecek.</p>` : ""}
+    ${!stale && arr(t.items).length ? `<h3 class="agh">Bugün · ${esc(t.label||"")}</h3>${list(t.items)}` : ""}
+    ${days.length ? `<h3 class="agh">Takvim · ${esc((ag.week||{}).label||"")}</h3>${days.map(d => { const its = arr(d.items), hi = its.filter(i => i.imp === "yüksek").length;
+      return `<details class="agday ${d.iso===today?"is-today":""}" ${d.iso===today?"open":""}><summary><span class="agdl">${esc(d.label||"")}</span><span class="agsum">${its.map(i => esc(i.short || String(i.event||"").split(":")[0])).join(" · ")}</span>${hi ? `<span class="aghi">${hi} önemli</span>` : ""}</summary>${list(its)}</details>`; }).join("")}` : ""}
+    ${arr(ag.horizon).length ? `<h3 class="agh">Ufukta</h3>${list(ag.horizon)}` : ""}
+    <p class="foot">${esc(ag.tzNote||"Saatler TSİ.")} ${esc(ag.notes||"")}</p>
+    ${arr(ag.sources).length ? `<details><summary>Kaynaklar (${arr(ag.sources).length})</summary><ul class="clean">${arr(ag.sources).map(s => `<li>${linkify(s)}</li>`).join("")}</ul></details>` : ""}
+  </div>`;
+}
+function renderOzet(){
+  const P = $("pane");
+  if (!OZ){ P.innerHTML = '<div class="card"><p class="muted">Henüz yayınlanmış özet yok.</p></div>'; return; }
+  const all = arr(OZ.candidates).map(x => ({...x, _sc: scoreOf(x)}));
+  const count = k => all.filter(x => x._sc.key === k).length;
+  const sorted = [...all].sort((a,b) => (b._sc.total ?? -1) - (a._sc.total ?? -1));
+  P.innerHTML = `
+    <div class="card">
+      <span class="eyebrow">Kısa özet</span>
+      <p class="summary">${txt(OZ.summary)}</p>
+      <div class="counts">${["star","al","takip","yv"].map(k => `${labelHtml(k)} <span class="mono">${count(k)}</span>`).join("&nbsp;&nbsp;")}</div>
+    </div>
+    ${agendaHtml(OZ.agenda)}
+    <h2>Araştırma adayları</h2>
+    ${table(["Sembol","Ad","Tür","Puan","Etiket","Öne çıkan"], sorted.map(x => `<tr><td class="sym">${esc(x.symbol)}</td><td class="min">${txt(x.name)}</td><td>${esc(x.kind||"")}</td><td>${scoreHtml(x._sc)}</td><td>${labelHtml(x._sc.key)}</td><td class="min2">${txt(x.why)}</td></tr>`))}
+    <div class="card"><h3>Puanlama</h3>
+      <p class="muted" style="font-size:13px">Her ölçüt 0–5 arası puanlanır: temel görünüm %20, büyüme %20, finansal kalite %15, değerleme %15, analist görüşü %10, risk %10 (5 = düşük risk), verinin güncelliği %10. STAR adayı: toplam ≥ 4,00, veri puanı ≥ 3 ve hiçbir ölçüt ≤ 1 değil. AL adayı: toplam ≥ 3,40. TAKİP ET: 3,40’ın altı. YETERSİZ VERİ: veri puanı 2’nin altında veya ikiden fazla ölçüt puanlanamadı. Etiketler araştırma sınıflarıdır, tavsiye değildir.</p></div>
+    ${OZ.disclaimer ? `<p class="foot">${esc(OZ.disclaimer)}</p>` : ""}`;
+}
+
+/* ---------- Piyasa riski ---------- */
+const RISK_PILLARS = {kredi:["Kredi","S"], vol:["Oynaklık","S"], trend:["Trend ve genişlik","S"], fin:["Finansal koşullar","S"], deger:["Değerleme","F"], duygu:["Rahatlık ve duyarlılık","F"], yapi:["Döngü ve yapı","F"]};
+const RISK_IND = [
+ {key:"hy_oas", name:"Yüksek getirili kredi primi (HY OAS)", pillar:"kredi", w:12, unit:"%", dec:2, bands:[[2.5,0],[3,15],[4,35],[5,60],[6.5,80],[8,100]],
+  levels:[[3,"Çok dar: kredi piyasası rahat, şirket borcuna talep güçlü"],[4,"Dar-normal: stres yok"],[5,"Normal: uzun dönem ortalamasına yakın"],[6.5,"Genişliyor: kredi stresi başlıyor"],[99,"Kriz bölgesi: kredi piyasası kapanıyor"]],
+  explain:"Riskli şirket tahvillerinin hazineye göre ek getirisi. Hisse piyasasından genellikle önce bozulur; durgunlukta %6-10'a çıkar."},
+ {key:"hy_chg", name:"HY primi – 1 aylık değişim", pillar:"kredi", w:10, unit:" bp", dec:0, bands:[[-50,0],[0,20],[50,50],[100,75],[200,100]],
+  derive: d => { const h = d.hy_oas; return h && isFinite(h.value) && h.value !== null && isFinite(h.prev) && h.prev !== null ? {value:(h.value-h.prev)*100, date:h.date, prevDate:h.prevDate, source:h.source, noPrev:true} : null; },
+  levels:[[-20,"Daralıyor: risk iştahı artıyor"],[20,"Yatay"],[60,"Hızlı genişleme: erken uyarı"],[120,"Sert genişleme: stres yayılıyor"],[9999,"Panik genişlemesi"]],
+  explain:"Seviyeden çok hız önemlidir: bir ayda 50 baz puanı aşan genişleme çoğu düzeltmeden önce görülür."},
+ {key:"ig_oas", name:"Yatırım yapılabilir kredi primi (IG OAS)", pillar:"kredi", w:8, unit:"%", dec:2, bands:[[0.8,0],[1,20],[1.3,45],[1.6,70],[2,90],[2.5,100]],
+  levels:[[1,"Çok dar"],[1.3,"Normal-dar"],[1.6,"Normal"],[2,"Genişliyor"],[99,"Stres"]],
+  explain:"Büyük, yüksek notlu şirketlerin borçlanma primi; bankacılık ve fonlama stresinde yükselir."},
+ {key:"vix", name:"VIX (S&P 500 1 aylık beklenen oynaklık)", pillar:"vol", w:12, unit:"", dec:2, bands:[[12,0],[15,15],[20,40],[25,60],[30,80],[40,100]],
+  levels:[[13,"Çok düşük: rehavet"],[17,"Normal-düşük"],[22,"Normal"],[30,"Yüksek: korku var"],[999,"Panik"]],
+  explain:"Opsiyon fiyatlarından türetilen beklenen oynaklık; uzun dönem ortalaması ~19-20."},
+ {key:"vix_term", name:"VIX / VIX3M (oynaklık vade yapısı)", pillar:"vol", w:10, unit:"", dec:3, bands:[[0.8,0],[0.9,25],[1,60],[1.1,85],[1.2,100]],
+  levels:[[0.9,"Normal (contango): yakın vadede korku yok"],[1,"Düzleşiyor: yakın vade riski fiyatlanıyor"],[1.1,"Ters (backwardation): akut stres"],[99,"Belirgin ters: panik"]],
+  explain:"Kısa vadeli oynaklığın 3 aylığa oranı. 1'in üstü, piyasanın 'şimdi' korktuğunu gösterir."},
+ {key:"move", name:"MOVE (ABD tahvil oynaklığı)", pillar:"vol", w:8, unit:"", dec:1, bands:[[70,0],[90,25],[110,50],[130,75],[160,100]],
+  levels:[[80,"Düşük"],[100,"Normal"],[120,"Yüksek: faiz belirsizliği"],[999,"Çok yüksek: tahvil piyasası stresi"]],
+  explain:"Tahvil piyasasının VIX'i. Faiz şokları hisse değerlemelerine ve kredi koşullarına aktarılır."},
+ {key:"spx_200", name:"S&P 500 – 200 günlük ortalamaya uzaklık", pillar:"trend", w:10, unit:"%", dec:1, bands:[[-15,100],[-10,90],[-5,70],[0,45],[5,15],[10,0]],
+  levels:[[-5,"Belirgin düşüş trendi"],[0,"200 günlüğün altında: trend bozuk"],[5,"Üstünde, yakın: trend zayıflıyor olabilir"],[12,"Sağlıklı yükseliş trendi"],[999,"Çok gerilmiş"]],
+  explain:"Uzun vadeli trend filtresi. Ortalamanın altında geçen dönemler tarihsel olarak daha oynak ve düşüş ağırlıklıdır."},
+ {key:"dd", name:"S&P 500 – 52 haftalık zirveden uzaklık", pillar:"trend", w:7, unit:"%", dec:1, bands:[[-30,100],[-20,85],[-10,50],[-5,25],[0,0]],
+  levels:[[-20,"Ayı piyasası"],[-10,"Düzeltme"],[-5,"Geri çekilme"],[0.01,"Zirveye yakın"]],
+  explain:"Endeksin son 52 haftanın zirvesinden yüzde uzaklığı."},
+ {key:"breadth", name:"200 günlük ortalamanın üstündeki S&P 500 hisseleri", pillar:"trend", w:8, unit:"%", dec:1, bands:[[15,100],[25,85],[40,60],[50,40],[60,20],[75,0]],
+  levels:[[25,"Çok zayıf genişlik"],[40,"Zayıf: yükseliş birkaç hisseye dayanıyor"],[60,"Orta"],[75,"Sağlıklı"],[101,"Çok güçlü"]],
+  explain:"Endeks yükselirken bu oran düşüyorsa yükseliş daralıyor demektir."},
+ {key:"nfci", name:"Chicago Fed finansal koşullar endeksi (NFCI)", pillar:"fin", w:8, unit:"", dec:3, bands:[[-0.6,0],[-0.4,15],[-0.2,35],[0,60],[0.3,85],[0.6,100]],
+  levels:[[-0.4,"Gevşek: kredi ve likidite bol"],[-0.1,"Ortalamadan gevşek"],[0.1,"Ortalama"],[0.5,"Sıkı"],[99,"Çok sıkı"]],
+  explain:"Para, borç ve hisse piyasalarındaki 105 göstergeden üretilir; 0 tarihsel ortalamadır. Haftalık."},
+ {key:"stlfsi", name:"St. Louis Fed finansal stres endeksi", pillar:"fin", w:7, unit:"", dec:2, bands:[[-1,0],[-0.5,15],[0,40],[1,70],[2,90],[3,100]],
+  levels:[[-0.5,"Stres ortalamanın belirgin altında"],[0,"Ortalamanın altında"],[1,"Ortalamanın üstünde"],[99,"Yüksek stres"]],
+  explain:"Faiz, kredi primi ve oynaklık serilerinden üretilen haftalık stres endeksi; 0 normaldir."},
+ {key:"fwd_pe", name:"S&P 500 ileri 12 ay F/K", pillar:"deger", w:20, unit:"", dec:1, bands:[[14,0],[16,20],[18,45],[20,65],[22,85],[24,100]],
+  levels:[[16,"Ucuz"],[18,"Makul"],[20,"Ortalamanın üstü"],[22,"Pahalı"],[99,"Çok pahalı"]],
+  explain:"Değerleme kısa vadeli düşüşü öngörmez ama bir şok geldiğinde düşüşün ne kadar derin olabileceğini belirler."},
+ {key:"erp", name:"Hisse risk primi (ileri kâr getirisi − 10Y reel faiz)", pillar:"deger", w:20, unit:"%", dec:2, bands:[[0,100],[1,90],[2,70],[3,45],[4,20],[5,0]],
+  derive: d => { const pe = d.fwd_pe, tp = d.tips10; if (!(pe && tp && pe.value > 0 && isFinite(tp.value) && tp.value !== null)) return null;
+    const pv = pe.prev > 0 && isFinite(tp.prev) && tp.prev !== null ? 100 / pe.prev - tp.prev : null;
+    return {value: 100 / pe.value - tp.value, prev: pv, date: pe.date + " / " + tp.date, source: tp.source, calc: `100 / ${fmt(pe.value,1)} − ${fmt(tp.value,2)}`}; },
+  levels:[[1,"Neredeyse yok: hisse tahvile göre çok pahalı"],[2,"Düşük"],[3,"İnce"],[4,"Normal"],[99,"Cazip"]],
+  explain:"Hisse sahibi olmanın risksiz reel getiriye göre ek getirisi. Prim inceldikçe faiz şoklarına karşı yastık azalır."},
+ {key:"hy_tight", name:"Kredi rahatlığı (HY primi ne kadar dar?)", pillar:"duygu", w:15, unit:"%", dec:2, bands:[[2.5,100],[3,75],[3.5,50],[4.5,20],[6,0]],
+  derive: d => d.hy_oas ? {...d.hy_oas} : null,
+  levels:[[3,"Çok dar: kredi riski düşük fiyatlanıyor (rehavet)"],[4,"Dar"],[5,"Normal"],[99,"Geniş: risk zaten fiyatlanmış"]],
+  explain:"Aynı veri, ters okuma: primin çok dar olması riskin ucuz fiyatlandığını, bir şokta genişleme payının büyük olduğunu gösterir."},
+ {key:"aaii", name:"AAII bireysel yatırımcı (boğa − ayı)", pillar:"duygu", w:15, unit:" puan", dec:1, bands:[[-20,0],[-10,15],[0,35],[15,60],[30,85],[40,100]],
+  levels:[[-15,"Belirgin karamsarlık (ters gösterge: olumlu)"],[0,"Temkinli"],[15,"Ortalama iyimserlik"],[30,"Yüksek iyimserlik"],[999,"Aşırı iyimserlik: kırılgan"]],
+  explain:"Ters göstergedir: herkes iyimserken düşüş riski artar. Haftalık anket; tarihsel ortalama yaklaşık +6,5 puan."},
+ {key:"curve", name:"Getiri eğrisi (10 yıl − 3 ay)", pillar:"yapi", w:15, unit:" puan", dec:2, bands:[[-1,90],[-0.5,75],[0,55],[0.25,40],[1,20],[2,0]],
+  levels:[[0,"Ters: durgunluk riski"],[0.5,"Düz"],[1.5,"Normal eğim"],[99,"Dik"]],
+  explain:"Ters eğri tarihsel olarak 6-18 ay sonra gelen durgunlukların güvenilir öncülerinden biridir."},
+ {key:"conc", name:"Endeks yoğunlaşması (en büyük 7 hissenin S&P 500 ağırlığı)", pillar:"yapi", w:15, unit:"%", dec:0, bands:[[20,0],[25,30],[30,60],[35,85],[40,100]],
+  levels:[[25,"Normal"],[30,"Yüksek"],[35,"Çok yüksek"],[99,"Tarihi uç"]],
+  explain:"Endeks birkaç hisseye dayandıkça bu hisselerdeki bir düşüş tüm endeksi sürükler."}
+];
+const riskInterp = (b, x) => { const a = [...b].sort((p,q) => p[0]-q[0]); if (x <= a[0][0]) return a[0][1]; if (x >= a[a.length-1][0]) return a[a.length-1][1];
+  for (let i = 1; i < a.length; i++) if (x <= a[i][0]){ const [x0,y0] = a[i-1], [x1,y1] = a[i]; return y0 + (y1-y0) * (x-x0) / (x1-x0); } return a[a.length-1][1]; };
+const riskLevel = (lv, x) => { for (const [mx, t] of lv) if (x < mx) return t; return lv[lv.length-1][1]; };
+const riskLabel = v => v === null ? {t:"—", c:"mix"} : v < 2 ? {t:"Çok düşük", c:"pos"} : v < 4 ? {t:"Düşük", c:"pos"} : v < 6 ? {t:"Orta", c:"mix"} : v < 8 ? {t:"Yüksek", c:"neg"} : {t:"Çok yüksek", c:"neg"};
+const subColor = v => v < 25 ? "var(--al)" : v < 50 ? "var(--c2)" : v < 70 ? "var(--takip)" : "var(--neg)";
+const okNum = v => v !== null && v !== undefined && v !== "" && isFinite(Number(v));
+function riskCompute(doc){
+  const raw = (doc && doc.indicators) || {};
+  const rows = RISK_IND.map(def => {
+    const d = def.derive ? def.derive(raw) : raw[def.key];
+    if (!d || !okNum(d.value)) return {def, ok:false};
+    const v = Number(d.value), pv = d.noPrev ? null : (okNum(d.prev) ? Number(d.prev) : null);
+    const sub = riskInterp(def.bands, v), psub = pv === null ? null : riskInterp(def.bands, pv);
+    return {def, ok:true, d, v, pv, sub, psub, delta: psub === null ? null : sub - psub, level: riskLevel(def.levels, v)};
+  });
+  const comp = g => { const r = rows.filter(x => RISK_PILLARS[x.def.pillar][1] === g);
+    const tw = r.reduce((t,x)=>t+x.def.w,0), aw = r.filter(x=>x.ok).reduce((t,x)=>t+x.def.w,0);
+    const score = aw ? r.filter(x=>x.ok).reduce((t,x)=>t+x.sub*x.def.w,0) / aw / 10 : null;
+    const ch = r.filter(x => x.ok && x.delta !== null), cw = ch.reduce((t,x)=>t+x.def.w,0);
+    return {score, coverage: tw ? aw/tw : 0, change: cw ? ch.reduce((t,x)=>t+x.delta*x.def.w,0) / cw / 10 : null, nChange: ch.length,
+      worse: ch.filter(x => x.delta >= 5).length, better: ch.filter(x => x.delta <= -5).length}; };
+  const S = comp("S"), F = comp("F");
+  const pillars = Object.entries(RISK_PILLARS).map(([k,[name,g]]) => { const r = rows.filter(x => x.def.pillar === k && x.ok);
+    const w = r.reduce((t,x)=>t+x.def.w,0), ch = r.filter(x => x.delta !== null), cw = ch.reduce((t,x)=>t+x.def.w,0);
+    return {k, name, g, score: w ? r.reduce((t,x)=>t+x.sub*x.def.w,0)/w : null, change: cw ? ch.reduce((t,x)=>t+x.delta*x.def.w,0)/cw : null}; });
+  const total = S.score !== null && F.score !== null ? 0.6*S.score + 0.4*F.score : (S.score ?? F.score);
+  let sig;
+  const conf = pillars.filter(p => p.g === "S" && p.change !== null && p.change > 3);
+  if (S.score === null) sig = {t:"Veri yok", c:"mix", d:""};
+  else if (S.score >= 6) sig = {t:"Riskten kaçış", c:"neg", d:"Stres göstergeleri yüksek."};
+  else if (S.score >= 4) sig = S.change !== null && S.change > 0 ? {t:"Stres artıyor", c:"neg", d:"Stres orta seviyede ve son bir ayda yükseldi."} : {t:"Stres orta ama geriliyor", c:"mix", d:"Stres orta seviyede, son bir ayda geriledi."};
+  else if (conf.length >= 2 || (S.worse >= 3 && S.worse > S.better)) sig = {t:"Erken uyarı: stres düşük ama yükseliyor", c:"mix", d:`Stres seviyesi hâlâ düşük; ancak son bir ayda ${conf.length} stres grubunda (${conf.map(p => p.name).join(", ") || "—"}) risk puanı yükseldi; belirgin kötüleşen gösterge sayısı ${S.worse}, iyileşen ${S.better}. Bu bir satış sinyali değil, izleme sinyalidir: stres skorunun 4'ü aşması, HY kredi priminin %4'e yaklaşması ya da VIX/VIX3M oranının 1'i geçmesi teyit olur.`};
+  else sig = {t:"Risk iştahı sağlıklı", c:"pos", d:"Stres göstergeleri düşük ve belirgin bir bozulma yok."};
+  return {rows, S, F, total, pillars, sig};
+}
+const chg10 = (v, n) => v === null ? '<span class="muted">1 ay önceye göre: —</span>' : `<span style="color:${v > 0.05 ? "var(--neg)" : v < -0.05 ? "var(--al)" : "var(--muted)"}">1 ay önceye göre ${v > 0 ? "+" : ""}${fmt(v,1)}</span>${n ? ` <span class="muted">(${n} göstergeye göre)</span>` : ""}`;
+function riskTile(title, v, change, sub, n){
+  const l = riskLabel(v);
+  return `<div class="rtile"><span class="eyebrow">${title}</span><div class="rnum"><b>${v === null ? "—" : fmt(v,1)}</b><span>/10</span></div>
+    <span class="dir ${l.c}">${l.t}</span><div class="rmeter"><i style="width:${v === null ? 0 : v*10}%;background:${subColor(v === null ? 0 : v*10)}"></i></div>
+    <span class="small">${chg10(change, n)}</span><span class="small muted">${sub}</span></div>`;
+}
+function riskIndCard(x){
+  const def = x.def;
+  if (!x.ok) return `<div class="rind off"><div class="rindh"><b>${esc(def.name)}</b><span class="dir mix">veri yok</span></div><p class="muted">${esc(def.explain)}</p></div>`;
+  const u = def.unit, prev = x.pv !== null ? `${fmt(x.pv, def.dec)}${u}${x.d.prevDate ? " (" + esc(x.d.prevDate) + ")" : ""}` : "—";
+  const dl = x.delta === null ? "" : ` · risk puanı ${x.delta > 0 ? "+" : ""}${fmt(x.delta,0)}`;
+  return `<div class="rind"><div class="rindh"><b>${esc(def.name)}</b><span class="rsub" style="background:${subColor(x.sub)}">${fmt(x.sub,0)}</span></div>
+    <div class="rval"><b class="mono">${fmt(x.v, def.dec)}${u}</b>${x.d.date ? ` <span class="muted mono" style="font-size:12px">${esc(x.d.date)}</span>` : ""}</div>
+    <div class="rbar"><i style="width:${x.sub}%;background:${subColor(x.sub)}"></i></div>
+    <p><b>${esc(x.level)}</b></p>
+    <p class="muted" style="font-size:12.5px">1 ay önce: ${prev}${dl}${x.d.calc ? ` · hesap: ${esc(x.d.calc)}` : ""}</p>
+    ${x.d.note ? `<p style="font-size:12.5px">${esc(x.d.note)}</p>` : ""}
+    <p class="muted" style="font-size:12.5px">${esc(def.explain)}</p>
+    ${x.d.source ? `<p class="muted" style="font-size:12px">Kaynak: ${linkify(x.d.source)}</p>` : ""}</div>`;
+}
+function renderRisk(){
+  const P = $("pane"), d = RISK[0];
+  if (!d){ P.innerHTML = '<div class="card"><p class="muted">Henüz yayınlanmış risk ölçümü yok.</p></div>'; return; }
+  const R = riskCompute(d);
+  const group = g => R.rows.filter(x => RISK_PILLARS[x.def.pillar][1] === g);
+  const pill = R.pillars.map(p => `<div class="rpil"><span>${esc(p.name)} <span class="muted" style="font-size:12px">(${p.g === "S" ? "stres" : "kırılganlık"})</span></span>
+      <div class="rbar"><i style="width:${p.score ?? 0}%;background:${subColor(p.score ?? 0)}"></i></div><b class="mono">${p.score === null ? "—" : fmt(p.score,0)}</b>
+      <span class="muted mono" style="font-size:12px">${p.change === null ? "" : (p.change > 0 ? "+" : "") + fmt(p.change,0)}</span></div>`).join("");
+  const hist = RISK.slice(0, 12).map(x => { const c = riskCompute(x); return `<tr><td class="mono">${esc(x.asOf || fmtDate(x.createdAt))}</td><td class="num">${c.total === null ? "—" : fmt(c.total,1)}</td><td class="num">${c.S.score === null ? "—" : fmt(c.S.score,1)}</td><td class="num">${c.F.score === null ? "—" : fmt(c.F.score,1)}</td><td>${esc(c.sig.t)}</td></tr>`; });
+  P.innerHTML = `
+    <div class="card"><span class="eyebrow">Piyasa riski · ${esc(d.asOf || "")}</span><h3>ABD hisse piyasası risk ölçümü</h3>${d.summary ? `<p>${esc(d.summary)}</p>` : ""}</div>
+    <div class="rtiles">
+      ${riskTile("Genel risk", R.total, R.S.change !== null && R.F.change !== null ? 0.6*R.S.change + 0.4*R.F.change : R.S.change, "0,6 × stres + 0,4 × kırılganlık", R.S.nChange + R.F.nChange)}
+      ${riskTile("Anlık stres", R.S.score, R.S.change, `Kredi, oynaklık, trend, finansal koşullar · veri kapsamı %${fmt(R.S.coverage*100,0)}`, R.S.nChange)}
+      ${riskTile("Kırılganlık", R.F.score, R.F.change, `Değerleme, rahatlık, döngü · veri kapsamı %${fmt(R.F.coverage*100,0)}`, R.F.nChange)}
+    </div>
+    <div class="card"><div class="head"><h3>Sinyal</h3><span class="dir ${R.sig.c}">${esc(R.sig.t)}</span></div><p>${esc(R.sig.d)}</p>
+      <p class="muted" style="font-size:12.5px">Ölçek: 0–2 çok düşük · 2–4 düşük · 4–6 orta · 6–8 yüksek · 8–10 çok yüksek. Stres “şu an piyasa zorlanıyor mu?”, kırılganlık “bir şok gelirse düşüş ne kadar sert olabilir?” sorusunu yanıtlar.</p></div>
+    <div class="card"><h3>Gruplar (0–100 risk puanı)</h3><div class="rpils">${pill}</div></div>
+    <h2>Anlık stres göstergeleri</h2><div class="rgrid">${group("S").map(riskIndCard).join("")}</div>
+    <h2>Kırılganlık göstergeleri</h2><div class="rgrid">${group("F").map(riskIndCard).join("")}</div>
+    ${arr(d.context).length ? `<div class="card"><h3>Bağlam</h3><ul class="clean">${arr(d.context).map(c => `<li>${esc(typeof c === "string" ? c : c.text)}${c && c.source ? ` <span class="muted" style="font-size:12px">(${linkify(c.source)})</span>` : ""}</li>`).join("")}</ul></div>` : ""}
+    ${RISK.length > 1 ? `<div class="card"><h3>Geçmiş ölçümler</h3>${table(["Tarih","Genel","Stres","Kırılganlık","Sinyal"], hist)}</div>` : ""}
+    <div class="card"><h3>Yöntem</h3>
+      <p>Her gösterge, uzun dönem tarihsel aralığına göre belirlenmiş eşiklerle 0–100 arası bir risk puanına çevrilir (0 = en düşük risk). Puanlar ağırlıklandırılarak iki ayrı skor üretilir ve 10'luk ölçeğe indirilir: <b>anlık stres</b> (kredi primleri, oynaklık, trend ve genişlik, finansal koşul endeksleri) ve <b>kırılganlık</b> (değerleme, yatırımcı rahatlığı, getiri eğrisi ve endeks yoğunlaşması). Eksik veri olan göstergenin ağırlığı diğerlerine dağıtılır. 1 aylık değişim yalnızca 1 ay önceki değeri bilinen göstergelerle hesaplanır.</p>
+      <details><summary>Eşik tablosu ve ağırlıklar</summary>${table(["Gösterge","Grup","Ağırlık","Eşikler (değer → risk puanı)"], RISK_IND.map(x => `<tr><td class="min">${esc(x.name)}</td><td>${esc(RISK_PILLARS[x.pillar][0])}</td><td class="num">${x.w}</td><td class="min2 mono" style="font-size:12px">${[...x.bands].sort((a,b)=>a[0]-b[0]).map(b => `${fmt(b[0], x.dec)} → ${b[1]}`).join(" · ")}</td></tr>`))}</details>
+      <p class="foot">Bu ölçüm eğitim ve bilgilendirme amaçlıdır; piyasa zamanlaması aracı ya da kişiye özel tavsiye değildir. Eşikler tarihsel davranışa dayanır ve gelecekte farklı çalışabilir.</p></div>`;
+}
+
+/* ---------- boot ---------- */
+let tab = (location.hash || "").replace("#","") === "risk" ? "risk" : "ozet";
+function render(){
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.k === tab)));
+  if (tab === "risk") renderRisk(); else renderOzet();
+}
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = b.dataset.k; try { history.replaceState(null, "", "#" + tab); } catch {} render(); });
+$("stDate").textContent = OZ ? (OZ.researchDate || fmtDate(OZ.createdAt)) : "—";
+$("stCut").textContent = OZ ? (OZ.dataCutoff || "—") : "—";
+$("stRisk").textContent = RISK[0] ? (RISK[0].asOf || fmtDate(RISK[0].createdAt)) : "—";
+$("built").textContent = "Son yayın: " + fmtDate(BUILT);
+$("yr").textContent = new Date().getFullYear();
+render();
+})();
+</script>
+</body>
+</html>

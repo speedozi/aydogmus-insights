@@ -1,0 +1,37 @@
+# aydogmus.org/insights — Piyasa Notları
+
+Public page with two sections taken from the private **SE Finder Radar** research tool:
+
+- **Özet**: daily market summary, this week's calendar and the research candidates with their scores
+- **Piyasa riski**: US equity market risk gauge (stress and fragility)
+
+Personal portfolio data is never published. `build.py` only embeds fields on an allow-list and refuses to build if public text looks like it mentions personal holdings.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `index.html` | The built page. This is the only file the web server needs. |
+| `src/template.html` | Page layout and rendering code. Data is injected at build time. |
+| `data/ozet.json` | Public summary data (latest analysis, cleaned). |
+| `data/risk.json` | Risk measurements, newest first, at most 12. |
+| `build.py` | Validates the data and writes `index.html`. |
+
+## Updating
+
+```
+python3 build.py      # exits non-zero and leaves index.html alone if a check fails
+git commit -am "Güncelleme" && git push
+```
+
+A scheduled task does this every Tuesday–Saturday morning after the radar's overnight research.
+
+## Getting it onto the site (cPanel)
+
+The server fetches the built page from GitHub. In cPanel → **Cron Jobs**, add:
+
+```
+15 * * * * curl -fsS -o /home2/aydogmus/public_html/insights/index.html.tmp https://raw.githubusercontent.com/speedozi/aydogmus-insights/main/index.html && mv /home2/aydogmus/public_html/insights/index.html.tmp /home2/aydogmus/public_html/insights/index.html
+```
+
+It runs at minute 15 of every hour, so the page is at most an hour behind GitHub. The download goes to a temporary file first, so a failed download never replaces the live page.

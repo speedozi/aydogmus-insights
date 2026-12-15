@@ -124,6 +124,15 @@ td .small{font-size:12px;color:var(--muted);display:block;margin-top:3px}
 .head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 details summary{cursor:pointer;font-weight:600}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+@media (max-width:400px){.mgrid{grid-template-columns:1fr}}
+.mk{font-size:13.5px;line-height:1.55}
+.mk dt{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:4px}
+.mk dd{margin:2px 0 0}
+.bb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.bb{grid-template-columns:1fr}}
+.bb>div{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13.5px;line-height:1.5}
+.bb .eyebrow{display:block;margin-bottom:3px}
 .foot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;max-width:95ch}
 .disc{background:var(--takip-bg);border:1px solid color-mix(in srgb,var(--takip) 40%,transparent);border-radius:8px;padding:10px 14px;font-size:13px}
 .site .right{display:flex;align-items:center;gap:14px}
@@ -164,6 +173,8 @@ details summary{cursor:pointer;font-weight:600}
 
   <nav class="tabs" role="tablist" id="tabs">
     <button class="tab" role="tab" data-k="ozet" data-i18n="tabOzet"></button>
+    <button class="tab" role="tab" data-k="makro" data-i18n="tabMakro"></button>
+    <button class="tab" role="tab" data-k="sektor" data-i18n="tabSektor"></button>
     <button class="tab" role="tab" data-k="risk" data-i18n="tabRisk"></button>
   </nav>
   <main id="pane" class="pane"></main>
@@ -191,7 +202,11 @@ const T = {
   loc:"tr-TR", home:"← aydogmus.org", eyebrow:"Araştırma notları · ABD piyasaları", title:"Piyasa Notları", docTitle:"Piyasa Notları · aydogmus.org",
   sub:"Makro, sektör, hisse ve ETF taramasının günlük özeti ile ABD hisse piyasası için risk ölçümü. Claude ile web kaynaklarından derlenir ve hafta içi her sabah güncellenir.",
   disc:"<b>Yatırım tavsiyesi değildir.</b> Bu sayfa kişisel araştırma notlarıdır; kimsenin finansal durumu dikkate alınmadan hazırlanır. Etiketler (AL adayı, TAKİP ET, STAR adayı, YETERSİZ VERİ) aracın kendi araştırma sınıflarıdır, alım-satım önerisi değildir. Veriler hatalı veya eski olabilir; kaynaklarını kontrol edin.",
-  stDate:"Araştırma tarihi", stCut:"Veri kapsamı", stRisk:"Risk ölçümü", tabOzet:"Özet", tabRisk:"Piyasa riski", built:"Son yayın: ",
+  stDate:"Araştırma tarihi", stCut:"Veri kapsamı", stRisk:"Risk ölçümü", tabOzet:"Özet", tabRisk:"Piyasa riski", tabMakro:"Makro", tabSektor:"Sektörler", built:"Son yayın: ",
+  mkTitle:"Makro görünüm", mkSub:"ABD piyasalarını etkileyen başlıca makro konular; yön, konunun ABD hisseleri için şu anki etkisidir.", mkReading:"Okuma", mkImpact:"Etkisi", mkUnc:"Belirsizlik ve izlenecekler",
+  dirs:{olumlu:"Olumlu", olumsuz:"Olumsuz", "karışık":"Karışık"}, noMakro:"Bu analizde makro bölümü yok.",
+  scTitle:"Sektörler", scSub:"Öne çıkan sektörler için olumlu ve olumsuz görüş. Güven, görüşün dayandığı verinin gücünü gösterir.", scBull:"Olumlu görüş", scBear:"Olumsuz görüş", scInd:"İzlenecek göstergeler", scConf:"Güven",
+  confs:{"yüksek":"Yüksek", orta:"Orta", "düşük":"Düşük"}, noSektor:"Bu analizde sektör bölümü yok.",
   foot:"Bu sayfa araştırma ve bilgilendirme amaçlıdır; yatırım danışmanlığı kapsamında değildir. Analist hedef fiyatları getiri beklentisi değildir. Geçmiş performans gelecekteki sonuçları garanti etmez; yatırımlar değer kaybedebilir.",
   labels:{al:"AL adayı",takip:"TAKİP ET",star:"STAR adayı",yv:"YETERSİZ VERİ"},
   noOzet:"Henüz yayınlanmış özet yok.", shortSum:"Kısa özet", cands:"Araştırma adayları",
@@ -220,7 +235,11 @@ const T = {
   loc:"en-US", home:"← aydogmus.org", eyebrow:"Research notes · US markets", title:"Market Notes", docTitle:"Market Notes · aydogmus.org",
   sub:"A daily summary of a macro, sector, stock and ETF screen, plus a risk gauge for the US stock market. Compiled from web sources with Claude and updated every weekday morning.",
   disc:"<b>Not investment advice.</b> These are personal research notes, prepared without regard to anyone's financial situation. The labels (Buy candidate, Watch, Star candidate, Insufficient data) are the tool's own research classes, not recommendations to buy or sell. Data may be wrong or out of date; check the sources.",
-  stDate:"Research date", stCut:"Data as of", stRisk:"Risk reading", tabOzet:"Summary", tabRisk:"Market risk", built:"Last published: ",
+  stDate:"Research date", stCut:"Data as of", stRisk:"Risk reading", tabOzet:"Summary", tabRisk:"Market risk", tabMakro:"Macro", tabSektor:"Sectors", built:"Last published: ",
+  mkTitle:"Macro view", mkSub:"The main macro themes moving US markets; the direction is the theme's current effect on US stocks.", mkReading:"Reading", mkImpact:"Impact", mkUnc:"Uncertainty and what to watch",
+  dirs:{olumlu:"Positive", olumsuz:"Negative", "karışık":"Mixed"}, noMakro:"This analysis has no macro section.",
+  scTitle:"Sectors", scSub:"The bull and bear case for the sectors in focus. Confidence reflects how strong the supporting data is.", scBull:"Bull case", scBear:"Bear case", scInd:"Indicators to watch", scConf:"Confidence",
+  confs:{"yüksek":"High", orta:"Medium", "düşük":"Low"}, noSektor:"This analysis has no sector section.",
   foot:"This page is for research and information only and is not investment advice. Analyst price targets are not return forecasts. Past performance does not guarantee future results; investments can lose value.",
   labels:{al:"Buy candidate",takip:"Watch",star:"Star candidate",yv:"Insufficient data"},
   noOzet:"No summary published yet.", shortSum:"Summary", cands:"Research candidates",
@@ -490,8 +509,40 @@ function renderRisk(){
       <p class="foot">${t.methodFoot}</p></div>`;
 }
 
+/* ---------- Macro & sectors ---------- */
+const DIRC = {olumlu:"pos", olumsuz:"neg", "karışık":"mix"};
+const CONFC = {"yüksek":"pos", orta:"mix", "düşük":"neg"};
+function renderMakro(){
+  const P = $("pane"), oz = OZ(), t = L(), list = arr(oz && oz.macro);
+  if (!list.length){ P.innerHTML = `<div class="card"><p class="muted">${t.noMakro}</p></div>`; return; }
+  P.innerHTML = `<div class="card"><span class="eyebrow">${t.mkTitle} · ${esc(oz.researchDate||"")}</span><p class="muted" style="font-size:13.5px">${t.mkSub}</p></div>
+    <div class="mgrid">${list.map(m => `<div class="card">
+      <div class="head"><h3>${esc(m.topic||"")}</h3>${m.direction ? `<span class="dir ${DIRC[m.direction]||"mix"}">${esc(t.dirs[m.direction]||m.direction)}</span>` : ""}</div>
+      <span class="mono muted" style="font-size:12px">${esc(m.dataDate||"")}</span>
+      <dl class="mk" style="margin:0">
+        ${m.reading ? `<dt>${t.mkReading}</dt><dd>${esc(m.reading)}</dd>` : ""}
+        ${m.impact ? `<dt>${t.mkImpact}</dt><dd>${esc(m.impact)}</dd>` : ""}
+        ${m.uncertainty ? `<dt>${t.mkUnc}</dt><dd class="muted">${esc(m.uncertainty)}</dd>` : ""}
+      </dl>
+      ${m.source ? `<span style="font-size:12px">${t.source}: ${linkify(m.source)}</span>` : ""}
+    </div>`).join("")}</div>
+    ${oz.disclaimer ? `<p class="foot">${esc(oz.disclaimer)}</p>` : ""}`;
+}
+function renderSektor(){
+  const P = $("pane"), oz = OZ(), t = L(), list = arr(oz && oz.sectors);
+  if (!list.length){ P.innerHTML = `<div class="card"><p class="muted">${t.noSektor}</p></div>`; return; }
+  P.innerHTML = `<div class="card"><span class="eyebrow">${t.scTitle} · ${esc(oz.researchDate||"")}</span><p class="muted" style="font-size:13.5px">${t.scSub}</p></div>
+    ${list.map(x => `<div class="card">
+      <div class="head"><h3>${esc(x.sector||"")}</h3>${x.confidence ? `<span class="dir ${CONFC[x.confidence]||"mix"}">${t.scConf}: ${esc(t.confs[x.confidence]||x.confidence)}</span>` : ""}</div>
+      <div class="bb"><div><span class="eyebrow">${t.scBull}</span>${txt(x.bull)}</div><div><span class="eyebrow">${t.scBear}</span>${txt(x.bear)}</div></div>
+      ${x.indicators ? `<p style="font-size:13px"><span class="muted">${t.scInd}:</span> ${esc(x.indicators)}</p>` : ""}
+    </div>`).join("")}
+    ${oz.disclaimer ? `<p class="foot">${esc(oz.disclaimer)}</p>` : ""}`;
+}
+
 /* ---------- boot ---------- */
-let tab = (location.hash || "").replace("#","") === "risk" ? "risk" : "ozet";
+const TABS = ["ozet","makro","sektor","risk"];
+let tab = TABS.includes((location.hash || "").replace("#","")) ? location.hash.replace("#","") : "ozet";
 function render(){
   const t = L(), oz = OZ(), rk = RISK();
   document.documentElement.lang = lang;
@@ -504,7 +555,7 @@ function render(){
   $("stCut").textContent = oz ? (oz.dataCutoff || "—") : "—";
   $("stRisk").textContent = rk[0] ? (rk[0].asOf || fmtDate(rk[0].createdAt)) : "—";
   $("built").textContent = t.built + fmtDate(BUILT);
-  if (tab === "risk") renderRisk(); else renderOzet();
+  if (tab === "risk") renderRisk(); else if (tab === "makro") renderMakro(); else if (tab === "sektor") renderSektor(); else renderOzet();
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = b.dataset.k; try { history.replaceState(null, "", location.pathname + location.search + "#" + tab); } catch {} render(); });
 document.querySelector(".lang").addEventListener("click", e => {

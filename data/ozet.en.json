@@ -645,5 +645,194 @@
     "date": "2026-12-14"
    }
   ]
- }
+ },
+ "macro": [
+  {
+   "topic": "Rates and the Fed",
+   "dataDate": "9–14 December 2026",
+   "direction": "olumsuz",
+   "reading": "On 9 December the Fed unanimously raised rates by 25 bp to a 4.00–4.25% range; new projections show at least two more hikes in 2027 and a 50 bp cut in 2028. A hike on 27 January is ~85% priced according to CME FedWatch; St. Louis Fed President Musalem said on 14 December that policy should be tighter.",
+   "impact": "Continued tightening weighs on long-duration valuations and indebted growth companies while keeping short-term bill yields (SGOV) attractive.",
+   "uncertainty": "One source's bond page said 'cut' on the same day, a contradiction; the hike reading is consistent with other sources. Next FOMC 27 January 2027, minutes on 30 December.",
+   "source": {
+    "title": "Trading Economics: US interest rate",
+    "url": "https://tradingeconomics.com/united-states/interest-rate",
+    "date": "2026-12-14"
+   }
+  },
+  {
+   "topic": "Bond yields",
+   "dataDate": "14 December 2026",
+   "direction": "karışık",
+   "reading": "On 14 December the 10-year yield was 4.85–4.86%, the 2-year 4.73%, the 30-year 5.23% and the 3-month bill 4.39%; the 10-year TIPS real yield was 2.76%. The 2s10s spread is the narrowest in two years.",
+   "impact": "Yields near a three-week low give stocks a little breathing room, but a flattening curve and a real yield near 2.8% are headwinds for gold and long-duration growth stocks.",
+   "uncertainty": "This week's PPI (15 December) and retail sales (16 December) could move yields; a BoJ hike could affect the long end through Japanese investor flows.",
+   "source": {
+    "title": "Trading Economics: US 10-year bond yield",
+    "url": "https://tradingeconomics.com/united-states/government-bond-yield",
+    "date": "2026-12-14"
+   }
+  },
+  {
+   "topic": "Inflation",
+   "dataDate": "10 December 2026 (November data)",
+   "direction": "olumsuz",
+   "reading": "November CPI was 3.7% y/y (expected 3.7%) and −0.1% m/m, the first decline in five months; core CPI rose from 2.6% to 2.9% y/y (highest since May), and energy was up 13.9% y/y. October data was not published because of the government shutdown.",
+   "impact": "Accelerating core inflation strengthens expectations that the Fed will keep hiking; the −0.2% m/m PPI forecast for 15 December could offer some energy-driven relief.",
+   "uncertainty": "November PPI previous annual reading 6.5%; December CPI on 13 January 2027. Deutsche Bank tracks November core PCE at 0.17% m/m, ~3.28% y/y.",
+   "source": {
+    "title": "Trading Economics: US inflation rate",
+    "url": "https://tradingeconomics.com/united-states/inflation-cpi",
+    "date": "2026-12-14"
+   }
+  },
+  {
+   "topic": "Jobs and government funding",
+   "dataDate": "4–14 December 2026",
+   "direction": "karışık",
+   "reading": "Nonfarm payrolls fell by 6k in November (previous +144k); the unemployment rate dipped from 4.1% to 4.0%, but only because people left the labour force; hourly earnings rose 3.0% y/y. A stopgap budget passed the Senate and was signed by President Trump; funding runs until 19 March 2027.",
+   "impact": "Weakening employment points to growth risks, while pushing the shutdown risk out to March reduced short-term uncertainty.",
+   "uncertainty": "December jobs report on 8 January 2027; weekly claims on 17 December (expected 190–195k). Cyberattacks on state unemployment systems are adding noise to the data.",
+   "source": {
+    "title": "Trading Economics: US unemployment rate",
+    "url": "https://tradingeconomics.com/united-states/unemployment-rate",
+    "date": "2026-12-13"
+   }
+  },
+  {
+   "topic": "Growth and market breadth",
+   "dataDate": "14 December 2026",
+   "direction": "olumsuz",
+   "reading": "On 14 December the S&P 500 fell 1.15% to 6,984.58, the Nasdaq 1.18% to 23,308.75 and the Dow 1.01% to 48,499.55; indices opened higher, then reversed, led by tech and banks. The VIX rose to 24.5–24.6; the S&P is down 5.5% for the month and risks its first run of four straight monthly declines.",
+   "impact": "Intraday reversals and worries about hyperscaler capital spending show that risk appetite is fragile; Fed projections put 2026 growth at 2.9%.",
+   "uncertainty": "Retail sales on 16 December (expected 0.0%) and flash PMIs (manufacturing 54.0); triple witching on 18 December could raise volatility.",
+   "source": {
+    "title": "Vista: Daily market summary (14 December 2026)",
+    "url": "https://vistapglobal.com/stocks-reverse-hard-as-tech-and-banks-drag-with-oracle-earnings-and-the-fed-rate-path-in-focus-daily-market-summary-for-monday-december-14-2026-amc-ant-eprx-googl-meta-modd-mu-orcl-ser/",
+    "date": "2026-12-14"
+   }
+  },
+  {
+   "topic": "Dollar and oil",
+   "dataDate": "14 December 2026",
+   "direction": "karışık",
+   "reading": "The dollar index rose 0.39% to 105.9 on 14 December, near a 21-month high. Brent is around $84.4 (−8.7% for the month, +39.4% for the year), WTI $77.3; Gulf oil flows are approaching pre-war levels, while new tanker attacks took place around Hormuz and Fujairah.",
+   "impact": "Oil near a four-month low helps inflation expectations and hurts energy stocks; a strong dollar weighs on emerging markets and commodities.",
+   "uncertainty": "The IEA wrote in November that global supply fell by 2.3 million barrels/day; Trading Economics' 12-month Brent model forecast is $101.7. Prices could turn quickly if US–Iran tension escalates again.",
+   "source": {
+    "title": "Trading Economics: Brent crude oil",
+    "url": "https://tradingeconomics.com/commodity/brent-crude-oil",
+    "date": "2026-12-14"
+   }
+  },
+  {
+   "topic": "Gold",
+   "dataDate": "14–15 December 2026",
+   "direction": "olumsuz",
+   "reading": "Gold fell 1.75% to $3,660.66 an ounce on 14 December and was $3,661.60 at 02:49 on 15 December; it is down 5.1% for the month, 15.0% for the year and ~35% below its January 2026 peak of $5,608. Gold is 6,020 TL per gram (consistent with ounce × 51.25 / 31.1035 ≈ 6,033 TL). Central banks are adding to reserves (China 2,409.6 tonnes in September, previously 2,346.4). Pressure: the dollar near a 21-month high, a 2.76% real yield and a January Fed hike ~85% priced.",
+   "impact": "Falling below $3,700, gold failed to act as a safe haven despite the stock sell-off; real rates and the dollar are the deciding pressures. In lira terms, gold per gram fell slightly less than the ounce price thanks to the weaker lira.",
+   "uncertainty": "ETF flows (WGC) and bank forecasts could not be read. Trading Economics' model forecast is $3,707 at quarter-end and $3,379 in 12 months. To watch: the ounce below $3,650, ECB/BoE hikes on 17 December and the BoJ on 18 December.",
+   "source": {
+    "title": "Trading Economics: Gold",
+    "url": "https://tradingeconomics.com/commodity/gold",
+    "date": "2026-12-14"
+   }
+  },
+  {
+   "topic": "Bitcoin",
+   "dataDate": "11–15 December 2026",
+   "direction": "olumsuz",
+   "reading": "Bitcoin was ~$45,764 at 02:49 Istanbul time on 15 December (−1.7%); on 14 December it fell 2.4% to $46,423, ~64% below its October 2025 peak of ~$126,000, with a 52-week range of $41,034–97,705. Spot ETF flows ($m): week of 7–11 December +571.3 (the first inflow after a six-week outflow run of ~$6–7.8bn), 10–11 December −238, 14 December −16.4 with incomplete data; ~−820 since the start of December; 50,024 since launch. Crypto liquidations topped $320m in the last 24 hours; the Fear and Greed Index is at 6, 'extreme fear'.",
+   "impact": "Bitcoin falling harder than the Nasdaq's 1.2% drop shows weak appetite for risky assets and that it is moving in step with tech stocks; a strong dollar and a 4.85% US yield are headwinds. Despite the weekly ETF inflow, a 45% drop in volume suggests the recovery stands on weak ground.",
+   "uncertainty": "Levels to watch: $40,864 (the 5 December low; 10x Research ties its 'forced selling is over' view to this level holding) and $50,000. Triggers: the direction of ETF flows, the 18 December BoJ decision and the quantum-risk debate. Year-to-date change and year-to-date ETF flows could not be read; no institutional price target.",
+   "source": {
+    "title": "Farside Investors: Spot Bitcoin ETF flows",
+    "url": "https://farside.co.uk/btc/",
+    "date": "2026-12-14"
+   }
+  },
+  {
+   "topic": "Japan (BoJ, yen and bonds)",
+   "dataDate": "11–14 December 2026",
+   "direction": "karışık",
+   "reading": "The BoJ policy rate is 1.25% (raised in September, held in October); all 70 economists in a Reuters poll expect 1.50% at the 17–18 December meeting. Futures price a hike at 65%, money markets at 93%. On 14 December: 10-year JGB 2.54%, 2-year 1.79%, 30-year 3.81%; USD/JPY at 161.8, the weakest yen since the July intervention, and Finance Minister Katayama repeated his warning of 'decisive action'. The Nikkei rose 1.94% to 58,684 (June peak 73,007); Tankan large-manufacturer confidence is the highest since 1991. National core CPI was 2.2% in October (November expected 2.5–2.6%), Tokyo core 2.9%; the Takaichi government will fund defence and a temporary sales tax cut from surplus FX reserves.",
+   "impact": "A BoJ hike and a stronger yen could unwind carry trades (borrowing in yen to buy higher-yielding assets) and trigger selling in tech stocks and Bitcoin; Japanese investors bringing money home could push US long-term yields higher. Japan is the largest foreign holder of US Treasuries.",
+   "uncertainty": "To watch: national CPI at 02:30 Istanbul time on 18 December, the BoJ decision at ~06:00 the same day and Ueda's press conference; intervention risk above 162 USD/JPY, and the 2.75% 10-year and 4% 30-year JGB thresholds. WatchTower prices a January hike at 53%. Wage data could not be read.",
+   "source": {
+    "title": "Trading Economics: Japanese yen",
+    "url": "https://tradingeconomics.com/japan/currency",
+    "date": "2026-12-14"
+   }
+  },
+  {
+   "topic": "Geopolitics: Iran and Hormuz",
+   "dataDate": "13–15 December 2026",
+   "direction": "karışık",
+   "reading": "New tanker attacks around the Strait of Hormuz and Fujairah and Houthi attacks on Saudi Arabia continue; the US House passed a fourth war powers resolution on Iran. The G20 summit is in Miami; a Trump–Xi dinner is set for 15 December at Mar-a-Lago.",
+   "impact": "Normalising oil flows weigh on prices, but tanker attacks keep the risk premium alive; the Trump–Xi meeting could steer tech through trade and chip export controls.",
+   "uncertainty": "US–Iran escalation and trade messages from the Trump–Xi meeting; Lutnick's testimony on export controls on 17 December.",
+   "source": {
+    "title": "Trading Economics: Brent crude oil",
+    "url": "https://tradingeconomics.com/commodity/brent-crude-oil",
+    "date": "2026-12-14"
+   }
+  },
+  {
+   "topic": "AI financing and regulation",
+   "dataDate": "14 December 2026",
+   "direction": "karışık",
+   "reading": "Oracle beat expectations in Q2 FY27 with revenue up 38% to $22.09bn and adjusted EPS of $2.04 (expected $1.89); OCI revenue +146%, remaining performance obligations (RPO) $638bn, but quarterly free cash flow of −$24.4bn and $30.8bn of capital spending. Congress is investigating the smuggling of Nvidia chips to China; Lutnick will testify to the Senate on export controls on 17 December. According to an ERCOT review, about two-thirds of planned Texas data centres have no customer.",
+   "impact": "Oracle reporting strong demand and $42bn of new contracts from Google/Meta shows AI demand continues, but negative cash flow and debt-funded investment show the financing worry is real too.",
+   "uncertainty": "Oracle's after-hours move is reported inconsistently (between +1.1% and ~4%). The 15 December Anthropic lock-up expiry (>300m shares) and Micron's 17 December results are the second test.",
+   "source": {
+    "title": "Oracle Q2 FY27 press release (TradingView/PR Newswire)",
+    "url": "https://www.tradingview.com/news/prnewswire:0a41fc5b3bd08:0-oracle-announces-strong-q2-results-beating-revenue-guidance-by-nearly-1-billion/",
+    "date": "2026-12-14"
+   }
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "AI semiconductors and memory",
+   "confidence": "düşük",
+   "bull": "Broadcom jumped 8.7% to $350.80 on 11 December; valuations are very low, with NVDA at a forward P/E of 8.8 and MU at 4.3, and Oracle reported $42bn of new infrastructure contracts from Google/Meta.",
+   "bear": "NVDA fell ~3.1% to a new 52-week low on 14 December; Congress's probe into chip smuggling to China and worries about hyperscaler capital spending continue; Bernstein cut MU to Hold.",
+   "indicators": "Micron results and gross margin (17 December), Lutnick testimony (17 December), Anthropic lock-up expiry (15 December), Trump–Xi meeting"
+  },
+  {
+   "sector": "Hyperscalers / software and platforms",
+   "confidence": "orta",
+   "bull": "Alphabet is at a 52-week low with a trailing P/E of 14.1, Microsoft at a forward P/E of 21.2; average targets from 58–63 analysts are 29–46% above the price.",
+   "bear": "On 14 December Microsoft fell 2.7% and Meta 4%; Microsoft is under pressure from two security flaws and new EU cloud rules, and the return on capital spending is being questioned.",
+   "indicators": "Cloud demand commentary after Oracle, Microsoft security patches, EU cloud regulation, late-January earnings"
+  },
+  {
+   "sector": "Health care",
+   "confidence": "orta",
+   "bull": "XLV, with a 19.9% one-year return, is where money leaving AI is going (7 December); Lilly's orforglipron (Foundayo) won FDA approval on 11 December and Lilly announced a $30bn buyback.",
+   "bear": "LLY is expensive at a forward P/E of 29.4 and HSBC rates it Sell (target $1,100); drug pricing policy risk remains.",
+   "indicators": "Obesity drug prescription data, drug pricing rules, sector rotation"
+  },
+  {
+   "sector": "Financials / banks",
+   "confidence": "orta",
+   "bull": "High rates and a curve that is not steepening but still positive support net interest income; JPM forward P/E ~12.9, average target from 27 analysts $372.92 (9 December).",
+   "bear": "On 14 December JPM fell ~3% intraday and BofA and Wells Fargo ~2%; the 2s10s spread is the narrowest in two years and vendor cyber incidents are in the news.",
+   "indicators": "Yield curve, credit spreads, JPM results on 14 January 2027"
+  },
+  {
+   "sector": "Energy",
+   "confidence": "düşük",
+   "bull": "ExxonMobil plans ~5 million barrels/day of output and a $20bn buyback in 2027 (1 December); attacks in Hormuz keep supply risk alive.",
+   "bear": "Brent fell 8.7% for the month to $84.4 and Gulf flows are returning to normal; XOM analyst data dates from mid-November.",
+   "indicators": "Brent at $80 and $90, security in Hormuz, IEA supply forecasts"
+  },
+  {
+   "sector": "Consumer staples and defensives",
+   "confidence": "orta",
+   "bull": "Costco's November net sales rose 11.9% (2 December) and Goldman raised its target to $1,175; defensives are relatively resilient in high volatility.",
+   "bear": "Jefferies cut Costco to Hold on 14 December (target $1,100); COST is very expensive at a forward P/E of ~48.",
+   "indicators": "Retail sales on 16 December, consumer sentiment (UMich, 18 December), Nike and General Mills results (17 December)"
+  }
+ ]
 }

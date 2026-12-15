@@ -23,7 +23,9 @@ PRIVATE_PATTERNS = [
 ]
 PRIVATE_RE = re.compile("|".join(PRIVATE_PATTERNS), re.IGNORECASE)
 
-OZET_KEYS = {"id", "createdAt", "researchDate", "dataCutoff", "summary", "disclaimer", "candidates", "agenda"}
+OZET_KEYS = {"id", "createdAt", "researchDate", "dataCutoff", "summary", "disclaimer", "candidates", "agenda", "macro", "sectors"}
+MACRO_KEYS = {"topic", "dataDate", "direction", "reading", "impact", "uncertainty"}
+SECTOR_KEYS = {"sector", "confidence", "bull", "bear", "indicators"}
 CAND_KEYS = {"kind", "symbol", "name", "scores", "why"}
 SCORE_KEYS = {"temel", "buyume", "kalite", "degerleme", "analist", "risk", "veri"}
 AGENDA_KEYS = {"asOf", "todayISO", "tzNote", "expectations", "today", "week", "horizon", "notes", "sources"}
@@ -63,6 +65,8 @@ def clean_ozet(o):
         ag["horizon"] = items(ag.get("horizon"))
         ag["sources"] = [src(s) for s in ag.get("sources") or [] if src(s)]
         o["agenda"] = ag
+    o["macro"] = [{**pick(m, MACRO_KEYS), "source": src(m.get("source"))} for m in o.get("macro") or [] if isinstance(m, dict)]
+    o["sectors"] = [pick(x, SECTOR_KEYS) for x in o.get("sectors") or [] if isinstance(x, dict)]
     return o
 
 
@@ -127,6 +131,9 @@ def main():
     sc = lambda o: [(c.get("symbol"), json.dumps(c.get("scores"), sort_keys=True)) for c in o.get("candidates", [])]
     if sc(oz["tr"]) != sc(oz["en"]):
         errors.append("TR ve EN aday listeleri veya puanları farklı")
+    for key, fld in (("macro", "direction"), ("sectors", "confidence")):
+        if [x.get(fld) for x in oz["tr"].get(key, [])] != [x.get(fld) for x in oz["en"].get(key, [])]:
+            errors.append(f"TR ve EN '{key}' listeleri farklı (sayı veya '{fld}' değerleri)")
     if [r.get("id") for r in rk["tr"]] != [r.get("id") for r in rk["en"]]:
         errors.append("TR ve EN risk ölçüm listeleri farklı")
     else:
@@ -154,7 +161,7 @@ def main():
     for token, val in tokens.items():
         html = html.replace(token, val)
     OUT.write_text(html, encoding="utf-8")
-    print(f"index.html yazıldı ({len(html):,} bayt): özet {oz['tr'].get('researchDate')}, risk {rk['tr'][0].get('asOf')}, {len(oz['tr']['candidates'])} aday, TR+EN")
+    print(f"index.html yazıldı ({len(html):,} bayt): özet {oz['tr'].get('researchDate')}, risk {rk['tr'][0].get('asOf')}, {len(oz['tr']['candidates'])} aday, {len(oz['tr']['macro'])} makro, {len(oz['tr']['sectors'])} sektör, TR+EN")
 
 
 if __name__ == "__main__":

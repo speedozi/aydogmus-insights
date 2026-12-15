@@ -3,6 +3,8 @@
 Public page with two sections taken from the private **SE Finder Radar** research tool:
 
 - **Özet**: daily market summary, this week's calendar and the research candidates with their scores
+- **Makro**: the main macro themes (rates, inflation, oil, gold, Bitcoin, Japan…) with direction, reading, impact and what to watch
+- **Sektörler**: bull and bear case, confidence and indicators to watch for the sectors in focus
 - **Piyasa riski**: US equity market risk gauge (stress and fragility)
 
 The page has a TR / EN switch (remembered in the browser; `?lang=en` opens the English version). Personal portfolio data is never published. `build.py` only embeds fields on an allow-list and refuses to build if public text looks like it mentions personal holdings, or if the Turkish and English files disagree on candidates, scores or indicator values.
@@ -13,7 +15,7 @@ The page has a TR / EN switch (remembered in the browser; `?lang=en` opens the E
 |---|---|
 | `index.html` | The built page. This is the only file the web server needs. |
 | `src/template.html` | Page layout and rendering code. Data is injected at build time. |
-| `data/ozet.json`, `data/ozet.en.json` | Public summary data in Turkish and English (latest analysis, cleaned). |
+| `data/ozet.json`, `data/ozet.en.json` | Public summary data in Turkish and English (latest analysis, cleaned): summary, agenda, candidates, macro and sectors. |
 | `data/risk.json`, `data/risk.en.json` | Risk measurements in Turkish and English, newest first, at most 12. |
 | `build.py` | Validates the data and writes `index.html`. |
 

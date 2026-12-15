@@ -95,6 +95,30 @@ def strings(x, path=""):
             yield from strings(v, f"{path}[{i}]")
 
 
+def static_html(o, r):
+    """Plain-HTML copy of the Turkish content, so search engines that do not run
+    JavaScript can read it. The page script replaces it as soon as it runs."""
+    from html import escape as e
+    out = ['<div class="card"><h2>Kısa özet</h2>', f'<p class="summary">{e(o.get("summary", ""))}</p></div>']
+    rows = "".join(f'<tr><td class="sym">{e(c.get("symbol", ""))}</td><td>{e(c.get("name") or "")}</td>'
+                   f'<td>{e(c.get("kind") or "")}</td><td>{e(c.get("why") or "")}</td></tr>' for c in o.get("candidates", []))
+    out.append(f'<h2>Araştırma adayları</h2><div class="tablewrap"><table><thead><tr><th>Sembol</th><th>Ad</th>'
+               f'<th>Tür</th><th>Öne çıkan</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    if o.get("macro"):
+        out.append('<h2>Makro görünüm</h2>')
+        out += [f'<div class="card"><h3>{e(m.get("topic", ""))}</h3><p>{e(m.get("reading", ""))}</p>'
+                f'<p>{e(m.get("impact", ""))}</p></div>' for m in o["macro"]]
+    if o.get("sectors"):
+        out.append('<h2>Sektörler</h2>')
+        out += [f'<div class="card"><h3>{e(x.get("sector", ""))}</h3><p>Olumlu görüş: {e(x.get("bull", ""))}</p>'
+                f'<p>Olumsuz görüş: {e(x.get("bear", ""))}</p></div>' for x in o["sectors"]]
+    if r and r[0].get("summary"):
+        out.append(f'<div class="card"><h2>Piyasa riski · {e(str(r[0].get("asOf", "")))}</h2><p>{e(r[0]["summary"])}</p></div>')
+    if o.get("disclaimer"):
+        out.append(f'<p class="foot">{e(o["disclaimer"])}</p>')
+    return "".join(out)
+
+
 def load(name):
     return json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
 
@@ -153,7 +177,8 @@ def main():
     built = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     html = TEMPLATE.read_text(encoding="utf-8")
     tokens = {"__OZET_JSON__": embed(oz["tr"]), "__OZET_EN_JSON__": embed(oz["en"]),
-              "__RISK_JSON__": embed(rk["tr"]), "__RISK_EN_JSON__": embed(rk["en"]), "__BUILT_AT__": built}
+              "__RISK_JSON__": embed(rk["tr"]), "__RISK_EN_JSON__": embed(rk["en"]), "__BUILT_AT__": built,
+              "__STATIC_HTML__": static_html(oz["tr"], rk["tr"])}
     for token in tokens:
         if html.count(token) != 1:
             print(f"Şablonda {token} tam bir kez bulunmalı", file=sys.stderr)

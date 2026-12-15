@@ -7,6 +7,12 @@
 <meta name="description" content="ABD piyasaları için günlük araştırma özeti ve piyasa riski ölçümü. Yatırım tavsiyesi değildir.">
 <meta property="og:title" content="Piyasa Notları · aydogmus.org">
 <meta property="og:description" content="ABD piyasaları için günlük araştırma özeti ve piyasa riski ölçümü.">
+<meta property="og:url" content="https://aydogmus.org/insights/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://aydogmus.org/insights/">
+<link rel="alternate" hreflang="tr" href="https://aydogmus.org/insights/">
+<link rel="alternate" hreflang="en" href="https://aydogmus.org/insights/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://aydogmus.org/insights/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -157,29 +163,29 @@ details summary{cursor:pointer;font-weight:600}
 
   <header class="top">
     <div class="brand">
-      <span class="eyebrow" data-i18n="eyebrow"></span>
-      <h1 data-i18n="title"></h1>
-      <span class="sub" data-i18n="sub"></span>
+      <span class="eyebrow" data-i18n="eyebrow">Araştırma notları · ABD piyasaları</span>
+      <h1 data-i18n="title">Piyasa Notları</h1>
+      <span class="sub" data-i18n="sub">Makro, sektör, hisse ve ETF taramasının günlük özeti ile ABD hisse piyasası için risk ölçümü. Claude ile web kaynaklarından derlenir ve hafta içi her sabah güncellenir.</span>
     </div>
   </header>
 
-  <p class="disc" data-i18n-html="disc"></p>
+  <p class="disc" data-i18n-html="disc"><b>Yatırım tavsiyesi değildir.</b> Bu sayfa kişisel araştırma notlarıdır; kimsenin finansal durumu dikkate alınmadan hazırlanır. Etiketler (AL adayı, TAKİP ET, STAR adayı, YETERSİZ VERİ) aracın kendi araştırma sınıflarıdır, alım-satım önerisi değildir. Veriler hatalı veya eski olabilir; kaynaklarını kontrol edin.</p>
 
   <section class="status" aria-label="Status">
-    <div class="kv"><span class="eyebrow" data-i18n="stDate"></span><b id="stDate">—</b></div>
-    <div class="kv"><span class="eyebrow" data-i18n="stCut"></span><b id="stCut">—</b></div>
-    <div class="kv"><span class="eyebrow" data-i18n="stRisk"></span><b id="stRisk">—</b></div>
+    <div class="kv"><span class="eyebrow" data-i18n="stDate">Araştırma tarihi</span><b id="stDate">—</b></div>
+    <div class="kv"><span class="eyebrow" data-i18n="stCut">Veri kapsamı</span><b id="stCut">—</b></div>
+    <div class="kv"><span class="eyebrow" data-i18n="stRisk">Risk ölçümü</span><b id="stRisk">—</b></div>
   </section>
 
   <nav class="tabs" role="tablist" id="tabs">
-    <button class="tab" role="tab" data-k="ozet" data-i18n="tabOzet"></button>
-    <button class="tab" role="tab" data-k="makro" data-i18n="tabMakro"></button>
-    <button class="tab" role="tab" data-k="sektor" data-i18n="tabSektor"></button>
-    <button class="tab" role="tab" data-k="risk" data-i18n="tabRisk"></button>
+    <button class="tab" role="tab" data-k="ozet" data-i18n="tabOzet">Özet</button>
+    <button class="tab" role="tab" data-k="makro" data-i18n="tabMakro">Makro</button>
+    <button class="tab" role="tab" data-k="sektor" data-i18n="tabSektor">Sektörler</button>
+    <button class="tab" role="tab" data-k="risk" data-i18n="tabRisk">Piyasa riski</button>
   </nav>
-  <main id="pane" class="pane"></main>
+  <main id="pane" class="pane">__STATIC_HTML__</main>
 
-  <p class="foot"><span data-i18n="foot"></span> © <span id="yr"></span> aydogmus.org</p>
+  <p class="foot"><span data-i18n="foot">Bu sayfa araştırma ve bilgilendirme amaçlıdır; yatırım danışmanlığı kapsamında değildir. Analist hedef fiyatları getiri beklentisi değildir. Geçmiş performans gelecekteki sonuçları garanti etmez; yatırımlar değer kaybedebilir.</span> © <span id="yr"></span> aydogmus.org</p>
 </div>
 
 <script id="ozet-data" type="application/json">__OZET_JSON__</script>

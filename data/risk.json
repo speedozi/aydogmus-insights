@@ -1,5 +1,231 @@
 [
   {
+    "id": "r202612190300",
+    "createdAt": "2026-12-19T03:00:00+03:00",
+    "asOf": "19 Aralık 2026",
+    "summary": "VIX 18 Aralık'ta 17,39'a indi (1 ay önce 24,56) ve VIX/VIX3M oranı 0,857 ile belirgin normal vade yapısında; oran 14-16 Aralık'ta 0,95'in üstündeydi, 18 Kasım'da ise 1,011 ile tersti. Kredi tarafında rahatlama yeni başlıyor: yatırım notlu prim 17 Aralık'ta 0,99'a geriledi (1 ay önce 0,92), ancak yüksek getirili prim 16 Aralık'ta 3,89 (3,43) ile 20 Kasım zirvesinin üstünde ve St. Louis stres endeksi −0,22 (−0,87). SPY zirvesinin %6,94 altına toparlandı, MOVE 87,84 (98,15), 10 yıl − 3 ay farkı 0,59'a dikleşti; buna karşın 200 günlük ortalama üstündeki hisse oranı 47,5 (56,1) ve AAII boğa−ayı farkı −1,0 ile genişlik ve duyarlılık zayıf, ileri F/K 16,6. Bu bir alım-satım önerisi değil, göstergelerin durum özetidir.",
+    "context": [
+      {
+        "text": "S&P 500 ikinci gün de yükseldi: SPY 18 Aralık'ta +%1,48 ile 727,39'da kapandı ve 52 haftalık zirvesinin (781,62) %6,9 altına toparlandı; iki günlük yükseliş %4,5'e yaklaştı.",
+        "source": {
+          "title": "StockAnalysis: SPY",
+          "url": "https://stockanalysis.com/etf/spy/",
+          "date": "2026-12-19"
+        }
+      },
+      {
+        "text": "Kredi primleri yavaş takip ediyor: yatırım notlu prim 17 Aralık'ta 1,03'ten 0,99'a daraldı, yüksek getirili prim ise 16 Aralık'ta 3,89 ile 20 Kasım zirvesinin (3,76) hâlâ üstünde.",
+        "source": {
+          "title": "FRED: ICE BofA US Corporate OAS (BAMLC0A0CM) veri tablosu",
+          "url": "https://fred.stlouisfed.org/data/BAMLC0A0CM.txt",
+          "date": "2026-12-19"
+        }
+      },
+      {
+        "text": "Piyasa genişliği kısmen düzeldi: 200 günlük ortalama üstündeki S&P 500 hisselerinin oranı 17 Aralık'ta 47,51'e çıktı ancak 3 Aralık'taki 61,75'in çok altında; ralli hâlâ dar tabanlı.",
+        "source": {
+          "title": "Investing.com: S&P 500 200 günlük ortalama üstü hisseler (S5TH)",
+          "url": "https://www.investing.com/indices/sp-500-stocks-above-200-day-average-historical-data",
+          "date": "2026-12-19"
+        }
+      },
+      {
+        "text": "FactSet'in 11 Aralık raporuna göre ileri F/K 16,6 ile 5 ve 10 yıllık ortalamaların (19,7 ve 19,1) altında; 4. çeyrek kâr büyümesi beklentisi %29,4, 2026 Muhteşem 7 kâr büyümesi beklentisi %54,8 (diğer 493 şirket %27,7).",
+        "source": {
+          "title": "FactSet Earnings Insight, 11 Aralık 2026",
+          "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf",
+          "date": "2026-12-19"
+        }
+      }
+    ],
+    "indicators": {
+      "aaii": {
+        "value": -1,
+        "date": "16 Aralık 2026",
+        "prev": -8.9,
+        "prevDate": "18 Kasım 2026",
+        "note": "Boğa %39,2, nötr %20,6, ayı %40,2 (16 Ara haftası; yeni anket 23 Aralık'ta). Ayı oranı tarihsel ortalama %31,5'in belirgin üstünde.",
+        "calc": "39,2 − 40,2 = −1,0; önceki: −8,9 (18 Kas, önceki ölçümlerden)",
+        "source": {
+          "title": "AAII Sentiment Survey",
+          "url": "https://www.aaii.com/sentimentsurvey",
+          "date": "2026-12-19"
+        }
+      },
+      "breadth": {
+        "value": 47.51,
+        "date": "17 Aralık 2026",
+        "prev": 56.06,
+        "prevDate": "18 Kasım 2026",
+        "note": "17 Aralık'ta 43,73'ten 47,51'e toparlandı ama 3 Aralık'taki 61,75'in çok altında; 16 Aralık satırı 15 Aralık ile aynı (bayat olabilir) ve 18 Aralık değeri henüz yok.",
+        "source": {
+          "title": "Investing.com: S&P 500 200 günlük ortalama üstü hisseler (S5TH)",
+          "url": "https://www.investing.com/indices/sp-500-stocks-above-200-day-average-historical-data",
+          "date": "2026-12-19"
+        }
+      },
+      "conc": {
+        "value": 32.6,
+        "date": "Aralık 2026",
+        "prev": null,
+        "prevDate": null,
+        "note": "Yeni kaynak okunamadı; Motley Fool'un 7 Aralık güncellemesindeki değer taşındı ve 17-18 Aralık çip rallisini yansıtmıyor.",
+        "source": {
+          "title": "Motley Fool: Magnificent Seven ağırlığı",
+          "url": "https://www.fool.com/research/magnificent-seven-sp-500/",
+          "date": "2026-12-18"
+        }
+      },
+      "curve": {
+        "value": 0.59,
+        "date": "17 Aralık 2026",
+        "prev": null,
+        "prevDate": null,
+        "note": "15 Aralık'taki 0,45 dibinden 16 Aralık'ta 0,51'e, 17 Aralık'ta 0,59'a dikleşti. Bir ay önceki değer sayfada görünmüyor.",
+        "source": {
+          "title": "FRED: 10 yıl − 3 ay hazine farkı (T10Y3M)",
+          "url": "https://fred.stlouisfed.org/series/T10Y3M",
+          "date": "2026-12-19"
+        }
+      },
+      "dd": {
+        "value": -6.94,
+        "date": "18 Aralık 2026",
+        "prev": null,
+        "prevDate": null,
+        "note": "SPY 18 Aralık'ta +%1,48 ile 727,39'da kapandı (kapanış sonrası 728,20). StockAnalysis önceki kapanışı 716,80 gösteriyor; önceki ölçümde 17 Aralık için okunan 719,14 ile fark var. 1 ay önceki değer okunamadı.",
+        "calc": "(727,39 / 781,62 − 1) × 100 = -6,94",
+        "source": {
+          "title": "StockAnalysis: SPY",
+          "url": "https://stockanalysis.com/etf/spy/",
+          "date": "2026-12-19"
+        }
+      },
+      "fwd_pe": {
+        "value": 16.6,
+        "date": "11 Aralık 2026",
+        "prev": 17.1,
+        "prevDate": "20 Kasım 2026",
+        "note": "5 yıllık ortalama 19,7, 10 yıllık 19,1; 30 Eylül'de 19,0 idi. Yeni FactSet raporu henüz yok; 17-18 Aralık'taki ~%4,5'lik yükseliş oranı bir miktar artırmış olabilir.",
+        "source": {
+          "title": "FactSet Earnings Insight, 11 Aralık 2026",
+          "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf",
+          "date": "2026-12-19"
+        }
+      },
+      "hy_oas": {
+        "value": 3.89,
+        "date": "16 Aralık 2026",
+        "prev": 3.43,
+        "prevDate": "17 Kasım 2026",
+        "note": "Yedi günlük açılma 15 Aralık'ta 3,91'de durdu, 16 Aralık'ta 3,89'a hafif geriledi; 20 Kasım zirvesi 3,76'nın hâlâ üstünde. 17-18 Aralık rallisi henüz FRED'de yok.",
+        "source": {
+          "title": "FRED: ICE BofA US High Yield OAS (BAMLH0A0HYM2) veri tablosu",
+          "url": "https://fred.stlouisfed.org/data/BAMLH0A0HYM2.txt",
+          "date": "2026-12-19"
+        }
+      },
+      "ig_oas": {
+        "value": 0.99,
+        "date": "17 Aralık 2026",
+        "prev": 0.92,
+        "prevDate": "17 Kasım 2026",
+        "note": "15-16 Aralık'taki 1,03'ten 17 Aralık'ta 0,99'a daraldı; kredi tarafında ilk rahatlama işareti.",
+        "source": {
+          "title": "FRED: ICE BofA US Corporate OAS (BAMLC0A0CM) veri tablosu",
+          "url": "https://fred.stlouisfed.org/data/BAMLC0A0CM.txt",
+          "date": "2026-12-19"
+        }
+      },
+      "move": {
+        "value": 87.84,
+        "date": "17 Aralık 2026",
+        "prev": 98.15,
+        "prevDate": "18 Kasım 2026",
+        "note": "16 Aralık'taki 86,56'dan hafif yükseldi; 20 Kasım zirvesi 106,31'in belirgin altında. 18 Aralık kapanışı sayfada yoktu.",
+        "source": {
+          "title": "Investing.com: ICE BofAML MOVE tarihsel veri",
+          "url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
+          "date": "2026-12-19"
+        }
+      },
+      "nfci": {
+        "value": -0.433,
+        "date": "11 Aralık 2026",
+        "prev": -0.433,
+        "prevDate": "13 Kasım 2026",
+        "note": "Gevşek bölgede ve bir ay öncesiyle aynı; 18 Aralık haftası henüz yayımlanmadı.",
+        "source": {
+          "title": "FRED: Chicago Fed NFCI (NFCI)",
+          "url": "https://fred.stlouisfed.org/series/NFCI",
+          "date": "2026-12-19"
+        }
+      },
+      "spx_200": {
+        "value": null,
+        "date": "18 Aralık 2026",
+        "prev": null,
+        "prevDate": null,
+        "note": "Financhill sayfası hâlâ tarihsiz ve bayat (fiyat 690,36/692,18; 52 hafta aralığı 481,80–696,09 StockAnalysis'in 629,28–781,62'siyle uyuşmuyor); değer güvenilir sayılmadı.",
+        "calc": "Financhill SMA200 632,49 ile SPY 18 Ara kapanışı 727,39 kullanılsa (727,39/632,49 − 1) × 100 = %15,0 olurdu, ancak SMA200'ün tarihi doğrulanamadı",
+        "source": {
+          "title": "Financhill: SPY teknik analiz",
+          "url": "https://financhill.com/stock-price-chart/spy-technical-analysis",
+          "date": "2026-12-19"
+        }
+      },
+      "stlfsi": {
+        "value": -0.2243,
+        "date": "11 Aralık 2026",
+        "prev": -0.8658,
+        "prevDate": "13 Kasım 2026",
+        "note": "4 Aralık'taki −0,4515'ten yükseldi (stres arttı) ama sıfırın altında; 18 Aralık haftası henüz yayımlanmadı.",
+        "source": {
+          "title": "FRED: St. Louis Fed Financial Stress Index (STLFSI4)",
+          "url": "https://fred.stlouisfed.org/series/STLFSI4",
+          "date": "2026-12-19"
+        }
+      },
+      "tips10": {
+        "value": 2.81,
+        "date": "16 Aralık 2026",
+        "prev": null,
+        "prevDate": null,
+        "note": "15 Aralık'taki 2,77'den hafif yükseldi; bir ay önceki değer sayfada görünmüyor.",
+        "source": {
+          "title": "FRED: 10 yıllık TIPS reel getirisi (DFII10)",
+          "url": "https://fred.stlouisfed.org/series/DFII10",
+          "date": "2026-12-19"
+        }
+      },
+      "vix": {
+        "value": 17.39,
+        "date": "18 Aralık 2026",
+        "prev": 24.56,
+        "prevDate": "18 Kasım 2026",
+        "note": "18 Aralık'ta −%14,7 ile 20,38'den 17,39'a indi (gün içi 17,15–21,19); iki günde 23,77'den %27 geriledi, 20 Kasım'daki 35,89 sıçramasının yarısının altında.",
+        "source": {
+          "title": "Investing.com: VIX",
+          "url": "https://www.investing.com/indices/volatility-s-p-500",
+          "date": "2026-12-19"
+        }
+      },
+      "vix_term": {
+        "value": 0.857,
+        "date": "18 Aralık 2026",
+        "prev": 1.011,
+        "prevDate": "18 Kasım 2026",
+        "note": "VIX 17,39 / VIX3M 20,29, 18 Ara. Son 5 iş günü: 14 Ara 0,982, 15 Ara 0,983, 16 Ara 0,970, 17 Ara 0,926, 18 Ara 0,857; oran 14-16 Aralık'ta 0,95'in üstündeydi, şimdi belirgin contango'da. Son 1'i aşış 10 Aralık (1,015).",
+        "calc": "17,39 / 20,29 = 0,857 (18 Ara kapanışları); önceki: 24,56 / 24,29 = 1,011 (18 Kas)",
+        "source": {
+          "title": "Investing.com: VIX3M tarihsel veri",
+          "url": "https://www.investing.com/indices/cboe-s-p500-3-m-volitlity-historical-data",
+          "date": "2026-12-19"
+        }
+      }
+    }
+  },
+  {
     "id": "r202612180315",
     "createdAt": "2026-12-18T03:15:00+03:00",
     "asOf": "18 Aralık 2026",

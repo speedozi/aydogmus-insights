@@ -1,373 +1,319 @@
 {
-  "id": "w202612180259",
-  "createdAt": "2026-12-18T02:59:31+03:00",
-  "researchDate": "2026-12-18",
-  "dataCutoff": "18 Aralık 2026, 02:49 TSİ (ABD piyasaları 17 Aralık kapanışı ve kapanış sonrası)",
-  "summary": "17 Aralık Perşembe ABD borsaları çip ağırlıklı güçlü bir toparlanma yaşadı: S&P 500 ~%3 ile ~7.166, Nasdaq 100 +%4,4, Nvidia +%11,8, Broadcom +%7,9, VIX 20,4 (TE); ancak Micron kapanış sonrası 2. çeyrek gelir rehberini 68 mlr $ (beklenti 70 mlr $ üzeri) verince ~%8 düştü ve vadeliler −%0,4/−%0,7. 10 yıllık getiri %4,99'a, Brent İran'ın gemilere saldırılarıyla ~89 $'a çıktı; Ocak Fed artışı %87 fiyatlanıyor, ECB mevduat faizini %2,75'e artırdı, BoE sürpriz biçimde sabit kaldı; ons altın +%1 ile ~3.694 $, gram altın 6.098 TL, Bitcoin 44.700 $ civarında ve spot ETF'lerden 14–16 Aralık'ta ~826 mn $ çıkış var (Farside). Japonya'da Kasım çekirdek TÜFE %2,6 ile beklentiye paralel geldi, BoJ'un bugün 06:00 TSİ'de %1,50'ye artırması bekleniyor; USD/JPY ~161,5, 10 yıllık JGB %2,66. Önceki analize (17 Aralık) göre adaylara Exxon (XOM) ve ETF listesine XLE eklendi, MU'nun puanları rehber nedeniyle düşürüldü, JPM'nin veri puanı eski veri nedeniyle 2'ye indi. Son piyasa riski ölçümünde (17 Aralık) VIX/VIX3M oranı 0,970 ile ters vade yapısından çıkmıştı ama yüksek getirili kredi primi 3,85 ile 20 Kasım zirvesini aşmıştı; VIX'in 20,4'e gerilemesi gerginliğin hafiflediğini düşündürüyor. Bugünün ve haftanın en önemli beklentileri: bugün BoJ kararı ve Micron sonrası ilk seans, 23 Aralık ABD PCE ve 3. çeyrek GSYH.",
+  "id": "w202612190256",
+  "createdAt": "2026-12-19T02:56:41+03:00",
+  "researchDate": "2026-12-19",
+  "dataCutoff": "19 Aralık 2026, 02:50 TSİ (ABD piyasaları 18 Aralık kapanışı)",
+  "summary": "18 Aralık Cuma ABD borsaları yapay zekâ iyimserliği ve ABD-Çin çip işbirliği anlaşmasıyla ikinci gün de yükseldi: S&P 500 +%1,46 ile 7.302 (haftalık +%2,9), Nasdaq 100 +%1,53 (haftalık ~+%5), VIX 17,4; Micron zayıf rehberle %6–7 düştü, Nvidia +%2,4 ile 141 $ (TE, SwingTradeBot). 10 yıllık getiri %4,98, dolar endeksi 106,4, Brent İran'ın tanker saldırılarıyla 90,5 $; Ocak Fed artışı ~%85 fiyatlanıyor. Ons altın −%1,1 ile 3.654 $ (iki haftanın dibi), gram altın 6.030 TL; Bitcoin ~45.750 $ ve spot ETF çıkışları 17 Aralık'ta 89 mn $'a yavaşladı (Farside). BoJ faizi 7-2 oyla %1,50'ye artırdı ancak yen zayıf kaldı (USD/JPY 161,6), 10 yıllık JGB %2,70; Japonya'nın ABD Hazine varlıkları Ekim'de 1.094 mlr $ (yıllık −%8,8, TIC). Önceki analize (18 Aralık) göre XOM (veri 13 Kasım tarihli) ve ECHO (temel veri Haziran tarihli) aday listesinden çıktı, MU'nun puanları rehber tepkisiyle yeniden düşürüldü, NVDA'nın veri puanı 18 Aralık fiyatıyla yükseldi, ORCL'nin veri puanı sonuçlar okunamadığı için 1,5'e indi. Son piyasa riski ölçümünde (18 Aralık) yüksek getirili kredi primi 20 Kasım zirvesinin üzerindeydi; VIX'in 17,4'e gerilemesi gerginliğin azaldığını düşündürüyor. Haftanın en önemli beklentisi 23 Aralık 16:30 TSİ'de PCE ve 3. çeyrek GSYH; bugün piyasalar kapalı.",
   "disclaimer": "Bu analiz araştırma ve karar desteği içindir, kişiye özel yatırım tavsiyesi değildir. Etiketler aracın araştırma sınıflarıdır. Analist hedef fiyatları getiri beklentisi değildir. Geçmiş performans gelecekteki sonuçları garanti etmez. Yatırımlar değer kaybedebilir.",
   "candidates": [
-    {
-      "kind": "hisse",
-      "symbol": "AVGO",
-      "name": "Broadcom",
-      "scores": {
-        "temel": 4.5,
-        "buyume": 5,
-        "kalite": 4.5,
-        "degerleme": 3.5,
-        "analist": 4.5,
-        "risk": 2,
-        "veri": 3.5
-      },
-      "why": "17 Aralık'ta +%7,9 ile 389,05 $ (TE); son 12 ay geliri 106,5 mlr $ (+%66,7), HBK 9,31 $ (+%95), ileri F/K 19,5 (StockAnalysis, 17 Aralık gün içi kopyası). Bernstein'ın sektördeki en iyi tercihi (Invezz, 15 Aralık)."
-    },
-    {
-      "kind": "hisse",
-      "symbol": "NVDA",
-      "name": "NVIDIA",
-      "scores": {
-        "temel": 4.5,
-        "buyume": 5,
-        "kalite": 4,
-        "degerleme": 4.5,
-        "analist": 4.5,
-        "risk": 1.5,
-        "veri": 3
-      },
-      "why": "17 Aralık'ta +%11,8–11,9 ile 137,77–137,97 $ (TE, SwingTradeBot); 16 Aralık'ta 118,25 $ ile 52 haftalık dip görmüştü. Son 12 ay geliri 361,8 mlr $ (+%93), HBK 9,31 $; 15 Aralık kopyasında ileri F/K 8,3 (fiyat 119 $), güncel fiyatla ~9,6."
-    },
-    {
-      "kind": "hisse",
-      "symbol": "MU",
-      "name": "Micron Technology",
-      "scores": {
-        "temel": 4.5,
-        "buyume": 5,
-        "kalite": 3.5,
-        "degerleme": 4.5,
-        "analist": 4.5,
-        "risk": 1.5,
-        "veri": 3
-      },
-      "why": "17 Aralık kapanış sonrası 1. çeyrek HBK 39,93 $ ile beklentiyi (~38,3 $) aştı ama 2. çeyrek gelir rehberi 68 mlr $ ile 70 mlr $'ın üzerindeki beklentinin altında kaldı; hisse gün içinde +%7,2 yükseldikten sonra kapanış sonrası ~%8 düştü (TE)."
-    },
     {
       "kind": "hisse",
       "symbol": "MSFT",
       "name": "Microsoft",
       "scores": {
-        "temel": 5,
-        "buyume": 4,
-        "kalite": 5,
-        "degerleme": 3.5,
         "analist": 5,
+        "buyume": 4,
+        "degerleme": 3.5,
+        "kalite": 5,
         "risk": 4,
-        "veri": 3.5
+        "temel": 5,
+        "veri": 3
       },
-      "why": "17 Aralık'ta +%4,0 ile 439,20 $ (TE); son 12 ay geliri 346,5 mlr $ (+%17,9), HBK 19,15 $ (+%36), ileri F/K ~20,6 (StockAnalysis, 14 Aralık kopyası)."
+      "why": "18 Aralık'ta +%3,0 ile Dow'un öncülerinden (TE); 10 Aralık kapanışı 441,60 $'da ileri F/K ~22. Bu mali yıl gelir beklentisi +%19,4, HBK +%16,2; gelecek yıl +%20,8 (StockAnalysis, 8 Aralık)."
     },
     {
       "kind": "hisse",
       "symbol": "GOOGL",
       "name": "Alphabet (A)",
       "scores": {
-        "temel": 5,
-        "buyume": 4.5,
-        "kalite": 5,
-        "degerleme": 4,
         "analist": 5,
+        "buyume": 4.5,
+        "degerleme": 4,
+        "kalite": 5,
         "risk": 3.5,
-        "veri": 3
+        "temel": 5,
+        "veri": 2.5
       },
-      "why": "17 Aralık'ta +%5,2 ile 279,92 $ (TE); son 12 ay geliri 471,1 mlr $ (+%22), HBK 19,12 $ (+%89), ileri F/K ~19,6 (StockAnalysis, 11 Aralık kopyası)."
+      "why": "11 Aralık kapanışı 268,85 $, ileri F/K ~20,9; 2026 gelir beklentisi +%24, 2027 +%27,8; HBK 2026 +%19, 2027 +%19,7 (StockAnalysis, 11 Aralık)."
+    },
+    {
+      "kind": "hisse",
+      "symbol": "AVGO",
+      "name": "Broadcom",
+      "scores": {
+        "analist": 4.5,
+        "buyume": 5,
+        "degerleme": 4,
+        "kalite": 4.5,
+        "risk": 2,
+        "temel": 4.5,
+        "veri": 2.5
+      },
+      "why": "11 Aralık'ta +%8,7 ile 350,80 $; bu mali yıl gelir beklentisi +%68, HBK +%68,6, ileri F/K ~17,8 (StockAnalysis, 10 Aralık)."
     },
     {
       "kind": "hisse",
       "symbol": "AMZN",
       "name": "Amazon",
       "scores": {
-        "temel": 4.5,
-        "buyume": 4,
-        "kalite": 4.5,
-        "degerleme": 3,
         "analist": 5,
+        "buyume": 4,
+        "degerleme": 3,
+        "kalite": 4.5,
         "risk": 3.5,
+        "temel": 4.5,
         "veri": 3
       },
-      "why": "17 Aralık'ta +%3,7 ile 259,43 $ (TE); son 12 ay geliri 797,5 mlr $ (+%15,4), HBK 12,37 $ (+%75), ileri F/K ~25,5 (StockAnalysis, 11 Aralık kopyası). Ohio'da 3 mlr $'lık veri merkezi kampüsü açıkladı (TheFly)."
+      "why": "15 Aralık kapanışı 250,87 $, ileri F/K ~26,1; 2026 gelir +%15,7, HBK +%33,9 beklentisi (StockAnalysis, 14 Aralık)."
     },
     {
       "kind": "hisse",
       "symbol": "LLY",
       "name": "Eli Lilly",
       "scores": {
-        "temel": 5,
-        "buyume": 5,
-        "kalite": 5,
-        "degerleme": 2.5,
         "analist": 4,
+        "buyume": 5,
+        "degerleme": 2.5,
+        "kalite": 5,
         "risk": 4,
+        "temel": 5,
         "veri": 3
       },
-      "why": "11 Aralık kapanışı 1.374,86 $ (StockAnalysis kopyası; güncel fiyat okunmadı); son 12 ay geliri 86,5 mlr $ (+%45,5), net kâr +%50, ileri F/K ~29,4. Foundayo hapına FDA onayı (11 Aralık), 30 mlr $ geri alım ve %15 temettü artışı."
+      "why": "11 Aralık kapanışı 1.374,86 $; FDA Foundayo hapını tip 2 diyabette onayladı (CNBC, 11 Aralık), retatrutide doğrudan karşılaştırmada Zepbound'u geçti (%25,7'ye %20,3); temettü %15 artırıldı, 30 mlr $ geri alım (StockAnalysis)."
+    },
+    {
+      "kind": "hisse",
+      "symbol": "NVDA",
+      "name": "NVIDIA",
+      "scores": {
+        "analist": 4,
+        "buyume": 5,
+        "degerleme": 4.5,
+        "kalite": 4,
+        "risk": 1.5,
+        "temel": 4.5,
+        "veri": 3.5
+      },
+      "why": "18 Aralık'ta +%2,4 ile 141,08 $ (SwingTradeBot); 17 Aralık'ta +%11,8 ile Huang'ın dönüşünden beri en iyi günü. Bu mali yıl gelir beklentisi +%96, gelecek yıl +%71,5; ileri F/K ~9,7 (StockAnalysis, 18 Aralık)."
+    },
+    {
+      "kind": "hisse",
+      "symbol": "MU",
+      "name": "Micron Technology",
+      "scores": {
+        "analist": 4,
+        "buyume": 4.5,
+        "degerleme": 4,
+        "kalite": 3.5,
+        "risk": 1.5,
+        "temel": 4.5,
+        "veri": 2.5
+      },
+      "why": "17 Aralık sonrası 2. çeyrek gelir rehberi beklentinin altında kaldı ve hisse 18 Aralık'ta %6–7 düştü (TE). Analist beklentileri bu mali yıl gelir +%107, gelecek yıl yalnızca +%13,8 (StockAnalysis, 10 Aralık) ve ileri F/K ~4,3."
     },
     {
       "kind": "hisse",
       "symbol": "JPM",
       "name": "JPMorgan Chase",
       "scores": {
-        "temel": 4.5,
-        "buyume": 3.5,
-        "kalite": 5,
-        "degerleme": 4,
         "analist": 4,
+        "buyume": 3,
+        "degerleme": 4,
+        "kalite": 5,
         "risk": 3.5,
-        "veri": 2
+        "temel": 4.5,
+        "veri": 2.5
       },
-      "why": "Yalnızca 27 Kasım kapanışı (322,96 $) okunabildi; son 12 ay geliri 190,7 mlr $ (+%14), ileri F/K ~12,9 (StockAnalysis, 29 Kasım kopyası)."
+      "why": "14 Aralık'ta −%2,9 ile 294,09 $; 2026 HBK beklentisi +%21,1, 2027 +%7,5; ileri F/K ~12,3 (StockAnalysis, 9 Aralık)."
     },
     {
       "kind": "hisse",
       "symbol": "COST",
       "name": "Costco",
       "scores": {
-        "temel": 4.5,
-        "buyume": 3.5,
-        "kalite": 5,
-        "degerleme": 1.5,
         "analist": 3,
+        "buyume": 3.5,
+        "degerleme": 1.5,
+        "kalite": 5,
         "risk": 4.5,
+        "temel": 4.5,
         "veri": 2.5
       },
-      "why": "4 Aralık kapanışı 1.105,04 $ (StockAnalysis kopyası); 1. çeyrek net satışları ~%13 artışla 74 mlr $, Kasım satışları +%11,9; ileri F/K ~48,5."
+      "why": "11 Aralık'ta −%1,6 ile 1.048,88 $; bu mali yıl gelir +%9, HBK +%10,5 beklentisi; ileri F/K ~46 (StockAnalysis, 12 Aralık)."
     },
     {
       "kind": "hisse",
       "symbol": "ORCL",
       "name": "Oracle",
       "scores": {
-        "temel": 3.5,
+        "analist": 4,
         "buyume": 4,
+        "degerleme": 4,
         "kalite": 3,
-        "degerleme": 4,
-        "analist": 4,
         "risk": 1.5,
-        "veri": 2.5
+        "temel": 3.5,
+        "veri": 1.5
       },
-      "why": "17 Aralık'ta +%6,8 ile 120,01 $ (TE); TE haftanın başındaki beklentiyi aşan sonuçları rallinin itici güçleri arasında sayıyor. Hisse 2026'da ~%50 geriledi, 11 Aralık'ta 'ölüm kesişimi' oluştu (StockAnalysis)."
-    },
-    {
-      "kind": "hisse",
-      "symbol": "XOM",
-      "name": "Exxon Mobil",
-      "scores": {
-        "temel": 4.5,
-        "buyume": 3,
-        "kalite": 4.5,
-        "degerleme": 4,
-        "analist": 3.5,
-        "risk": 3.5,
-        "veri": 2
-      },
-      "why": "4 Aralık kapanışı 162,30 $ (StockAnalysis kopyası; güncel fiyat okunmadı); son 12 ay geliri 388,2 mlr $ (+%19,5), net kâr +%36, ileri F/K ~11,4. 2027 için ~5 mn varil eşdeğeri/gün üretim ve 20 mlr $ geri alım rehberi."
-    },
-    {
-      "kind": "hisse",
-      "symbol": "ECHO",
-      "name": "EchoStar",
-      "scores": {
-        "temel": 2,
-        "buyume": 1.5,
-        "kalite": 2,
-        "degerleme": 2.5,
-        "analist": 4,
-        "risk": 2.5,
-        "veri": 1
-      },
-      "why": "17 Aralık'ta +%5,3 ile 99,89 $ (SwingTradeBot); fiyat MA50'nin (93,5) üzerinde, MA200'ün (103,4) altında. Temel veriler yalnızca 30 Ekim kopyasından: son 12 ay geliri 14,65 mlr $ (−%5,2), net zarar −5,67 mlr $, ileri F/K 40,5."
+      "why": "11 Aralık'ta 97,18 $ (52 haftalık aralık 92,27–250,25), ileri F/K ~11,4; şirket 2. çeyrek sonuçlarını 14 Aralık'ta açıkladı ancak sonuçlar ve sonrası fiyat okunamadı (StockAnalysis, 12 Aralık)."
     },
     {
       "kind": "ETF",
       "symbol": "VOO",
       "name": "Vanguard S&P 500 ETF",
       "scores": {
-        "temel": 4.5,
-        "buyume": 3.5,
-        "kalite": 5,
-        "degerleme": 3,
         "analist": null,
-        "risk": 4,
-        "veri": 3.5
+        "buyume": 3.5,
+        "degerleme": 3,
+        "kalite": 5,
+        "risk": 3.5,
+        "temel": 4.5,
+        "veri": 4
       },
-      "why": "Çok düşük masraf ve geniş çeşitlendirme; endeks Ekim zirvesinin ~%9 altında."
+      "why": "En düşük masraflı geniş piyasa çekirdeği; S&P 500 haftayı +%2,9 ile kapattı."
     },
     {
       "kind": "ETF",
       "symbol": "SGOV",
       "name": "iShares 0-3 Month Treasury Bond ETF",
       "scores": {
-        "temel": 4,
-        "buyume": 2,
-        "kalite": 5,
-        "degerleme": 4,
         "analist": null,
+        "buyume": 2,
+        "degerleme": 4,
+        "kalite": 5,
         "risk": 5,
-        "veri": 3.5
+        "temel": 4,
+        "veri": 3
       },
-      "why": "Fed artışları bono getirisini yükseltiyor; fiyat oynaklığı çok düşük."
+      "why": "Fed artış döngüsünde getiri yükseliyor; çok düşük fiyat oynaklığı."
     },
     {
       "kind": "ETF",
       "symbol": "GLDM",
       "name": "SPDR Gold MiniShares",
       "scores": {
-        "temel": 3.5,
-        "buyume": 2,
-        "kalite": 4.5,
-        "degerleme": 3.5,
         "analist": null,
+        "buyume": 2,
+        "degerleme": 3.5,
+        "kalite": 4.5,
         "risk": 3.5,
-        "veri": 3
+        "temel": 3.5,
+        "veri": 3.5
       },
-      "why": "En düşük masraflı fiziki altın fonlarından; jeopolitik risk ve merkez bankası alımları (Çin) destek."
+      "why": "En düşük masraflı fiziki altın fonlarından; jeopolitik risk (İran) çeşitlendirme değeri sağlıyor."
     },
     {
       "kind": "ETF",
       "symbol": "IAU",
       "name": "iShares Gold Trust",
       "scores": {
-        "temel": 3.5,
-        "buyume": 2,
-        "kalite": 4.5,
-        "degerleme": 3,
         "analist": null,
+        "buyume": 2,
+        "degerleme": 3.5,
+        "kalite": 4.5,
         "risk": 3.5,
-        "veri": 2.5
+        "temel": 3.5,
+        "veri": 2
       },
-      "why": "Yüksek likidite ve büyük varlık tabanı."
+      "why": "Yüksek likidite ve dar alım-satım farkı."
     },
     {
       "kind": "ETF",
       "symbol": "SOXQ",
       "name": "Invesco PHLX Semiconductor ETF",
       "scores": {
-        "temel": 4,
-        "buyume": 4.5,
-        "kalite": 4,
-        "degerleme": 3.5,
         "analist": null,
+        "buyume": 4.5,
+        "degerleme": 3.5,
+        "kalite": 3.5,
         "risk": 1.5,
+        "temel": 4,
         "veri": 3
       },
-      "why": "Düşük masrafla yapay zekâ çiplerine geniş maruziyet; iki günde ~%15 toparlandı."
+      "why": "Düşük masraflı çip sepeti; 50 günlük ortalamanın üzerine çıktı."
     },
     {
       "kind": "ETF",
       "symbol": "XLV",
       "name": "Health Care Select Sector SPDR",
       "scores": {
-        "temel": 4.5,
-        "buyume": 3.5,
-        "kalite": 4.5,
-        "degerleme": 3.5,
         "analist": null,
-        "risk": 4.5,
-        "veri": 3
+        "buyume": 3.5,
+        "degerleme": 3.5,
+        "kalite": 4.5,
+        "risk": 4,
+        "temel": 4.5,
+        "veri": 3.5
       },
-      "why": "Teknoloji oynaklığına karşı dengeleyici; Reuters 'teknoloji sarsıntılarına panzehir' diye niteledi (7 Aralık)."
+      "why": "Defansif sektör, Lilly'nin güçlü ürün hattı."
     },
     {
       "kind": "ETF",
       "symbol": "XLE",
       "name": "Energy Select Sector SPDR",
       "scores": {
-        "temel": 4,
-        "buyume": 3,
-        "kalite": 4,
-        "degerleme": 4,
         "analist": null,
+        "buyume": 3,
+        "degerleme": 4,
+        "kalite": 4,
         "risk": 3,
-        "veri": 2.5
+        "temel": 4,
+        "veri": 3
       },
-      "why": "Brent 89 $ ve Hürmüz riski karşısında enerji şokuna karşı denge unsuru."
+      "why": "Brent 90 $ üzerinde ve İran'ın tanker saldırıları sürüyor; enerji şoku senaryosuna karşı denge."
     },
     {
       "kind": "ETF",
       "symbol": "IBIT",
       "name": "iShares Bitcoin Trust",
       "scores": {
-        "temel": 2.5,
-        "buyume": 2,
-        "kalite": 3,
-        "degerleme": 3,
         "analist": null,
+        "buyume": 2.5,
+        "degerleme": 3,
+        "kalite": 3.5,
         "risk": 1,
+        "temel": 2.5,
         "veri": 3
       },
-      "why": "Bitcoin zirvenin ~%65 altında ve RSI aşırı satımda (TipRanks, 15 Aralık)."
+      "why": "Çıkışlar 17 Aralık'ta azaldı; düzenlenmiş ve düşük masraflı Bitcoin erişimi."
     }
   ],
   "agenda": {
-    "asOf": "18 Aralık 2026, 03:00 TSİ",
-    "todayISO": "2026-12-18",
+    "asOf": "19 Aralık 2026, 03:00 TSİ",
+    "todayISO": "2026-12-19",
     "tzNote": "Saatler TSİ'dir. ABD Doğu saati + 8 saat (kış saati; Kasım başı–Mart ortası), yaz saatinde + 7.",
-    "notes": "Gelecek haftanın büyük şirket bilanço takvimi okunamadı (TheStreet sayfası Ekim tarihli eski kopya ve Micron'u yanlışlıkla 23 Aralık'ta gösteriyor; Micron 17 Aralık'ta açıkladı). Trading Economics ABD takvimi içerik yüklemedi; beklentiler Helious'tan. 24 Aralık kısa seansı, dörtlü vade sonu ve TÜİK tarihi teyit edilmedi. BoJ karar saati TE'den (03:00 GMT). PCE ve GSYH beklentileri Helious'ta kısmen boş.",
+    "notes": "Haftalık ekonomik veriler için tek okunabilen kaynak Kiplinger (saatler ET'den +8 ile çevrildi); konsensüs değerleri okunamadı (Trading Economics ABD takvimi içerik yüklemedi). Bilanço takvimi için TheStreet sayfası Ekim tarihli eski kopya: General Mills tarihi teyit edilmedi ve sayfa Micron'u yanlışlıkla 23 Aralık'ta gösteriyor (Micron 17 Aralık'ta açıkladı). 1 Ocak tatili ve 28 Aralık–8 Ocak arası ABD takvimi okunmadı. TÜİK Aralık enflasyonu 3 Ocak Pazar'a denk geliyor; tarih tahminidir.",
     "expectations": [
       {
         "title": "Bugünün havası",
-        "text": "17 Aralık'ta S&P 500 ~%3, Nasdaq 100 %4,4 yükseldi ve VIX 20,4'e indi; ancak Micron'un zayıf rehberiyle Nasdaq 100 vadelileri −%0,7, S&P 500 vadelileri −%0,4 (TE). Bugün yılın son dörtlü vade sonu da oynaklığı artırabilir."
+        "text": "Cumartesi: ABD ve Borsa İstanbul kapalı, yalnızca kripto işlem görüyor. Cuma günü S&P 500 +%1,46 ile 7.302, Nasdaq 100 +%1,53 ile haftayı ~%5 yükselişle kapattı; VIX 17,4'e indi. Micron rehber nedeniyle %6–7 düştü (TE)."
       },
       {
-        "title": "BoJ kararı (06:00 TSİ)",
-        "text": "70 ekonomistin tamamı %1,50'ye artış bekliyor (Reuters); Kasım çekirdek TÜFE %2,6 ile kararı destekledi (TE). Asıl odak Ueda'nın 2027 artış hızına dair mesajı ve USD/JPY'nin 162 müdahale bölgesine tepkisi."
+        "title": "Haftanın ana konusu: PCE ve GSYH (23 Aralık)",
+        "text": "Çarşamba 16:30 TSİ'de Kasım PCE, 3. çeyrek GSYH, dayanıklı mallar ve kişisel gelir/harcama aynı anda açıklanacak. Wells Fargo çekirdek PCE'nin aylık ~%0,23 artarak yıllık %3,3'te kalmasını, küçük bir sürprizle %3,4'e çıkmasını bekliyor (Kiplinger). Perşembe ABD borsaları 21:00 TSİ'de erken kapanacak, Cuma Noel nedeniyle kapalı."
       },
       {
-        "title": "Fed ve diğer merkez bankaları",
-        "text": "Fed %4,00–4,25'te; Ocak artışı CME FedWatch'ta %87 (TE). ECB dün mevduat faizini %2,75'e artırdı, BoE ise beklentinin aksine 5-4 oyla %4'te sabit kaldı (TE). Haftanın ana verisi 23 Aralık PCE ve GSYH."
+        "title": "Fed ve BoJ beklentisi",
+        "text": "Fed %4,00–4,25'te; 27 Ocak'ta 25 bp artışa ~%85 olasılık fiyatlanıyor (TE, 18 Aralık). BoJ 18 Aralık'ta %1,50'ye artırdı; 22 Ocak'ta %98 sabit kalış fiyatlanıyor, USD/JPY 161,6 (TE)."
       },
       {
         "title": "Petrol, altın ve Bitcoin",
-        "text": "Brent İran'ın gemilere yönelik yoğun saldırılarıyla ~89 $'a çıktı (TE). Altın 3.694 $'a toparlandı, gram 6.098 TL; Bitcoin 44.700 $ civarında ve spot ETF'lerden üç günde ~826 mn $ çıktı (Farside, 14–16 Aralık)."
+        "text": "Brent İran'ın tanker saldırılarıyla haftayı ~%5 yükselişle 90,5 $'da kapattı. Ons altın 3.654 $ ile iki haftanın dibinde, gram 6.030 TL. Bitcoin ~45.750 $; spot ETF'lerden 11–17 Aralık'ta 1,11 mlr $ çıktı ama çıkış 17 Aralık'ta 89 mn $'a yavaşladı (Farside)."
       },
       {
         "title": "Türkiye",
-        "text": "BIST 100 17 Aralık'ta +%1,72 ile 10.891'e yükseldi ama aylık −%5,1 (TE). TCMB %36'da, sonraki PPK 21 Ocak 2027; Aralık enflasyonu Ocak başında (tahmini 3 Ocak)."
+        "text": "BIST 100 18 Aralık'ta +%1,09 ile 11.010; aylık −%3,4 (TE). TCMB %36'da, sonraki PPK 21 Ocak 2027; Aralık enflasyonu Ocak başında (tahmini 3 Ocak)."
       }
     ],
     "today": {
-      "label": "Cuma, 18 Aralık",
+      "label": "Cumartesi, 19 Aralık",
       "items": [
         {
-          "time": "02:30",
-          "event": "Japonya Kasım ulusal TÜFE (açıklandı)",
-          "short": "Japonya TÜFE",
-          "detail": "Çekirdek %2,6 ile beklentiye paralel (önceki %2,2), manşet %2,5, enerji hariç çekirdek %2,2 (TE).",
-          "why": "BoJ kararı öncesi son enflasyon verisi artışı destekliyor.",
-          "imp": "orta"
-        },
-        {
-          "time": "06:00",
-          "event": "BoJ faiz kararı ve politika açıklaması; ardından Ueda basın toplantısı",
-          "short": "BoJ kararı",
-          "detail": "Reuters anketinde 70 ekonomistin tamamı %1,25'ten %1,50'ye artış bekliyor; 65'in 47'si Mart sonuna kadar %1,75 öngörüyor (Reuters/FXStreet, 9 Aralık). Karar saati 03:00 GMT (TE).",
-          "why": "Yen carry trade, ABD getirileri ve riskli varlıklar için kritik; yönlendirme 2027 artış hızını belirleyecek.",
-          "imp": "yüksek"
-        },
-        {
-          "time": "ABD açılış öncesi",
-          "event": "Micron bilançosu sonrası ilk seans; ABD vadelileri",
-          "short": "Micron tepkisi",
-          "detail": "Micron 1. çeyrek HBK 39,93 $ ile beklentiyi aştı ama 2. çeyrek gelir rehberi 68 mlr $ (beklenti 70 mlr $ üzeri); hisse kapanış sonrası ~−%8, Nasdaq 100 vadelileri −%0,7, S&P 500 vadelileri −%0,4 (TE).",
-          "why": "İki günlük çip rallisinin kalıcılığını test edecek.",
-          "imp": "yüksek"
-        },
-        {
-          "time": "18:00",
-          "event": "ABD Michigan tüketici güveni (Aralık, nihai) ve öncü göstergeler",
-          "short": "Michigan güveni",
-          "detail": "Güven beklentisi 55,8 (önceki 55,7); 1 yıllık enflasyon beklentisi %3,5, 5 yıllık %3,2; öncü göstergeler beklenti −%0,1 (önceki −%0,3) (Helious).",
-          "why": "Tüketici enflasyon beklentileri Fed için önemli.",
-          "imp": "orta"
+          "time": "Tüm gün",
+          "event": "Hafta sonu: ABD ve Borsa İstanbul kapalı; kripto piyasası açık",
+          "short": "Piyasalar kapalı",
+          "detail": "Bitcoin 02:49 TSİ'de 45.750 $ (Canlıdöviz); 18 Aralık spot ETF akışı henüz yayımlanmadı (Farside).",
+          "why": "Hafta sonu kripto hareketleri Pazartesi açılış havasını etkileyebilir.",
+          "imp": "düşük"
         }
       ]
     },
@@ -379,19 +325,11 @@
           "label": "Pzt 21 Aralık",
           "items": [
             {
-              "time": "Gün içi",
-              "event": "Broadcom temettü hak kesimi",
-              "short": "AVGO temettü",
-              "detail": "Hak kesim tarihi 21 Aralık; yıllık temettü 2,88 $ (StockAnalysis).",
-              "why": "Temettü kadar fiyat düzeltmesi beklenir.",
-              "imp": "düşük"
-            },
-            {
-              "time": "16:30",
-              "event": "ABD Chicago Fed ulusal aktivite endeksi",
-              "short": "Chicago Fed",
-              "detail": "Önceki −0,06; beklenti kaynakta yok (Helious).",
-              "why": "Büyüme ivmesine dair öncü sinyal.",
+              "time": "ABD açılış öncesi",
+              "event": "Önemli ABD verisi yok (Kiplinger)",
+              "short": "Sakin gün",
+              "detail": "Kiplinger takviminde kayda değer veri yok.",
+              "why": "Tatil haftası başında düşük hacim beklenir.",
               "imp": "düşük"
             }
           ]
@@ -401,27 +339,11 @@
           "label": "Sal 22 Aralık",
           "items": [
             {
-              "time": "10:00",
-              "event": "İngiltere 3. çeyrek GSYH (nihai)",
-              "short": "İngiltere GSYH",
-              "detail": "Beklenti ve önceki değer kaynakta yok (ThriveInMarkets; 07:00 UTC).",
-              "why": "BoE'nin güvercin sürprizi sonrası büyüme teyidi.",
-              "imp": "düşük"
-            },
-            {
               "time": "18:00",
-              "event": "ABD Richmond Fed imalat endeksi",
-              "short": "Richmond Fed",
-              "detail": "Önceki 3 (Helious).",
-              "why": "Philly Fed'deki sert düşüşün diğer bölgelere yayılıp yayılmadığı.",
-              "imp": "düşük"
-            },
-            {
-              "time": "21:00",
-              "event": "ABD 20 yıllık tahvil ihalesi",
-              "short": "20 yıllık ihale",
-              "detail": "Helious yüksek önemli gösteriyor; önceki ihale getirisi %5,459 (Helious).",
-              "why": "10 yıllık getiri %5'e yaklaşırken uzun vadeli talebin testi.",
+              "event": "ABD Conference Board tüketici güveni (Aralık)",
+              "short": "ABD tüketici güveni",
+              "detail": "Konsensüs ve önceki değer okunamadı.",
+              "why": "Tatil sezonunda tüketici algısının ölçüsü.",
               "imp": "orta"
             }
           ]
@@ -432,18 +354,34 @@
           "items": [
             {
               "time": "16:30",
-              "event": "ABD PCE enflasyonu, kişisel gelir/harcama, 3. çeyrek GSYH, dayanıklı mallar, işsizlik başvuruları",
-              "short": "ABD PCE, GSYH",
-              "detail": "Çekirdek PCE önceki aylık %0,3, yıllık %3,3; manşet PCE önceki yıllık %3,8; 3. çeyrek GSYH beklenti yıllıklandırılmış %4,3 (önceki %4,3); dayanıklı mallar önceki %0,2; başvurular önceki 181 bin (Helious).",
-              "why": "Fed'in Ocak artışı fiyatlamasını doğrudan test eder.",
+              "event": "ABD Kasım PCE fiyat endeksi, kişisel gelir ve harcama",
+              "short": "PCE enflasyonu",
+              "detail": "Wells Fargo: manşet aylık ~yatay, çekirdek aylık ~%0,23, yıllık %3,3 (sürprizle %3,4); Ekim çekirdek PCE %3,3 (Kiplinger, TE).",
+              "why": "Fed'in Ocak artış kararında belirleyici veri.",
+              "imp": "yüksek"
+            },
+            {
+              "time": "16:30",
+              "event": "ABD 3. çeyrek GSYH ve Kasım dayanıklı mal siparişleri",
+              "short": "GSYH, dayanıklı mallar",
+              "detail": "Konsensüs okunamadı; Fed 2026 büyüme tahmini %2,9 (TE).",
+              "why": "Büyümenin gücü faiz beklentilerini etkiler.",
               "imp": "yüksek"
             },
             {
               "time": "18:00",
-              "event": "ABD yeni konut satışları",
+              "event": "ABD Kasım yeni konut satışları",
               "short": "Yeni konut satışları",
-              "detail": "Önceki 0,70 mn (Helious).",
-              "why": "Konut başlangıçlarındaki zayıflamanın teyidi.",
+              "detail": "Konsensüs okunmadı.",
+              "why": "Yüksek faizlerin konut piyasasına etkisi.",
+              "imp": "düşük"
+            },
+            {
+              "time": "Saat belirtilmedi",
+              "event": "General Mills bilançosu (tahmini)",
+              "short": "General Mills bilançosu",
+              "detail": "(tahmini) HBK beklentisi 0,95 $, gelir 4,71 mlr $ (TheStreet, Ekim tarihli eski kopya; tarih teyit edilmedi).",
+              "why": "Temel tüketim sektöründe maliyet ve talep göstergesi.",
               "imp": "düşük"
             }
           ]
@@ -453,11 +391,19 @@
           "label": "Per 24 Aralık",
           "items": [
             {
-              "time": "Gün içi",
-              "event": "Noel arifesi: ABD'de kısa seans (tahmini)",
-              "short": "Noel arifesi",
-              "detail": "(tahmini) Helious takviminde yalnızca EIA doğal gaz stokları (18:30) ve 4 haftalık bono ihalesi var; kısa seans teyit edilemedi.",
-              "why": "Düşük likidite fiyat hareketlerini abartabilir.",
+              "time": "16:30",
+              "event": "ABD haftalık işsizlik başvuruları",
+              "short": "İşsizlik başvuruları",
+              "detail": "Başvurular 1960'lardan beri en düşük seviyede (TE, 17 Aralık); konsensüs okunmadı.",
+              "why": "İşgücü piyasası gücü Fed'in şahin duruşunu destekliyor.",
+              "imp": "orta"
+            },
+            {
+              "time": "21:00",
+              "event": "ABD borsaları erken kapanış (tahvil piyasası 22:00)",
+              "short": "ABD erken kapanış",
+              "detail": "Noel arifesi kısa seansı (Kiplinger).",
+              "why": "Düşük hacim fiyat hareketlerini abartabilir.",
               "imp": "düşük"
             }
           ]
@@ -468,10 +414,10 @@
           "items": [
             {
               "time": "Tüm gün",
-              "event": "Noel: ABD piyasaları kapalı",
-              "short": "ABD tatil",
-              "detail": "Helious 25 Aralık'ı Noel tatili olarak gösteriyor.",
-              "why": "İşlem yok; Bitcoin ve diğer piyasalarda likidite düşük.",
+              "event": "ABD hisse ve tahvil piyasaları Noel nedeniyle kapalı",
+              "short": "ABD kapalı",
+              "detail": "Veri yok (Kiplinger).",
+              "why": "Likidite düşük; kripto ve BIST açık.",
               "imp": "düşük"
             }
           ]
@@ -480,253 +426,230 @@
     },
     "horizon": [
       {
-        "time": "29 Aralık 18:00",
-        "event": "ABD Conference Board tüketici güveni",
-        "short": "ABD tüketici güveni",
-        "detail": "Haftanın en önemli ABD verisi; beklenti kaynakta yok (Helious).",
-        "why": "Tüketim ve işgücü algısı.",
+        "time": "27 Aralık (Japonya)",
+        "event": "BoJ Aralık toplantısı görüş özeti",
+        "short": "BoJ görüş özeti",
+        "detail": "7-2 oyla yapılan artışın ayrıntıları (TE).",
+        "why": "2027 artış hızı ve yen müdahalesine dair ipuçları.",
         "imp": "orta"
       },
       {
         "time": "30 Aralık 22:00",
         "event": "FOMC 8–9 Aralık toplantı tutanakları",
         "short": "Fed tutanakları",
-        "detail": "Fed 2027'de en az iki artış sinyali verdi (TE).",
-        "why": "2027 artış patikasına dair ipuçları.",
+        "detail": "Fed projeksiyonları 2027'de en az iki artış gösteriyor (TE).",
+        "why": "Ocak artışı fiyatlamasını teyit edebilir.",
         "imp": "orta"
       },
       {
         "time": "3 Ocak 2027, 10:00 (tahmini)",
         "event": "TÜİK Aralık enflasyonu",
         "short": "Türkiye TÜFE",
-        "detail": "(tahmini; 3 Ocak Pazar) Kasım yıllık %30,08 (TE).",
+        "detail": "(tahmini) Kasım yıllık %30,08 (TE).",
         "why": "TCMB'nin 21 Ocak kararı öncesi kritik veri.",
         "imp": "orta"
-      },
-      {
-        "time": "27 Ocak 2027, 22:00",
-        "event": "FOMC faiz kararı",
-        "short": "Fed kararı",
-        "detail": "25 bp artış olasılığı CME FedWatch'ta %87 (TE, 17 Aralık).",
-        "why": "Faiz patikası tüm varlıkları etkiler.",
-        "imp": "yüksek"
       }
     ],
     "sources": [
       {
-        "title": "Trading Economics: Japonya çekirdek enflasyon",
-        "url": "https://tradingeconomics.com/japan/core-inflation-rate",
+        "title": "Kiplinger: Bu haftanın ekonomik takvimi",
+        "url": "https://www.kiplinger.com/investing/economy/this-weeks-economic-calendar",
+        "date": "2026-12-18"
+      },
+      {
+        "title": "Trading Economics: ABD borsası",
+        "url": "https://tradingeconomics.com/united-states/stock-market",
+        "date": "2026-12-18"
+      },
+      {
+        "title": "Trading Economics: ABD tahvil getirileri",
+        "url": "https://tradingeconomics.com/united-states/government-bond-yield",
+        "date": "2026-12-18"
+      },
+      {
+        "title": "Trading Economics: ABD politika faizi",
+        "url": "https://tradingeconomics.com/united-states/interest-rate",
         "date": "2026-12-18"
       },
       {
         "title": "Trading Economics: BoJ politika faizi",
         "url": "https://tradingeconomics.com/japan/interest-rate",
-        "date": "2026-12-17"
-      },
-      {
-        "title": "Trading Economics: ABD borsası",
-        "url": "https://tradingeconomics.com/united-states/stock-market",
-        "date": "2026-12-17"
-      },
-      {
-        "title": "Helious: ABD ekonomik takvimi, 14 Aralık haftası",
-        "url": "https://helious.io/calendar/2026-w51",
-        "date": "2026-12-17"
-      },
-      {
-        "title": "StockAnalysis: AVGO",
-        "url": "https://stockanalysis.com/stocks/avgo/",
-        "date": "2026-12-17"
-      },
-      {
-        "title": "Helious: ABD ekonomik takvimi, 21 Aralık haftası",
-        "url": "https://helious.io/calendar/2026-w52",
-        "date": "2026-12-17"
-      },
-      {
-        "title": "ThriveInMarkets: 21 Aralık haftası takvimi",
-        "url": "https://thriveinmarkets.com/calendar/2026-12-21/",
-        "date": "2026-12-17"
-      },
-      {
-        "title": "Helious: ABD ekonomik takvimi, 28 Aralık haftası",
-        "url": "https://helious.io/calendar/2026-w53",
-        "date": "2026-12-17"
-      },
-      {
-        "title": "Trading Economics: ABD politika faizi",
-        "url": "https://tradingeconomics.com/united-states/interest-rate",
-        "date": "2026-12-17"
-      },
-      {
-        "title": "Trading Economics: TCMB politika faizi",
-        "url": "https://tradingeconomics.com/turkey/interest-rate",
-        "date": "2026-12-17"
-      },
-      {
-        "title": "FXStreet: Reuters anketi – BoJ Aralık'ta 25 bp artıracak",
-        "url": "https://www.fxstreet.com/news/boj-to-raise-rates-by-a-quarter-point-in-december-reuters-poll-202612092334",
-        "date": "2026-12-09"
-      },
-      {
-        "title": "Trading Economics: ECB faiz kararı",
-        "url": "https://tradingeconomics.com/euro-area/interest-rate",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       },
       {
         "title": "Trading Economics: Brent petrol",
         "url": "https://tradingeconomics.com/commodity/brent-crude-oil",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
+      },
+      {
+        "title": "Farside Investors: Spot Bitcoin ETF akışları",
+        "url": "https://farside.co.uk/btc/",
+        "date": "2026-12-18"
       },
       {
         "title": "Trading Economics: BIST 100",
         "url": "https://tradingeconomics.com/turkey/stock-market",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
+      },
+      {
+        "title": "Trading Economics: TCMB politika faizi",
+        "url": "https://tradingeconomics.com/turkey/interest-rate",
+        "date": "2026-12-18"
+      },
+      {
+        "title": "Canlıdöviz: Bitcoin",
+        "url": "https://canlidoviz.com/kripto-paralar/bitcoin",
+        "date": "2026-12-19"
+      },
+      {
+        "title": "TheStreet Pro: 21 Aralık haftası bilanço takvimi (Ekim tarihli kopya)",
+        "url": "https://pro.thestreet.com/earnings/week/2026-12-21",
+        "date": "2026-10-19"
       }
     ]
   },
   "macro": [
     {
       "topic": "Faiz ve Fed",
-      "dataDate": "9–17 Aralık 2026",
+      "dataDate": "9–18 Aralık 2026",
       "direction": "olumsuz",
-      "reading": "Fed 9 Aralık'ta oybirliğiyle 25 bp artırarak aralığı %4,00–4,25'e çıkardı (2026'nın ikinci artışı); projeksiyonlar 2027'de en az iki artış, 2026 çekirdek PCE %3,3 gösteriyor (TE). Ocak artışı olasılığı 17 Aralık'ta CME FedWatch'ta %87 (diğer TE notlarında %80–82), Mart'ta ek artış ~%50; Cleveland Fed'den Hammack 'gelecek yıl birkaç artış daha' gerekeceğini, Williams enflasyonun %2'ye dönüşünü 2029'a ertelediğini söyledi (TE).",
-      "impact": "Sıkılaşma beklentisi hisse çarpanlarını, altını ve Bitcoin'i baskılıyor; kısa vadeli hazine bonosu getirilerini (3 aylık %4,40) destekliyor.",
-      "uncertainty": "Zayıf Philly Fed ve konut verileri Mart artışı fiyatlamasını sınırlayabilir; tutanaklar 30 Aralık, sonraki FOMC kararı 27 Ocak 2027.",
+      "reading": "Fed 9 Aralık'ta oybirliğiyle 25 bp artırarak aralığı %4,00–4,25'e çıkardı (yılın ikinci artışı); projeksiyonlar 2027'de en az iki artış daha gösteriyor. Piyasa 27 Ocak toplantısında 25 bp artışa ~%85, Mart'a kadar ~%60 olasılık veriyor (TE, 18 Aralık; CME FedWatch 17 Aralık'ta %87). Williams ve Hammack faizlerin 'birkaç kez daha' artması gerekebileceğini söyledi.",
+      "impact": "Sıkılaşma döngüsü değerlemeleri ve yapay zekâ yatırımlarının finansmanını baskılıyor; kısa vadeli bono getirileri (%4,40) nakit benzeri fonları cazip tutuyor.",
+      "uncertainty": "23 Aralık PCE ve 30 Aralık FOMC tutanakları Ocak artış olasılığını değiştirebilir; Fed projeksiyonlarında 2028'de 50 bp indirim var.",
       "source": {
         "title": "Trading Economics: ABD politika faizi",
         "url": "https://tradingeconomics.com/united-states/interest-rate",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       }
     },
     {
       "topic": "Tahvil getirileri",
-      "dataDate": "17 Aralık 2026",
+      "dataDate": "18 Aralık 2026",
       "direction": "olumsuz",
-      "reading": "10 yıllık getiri 17 Aralık'ta ~9 bp artışla %4,99'a çıktı; 2 yıllık %4,82 (+10 bp), 30 yıllık %5,38, 3 aylık bono %4,40; 10 yıllık TIPS reel getirisi %2,85 (TE).",
-      "impact": "Hisse rallisine rağmen getirilerin yükselmesi, piyasanın büyümeden çok Fed sıkılaşmasını fiyatladığını gösteriyor; %5'e yaklaşan nominal ve %2,85 reel getiri uzun vadeli büyüme hisseleri ve altın için ters rüzgâr.",
-      "uncertainty": "10 yıllıkta %5 eşiği izlenmeli; 22 Aralık 20 yıllık ihale ve 23 Aralık PCE/GSYH yönü belirleyecek; 10Y–3A farkı ~0,6 puan.",
+      "reading": "10 yıllık getiri 18 Aralık'ta %4,98 (gün −1 bp, hafta +9 bp, yıllık +83 bp); 2 yıllık %4,82, 30 yıllık %5,37, 3 aylık %4,40, 10 yıllık TIPS reel getirisi %2,84 (TE). Eğri 2–10 yılda yalnızca ~16 bp pozitif.",
+      "impact": "%5'e yakın 10 yıllık getiri hisse risk primini daraltıyor; özellikle uzun vadeli nakit akışlı büyüme hisseleri ve altın için baskı unsuru.",
+      "uncertainty": "%5,0 üzeri kalıcılık ve 30 yıllıkta %5,4–5,5 izlenecek; Japon yatırımcıların ABD tahvil talebi (TIC) ikinci bir etken.",
       "source": {
         "title": "Trading Economics: ABD tahvil getirileri",
         "url": "https://tradingeconomics.com/united-states/government-bond-yield",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       }
     },
     {
       "topic": "Enflasyon",
-      "dataDate": "10–17 Aralık 2026",
+      "dataDate": "Kasım 2026 (açıklama 10–17 Aralık)",
       "direction": "olumsuz",
-      "reading": "17 Aralık'ta Kasım ithalat fiyatları aylık +%0,8 ile beklentinin (−%0,4) çok üzerinde geldi, ihracat fiyatları −%0,7 (Helious). Kasım TÜFE yıllık %3,7, çekirdek %2,9 ve çekirdek ÜFE'nin beklentiyi aşması (önceki analizlerde okunan TE verisi) fiyat baskısının sürdüğünü gösteriyor.",
-      "impact": "İthal enflasyon ve Brent'in yeniden 89 $'a çıkması Fed'in Ocak artışı fiyatlamasını canlı tutuyor.",
-      "uncertainty": "23 Aralık çekirdek PCE (önceki yıllık %3,3, aylık %0,3; Helious) ve 13 Ocak 2027 Aralık TÜFE belirleyici.",
+      "reading": "Kasım TÜFE yıllık %3,7 (önceki %3,7); Ekim çekirdek PCE %3,3 (TE). Kasım ithalat fiyatları beklenen −%0,4 yerine +%0,8 arttı, ÜFE yüksek seyretti (TE, 17 Aralık). Wells Fargo Kasım çekirdek PCE'nin aylık ~%0,23 artarak yıllık %3,3'te kalmasını bekliyor (Kiplinger).",
+      "impact": "Enflasyonun %3'ün üzerinde yapışkan kalması Fed'in artışlarını sürdürmesini haklı çıkarıyor; reel getiriler yüksek kalıyor.",
+      "uncertainty": "23 Aralık 16:30 TSİ PCE verisi; Wells Fargo'ya göre yıllık %3,4'e çıkma riski var. Petrol 90 $ üzerinde kalırsa manşet baskısı artar.",
       "source": {
-        "title": "Helious: ABD ekonomik takvimi, 14 Aralık haftası",
-        "url": "https://helious.io/calendar/2026-w51",
-        "date": "2026-12-17"
+        "title": "Trading Economics: ABD politika faizi",
+        "url": "https://tradingeconomics.com/united-states/interest-rate",
+        "date": "2026-12-18"
       }
     },
     {
-      "topic": "Büyüme, tüketim ve istihdam",
-      "dataDate": "17 Aralık 2026",
+      "topic": "Büyüme ve istihdam",
+      "dataDate": "Kasım–Aralık 2026",
       "direction": "karışık",
-      "reading": "17 Aralık'ta haftalık işsizlik başvuruları 181 bin ile beklentinin (194 bin) altında ve TE'ye göre 1960'lardan beri en düşük seviyede; buna karşın Philly Fed imalat endeksi 2,3 ile beklentinin (12) çok altında, konut başlangıçları ve izinler 1,19 mn (beklenti 1,25 ve 1,31 mn), bekleyen konut satışları −%0,6 (beklenti +%0,3) (Helious).",
-      "impact": "Sıkı işgücü piyasası Fed'in artış eğilimini destekliyor, imalat ve konuttaki zayıflama ise sıkılaşmanın büyümeyi frenlemeye başladığını gösteriyor; kâr beklentileri için karışık.",
-      "uncertainty": "23 Aralık 3. çeyrek GSYH (beklenti yıllıklandırılmış %4,3) ve dayanıklı mallar; Aralık istihdam raporu Ocak başında.",
+      "reading": "Kasım işsizlik oranı %4,0 (önceki %4,1); 9 Aralık önizlemesine göre son istihdam raporunda tarım dışı istihdam 6 bin azaldı (TE). Haftalık işsizlik başvuruları 1960'lardan beri en düşük seviyede, çekirdek perakende satışlar beklentiyi aştı (TE, 17 Aralık). Fed 2026 büyüme tahmini %2,9, 2027 %2,5.",
+      "impact": "Güçlü talep resesyon riskini sınırlıyor ama Fed'e indirim alanı bırakmıyor; döngüsel hisseler için karışık.",
+      "uncertainty": "23 Aralık 3. çeyrek GSYH, dayanıklı mallar ve kişisel gelir/harcama; 22 Aralık Conference Board tüketici güveni.",
       "source": {
-        "title": "Helious: ABD ekonomik takvimi, 14 Aralık haftası",
-        "url": "https://helious.io/calendar/2026-w51",
-        "date": "2026-12-17"
+        "title": "Trading Economics: ABD tahvil getirileri",
+        "url": "https://tradingeconomics.com/united-states/government-bond-yield",
+        "date": "2026-12-18"
       }
     },
     {
-      "topic": "Piyasa ve yapay zekâ çipleri",
-      "dataDate": "17–18 Aralık 2026",
+      "topic": "Piyasa ve yapay zekâ hisseleri",
+      "dataDate": "18 Aralık 2026",
       "direction": "karışık",
-      "reading": "17 Aralık'ta S&P 500 ~%2,8–3,2 yükselişle ~7.166'ya, Nasdaq 100 +%4,4, Dow +%2,0–2,2 çıktı; VIX 20,38'e geriledi (TE, CFD verisi). Çip ağırlıklı toparlanmada Nvidia +%11,8 (137,77 $), AMD ~+%11,6, Broadcom +%7,9, Micron +%7,2, Oracle +%6,8 yükseldi; TE yapay zekâ şirketlerinin finansman anlaşmaları, Samsung'un ABD yatırımı ve ABD-Çin çip işbirliğini itici güç olarak gösteriyor. Ancak Micron kapanış sonrası 2. çeyrek gelir rehberini 68 mlr $ (beklenti 70 mlr $ üzeri) verince ~%8 düştü ve Nasdaq 100 vadelileri −%0,7, S&P 500 vadelileri −%0,4 (TE).",
-      "impact": "Endeks Ekim zirvesi 7.845'in ~%9 altında ve aylık −%2,2; iki günde yaşanan güçlü toparlanma aşırı satımdan tepki niteliğinde, Micron rehberi yapay zekâ bellek döngüsünün zirve kaygısını yeniden gündeme getirebilir.",
-      "uncertainty": "Bugünkü seansın Micron sonrası seyri ve yılın son dörtlü vade sonu oynaklığı artırabilir; TE'de endeks yüzdeleri tablo ve metin arasında farklı (%2,75–3,19).",
+      "reading": "18 Aralık'ta S&P 500 +%1,46 ile 7.301,6, Nasdaq 100 +%1,53 ile 27.827, Dow +%1,27 ile 49.595; haftalık S&P +%2,9, Nasdaq 100 +%5; VIX −%3 ile 17,39 (TE, CFD verisi). Yükselişi Anthropic (+%12,8), Tesla (+%4,6), Microsoft (+%3,0), Apple (+%2,8) ve Nvidia (+%2,4–2,5) taşıdı; ABD-Çin çip işbirliği anlaşması destek verdi. Micron zayıf gelir rehberiyle %6–7 düştü (TE).",
+      "impact": "İki günlük güçlü toparlanma risk iştahını düzeltti ancak S&P 500 hâlâ Ekim zirvesi 7.845'in ~%7 altında; yüksek faizlerin yapay zekâ finansmanını zorlaştırması başlıca risk olarak öne çıkıyor.",
+      "uncertainty": "Micron rehberi bellek döngüsünün zirve yaptığı endişesini besleyebilir; 24 Aralık kısa seansı ve tatil haftasında düşük işlem hacmi hareketleri abartabilir.",
       "source": {
         "title": "Trading Economics: ABD borsası",
         "url": "https://tradingeconomics.com/united-states/stock-market",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       }
     },
     {
       "topic": "Dolar ve petrol",
-      "dataDate": "17 Aralık 2026",
+      "dataDate": "18 Aralık 2026",
       "direction": "olumsuz",
-      "reading": "Brent 17 Aralık'ta %3,4–4,0 yükselişle ~89,1 $, WTI ~81,1 $ (aylık −%1,5–3,1, yıllık +%49); TE'ye göre İran savaşın başından beri ticari gemilere en yoğun saldırı dalgasını başlattı, EIA ABD ham petrol stoklarında 2,07 mn varillik (altı haftanın ilk) düşüş açıkladı, stratejik rezerv rekor düşükte; UEA 2027 için arz fazlası öngörürken OPEC bunu reddediyor. Dolar endeksi 21 ayın zirvesinden geri çekilerek 106,03'e indi (−%0,55).",
-      "impact": "Petroldeki sıçrama enflasyon beklentilerini ve Fed fiyatlamasını yukarı itiyor; enerji hisseleri ve XLE için destekleyici, tüketim ve havayolu gibi sektörler için olumsuz.",
-      "uncertainty": "Hürmüz çevresindeki saldırıların seyri; TE'de bir gün önce 'yaklaşık 78 $' diyen çelişkili not ile 'iki seans önce 83,2 $ dibi' bilgisi arasında tutarsızlık var.",
+      "reading": "Dolar endeksi +%0,37 ile 106,44; Brent +%0,9 ile 90,48 $ (üç günde ~83 $'lık dört ayın dibinden toparlandı, haftalık ~+%5, yıllık +%49,6), WTI 81,60 $ (TE). İran Basra Körfezi'nde ticari gemilere saldırılarını genişletti; İngiltere denizcilik birimi 17 Aralık'ta beş tanker saldırısı bildirdi, savaşın başından beri en yüksek sayı (TE).",
+      "impact": "Petroldeki jeopolitik prim enflasyon beklentilerini ve Fed artış olasılığını yukarı itiyor; enerji hisseleri lehine, tüketici ve havayolları aleyhine.",
+      "uncertainty": "Orta Doğu sevkiyatları günlük ~23 mn varil ile savaş öncesine yakın, IEA 2027'de arz fazlası bekliyor; ABD stratejik rezervi rekor düşükte (TE). Brent 95 $ üzeri ve yeni tanker saldırıları izlenecek.",
       "source": {
         "title": "Trading Economics: Brent petrol",
         "url": "https://tradingeconomics.com/commodity/brent-crude-oil",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       }
     },
     {
       "topic": "Altın",
-      "dataDate": "17–18 Aralık 2026",
-      "direction": "karışık",
-      "reading": "Ons altın 17 Aralık'ta +%1,0 ile ~3.694 $'a toparlandı (16 Aralık'ta ~3.640 $ ile iki haftanın dibi); aylık −%0,9, yıllık −%14,7, Ocak 2026 zirvesi 5.608 $'ın ~%34 altında (TE). Destek: zayıflayan dolar ve kısa pozisyon kapatmaları, Çin'in Eylül'de rezervini 2.409,6 tona çıkarması; baskı: %2,85'lik 10 yıllık reel getiri, Ocak Fed artışı fiyatlaması ve Avustralya Merkez Bankası'nın kur müdahalesi için altın rezervlerinin yaklaşık yarısını elden çıkarması (TE). Gram altın 18 Aralık 02:49'da 6.097,9 TL (satış; günlük −%0,36), ons 3.694,6 $ (Canlıdöviz).",
-      "impact": "Yüksek reel getiri altının güvenli liman rolünü zayıflatıyor; buna karşın dolar zirveden döndükçe ve jeopolitik risk (Hürmüz) sürdükçe 3.640 $ bölgesi alıcı buluyor. GLDM ve IAU gibi fiziki fonlar 1 yılda belirgin geriledi.",
-      "uncertainty": "Banka tahmini ve WGC ETF akışları okunamadı; TE model değeri 12 ay için 3.379 $ (tahmin değil, model). İzlenecek: ons 3.640 ve 3.700–3.750 $, gram altında 6.000 ve 6.120 TL, 23 Aralık PCE.",
+      "dataDate": "18–19 Aralık 2026",
+      "direction": "olumsuz",
+      "reading": "Ons altın 18 Aralık'ta −%1,06 ile 3.654,5 $'a gerileyerek iki haftanın dibine indi ve ikinci haftalık kayba yöneldi; aylık +%0,8, yıllık −%15,9, Ocak 2026 zirvesi 5.608 $'ın ~%35 altında (TE). Baskı: güçlenen dolar, yükselen getiriler (10 yıllık TIPS reel getirisi %2,84), şahin Fed ve başka piyasalardaki zararları kapatmak için satış; Avustralya Merkez Bankası'nın altın rezervlerinin yaklaşık yarısını sattığı haberi (TE, 18 Aralık). Çin ve Japonya'da fiziki talep zayıf. Gram altın 19 Aralık 02:49 itibarıyla 6.029,7 TL (satış; −%0,19), ons 3.647,6 $ (Canlıdöviz).",
+      "impact": "Yüksek reel faiz ortamında altın güvenli liman işlevini sınırlı ölçüde yerine getiriyor; ancak İran kaynaklı jeopolitik risk ve dolar zirvesinden geri dönüşler dip alımlarını destekleyebilir. GLDM 18 Aralık'ta 72,12 $ ile MA50 (76,8) ve MA200'ün (84,9) altında (SwingTradeBot).",
+      "uncertainty": "Banka tahminleri ve WGC ETF akışları okunamadı; TE model değeri 12 ay için 3.379 $ (tahmin değil, model). İzlenecek: ons 3.640 ve 3.600 $, yukarıda 3.700 $; gram altında 6.000 TL; 23 Aralık PCE ve dolar endeksi 106,5 üzeri.",
       "source": {
         "title": "Trading Economics: Altın",
         "url": "https://tradingeconomics.com/commodity/gold",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       }
     },
     {
       "topic": "Bitcoin",
-      "dataDate": "14–18 Aralık 2026",
+      "dataDate": "8–19 Aralık 2026",
       "direction": "olumsuz",
-      "reading": "Bitcoin 18 Aralık 02:49 TSİ'de 44.682 $ (önceki kapanış 46.117 $'a göre −%3,1, gün aralığı 44.519–46.224 $; Canlıdöviz); 17 Aralık'ta TE'ye göre ~44.650–44.700 $ (+%1,5). Ekim 2025 zirvesi ~126.000 $'ın ~%65 altında (önceki analiz bilgisi). Spot ETF net akışları (Farside, mn $): 14 Ara −293,2, 15 Ara −250,8, 16 Ara −281,6, 17 Ara henüz yayımlanmadı; 10–16 Aralık beş iş gününde −1.063,6, Aralık 1–16 toplamı −1.629,8; kuruluştan beri toplam 49.215. Hisseler %3 yükselirken Bitcoin'in yalnızca ~%1,5 artıp gece yeniden gerilemesi ayrışmanın sürdüğünü gösteriyor.",
-      "impact": "Kesintisiz ETF çıkışları ve %4,99'luk ABD 10 yıllık getirisi kripto risk iştahını zayıf tutuyor; Bitcoin'in teknoloji rallisine eşlik edememesi, riskli varlıklardaki toparlanmanın geniş tabanlı olmadığına işaret ediyor ve teknoloji hisselerinde yeni bir satış dalgasında likidite baskısını artırabilir.",
-      "uncertainty": "İzlenecek seviyeler: 43.400 $ (pivot S2) ve 40.864 $ (5 Aralık dibi); yukarıda 46.250 ve 47.400 $. Tetikleyiciler: bugünkü BoJ kararı ve yen carry riski, ETF çıkışlarının sürmesi. Yılbaşına göre değişim, yılbaşından beri ETF akışı, ETF yatırımcısı ortalama maliyeti ve tasfiye verileri okunamadı; kurum fiyat hedefi yok.",
+      "reading": "Bitcoin 19 Aralık 02:49 TSİ'de 45.750 $ (gün +%0,2, aralık 45.487–46.098 $; Canlıdöviz); TE'ye göre 18 Aralık'ta +%2,5 ile ~45.785 $. Ekim 2025 zirvesi ~126.000 $'ın ~%64 altında (önceki analiz bilgisi, doğrulanamadı); IBIT'in 52 haftalık aralığı 32,35–55,60 $ ve 1 yıllık getirisi −%33,7 (StockAnalysis, 27 Kasım). Spot ETF net akışları (Farside, mn $): 8 Ara +418,2, 9 Ara +177,1, ardından altı gün üst üste çıkış: 10 Ara −40,8, 11 Ara −197,2, 14 Ara −293,2, 15 Ara −250,8, 16 Ara −281,6, 17 Ara −89,4; son beş iş günü (11–17 Ara) −1.112,2, Aralık 1–17 ~−1.719; kuruluştan beri kümülatif ~49.125. 18 Aralık verisi henüz yayımlanmadı.",
+      "impact": "Çıkışların hız kesmesi (17 Aralık −89 mn $) ve hisselerle birlikte toparlanma, riskli varlıklarda kısa vadeli gerginliğin azaldığını düşündürüyor; ancak %5'e yakın ABD getirisi ve güçlü dolar kripto talebini sınırlıyor. Bitcoin teknoloji rallisine geç ve zayıf eşlik ediyor; ETF çıkışlarının yeniden hızlanması teknoloji hisselerinde risk iştahının kırılgan olduğuna işaret eder.",
+      "uncertainty": "İzlenecek seviyeler: 43.400 $ ve 40.864 $ (5 Aralık dibi) aşağıda, 46.250 ve 47.400 $ yukarıda (TipRanks pivotları, 15 Aralık). Tetikleyiciler: ETF akışlarının yönü, PCE sonrası getiriler, yen carry riski. Yılbaşına göre değişim, ETF yatırımcısı ortalama maliyeti ve tasfiye verileri okunmadı; kurum fiyat hedefi yok.",
       "source": {
         "title": "Farside Investors: Spot Bitcoin ETF akışları",
         "url": "https://farside.co.uk/btc/",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       }
     },
     {
       "topic": "Japonya (BoJ, yen ve tahvil)",
-      "dataDate": "9–18 Aralık 2026",
+      "dataDate": "17–18 Aralık 2026",
       "direction": "karışık",
-      "reading": "BoJ politika faizi %1,25 (30 Ekim'de 8-1 oyla sabit; Takata daha hızlı artış istedi); karar bugün 03:00 GMT'de (06:00 TSİ) açıklanacak, Reuters anketinde 70 ekonomistin tamamı %1,50'ye artış, 65'in 47'si Mart sonuna kadar %1,75, medyan 2027 sonu %2,0 bekliyor; TE artışın 'büyük ölçüde fiyatlandığını' yazıyor (piyasa bazlı olasılık okunmadı). Kasım ulusal çekirdek TÜFE %2,6 ile beklentiye paralel (önceki %2,2), manşet %2,5, enerji hariç çekirdek %2,2; Tokyo çekirdek %2,9 (TE). 10 yıllık JGB 17 Aralık'ta 9 bp artışla %2,66, 2 yıllık %1,87, 30 yıllık %3,88; USD/JPY ~161,5 (Temmuz sonundan beri en zayıf yen bölgesi 162,1'den hafif geri), Nikkei 225 +%2,8–3,0 ile ~59.640–59.770 (TE).",
-      "impact": "BoJ artışı yenle borçlanmanın (carry trade) maliyetini yükseltir; Fed de sıkılaştığı için faiz farkı kapanmıyor ve yen zayıf kalıyor, bu da ani bir carry çözülmesi riskini sınırlıyor. Ancak 162 üzerinde müdahale korkusu (FXStreet başlığı) ani yen güçlenmesine yol açarsa, yükselen JGB getirileri Japon yatırımcıların ABD tahvillerinden yurtiçine dönüşünü teşvik ederek ABD uzun vadeli getirilerine ve riskli varlıklara (özellikle teknolojiye ve Bitcoin'e) baskı yapabilir. Japonya'nın ABD Hazine tahvili varlıkları (TIC) okunamadı.",
-      "uncertainty": "İzlenecek: bugün 06:00 TSİ karar ve ardından Ueda'nın 2027 artış hızına dair yönlendirmesi, USD/JPY 162 üzeri (müdahale riski), 10 yıllık JGB %2,7 üzeri. Ücret verisi ve Takaichi hükümetinin maliye politikası ayrıntıları okunamadı.",
+      "reading": "BoJ 18 Aralık'ta faizi 25 bp artırarak %1,50'ye çıkardı (1995'ten beri en yüksek, 2026'nın üçüncü artışı); oylama 7-2, Asada ve Sato beklemeyi savundu. Kurul 2027'de ekonomi ve fiyatlar öngörüldüğü gibi giderse yeni artışlar sinyali verdi (TE). Sonraki toplantı 22 Ocak 2027; ima edilen faizler o toplantıda %98 sabit kalış fiyatlıyor (TE). Kasım ulusal çekirdek TÜFE %2,6 (önceki %2,2), Tokyo çekirdek %2,9. 10 yıllık JGB %2,70 (+3,5 bp), 2 yıllık %1,87, 30 yıllık %3,90; USD/JPY 161,61 (16 Aralık'ta 162,15 ile Temmuz'dan beri en zayıf yen); Nikkei 225 +%1,1–1,2 ile ~60.430–60.480, haftalık ~+%5 (TE).",
+      "impact": "Yen artışa rağmen zayıf kaldı: Ueda'nın 'acele yok' mesajı ve Fed'in de artırması faiz farkını koruyor, bu da ani bir carry işlemi (yenle borçlanma) çözülmesi riskini şimdilik sınırlıyor. Japonya'nın ABD Hazine tahvili varlıkları Ekim'de 1.094 mlr $ (Eylül 1.063,1; bir yıl önce 1.200 mlr $, −%8,8) (TIC); %2,7'lik JGB getirisi Japon yatırımcıların yurtiçine dönüşünü teşvik ederse ABD uzun vadeli getirileri ve riskli varlıklar (teknoloji, Bitcoin) baskı görebilir.",
+      "uncertainty": "İzlenecek: USD/JPY 162 üzeri (müdahale riski), 10 yıllık JGB %2,8 üzeri, 27 Aralık BoJ görüş özeti, 22 Ocak toplantısı ve Ocak çekirdek TÜFE (21 Ocak). Ücret verisi ve hükümetin maliye politikası ayrıntıları okunamadı.",
       "source": {
         "title": "Trading Economics: BoJ politika faizi",
         "url": "https://tradingeconomics.com/japan/interest-rate",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       }
     },
     {
       "topic": "Diğer merkez bankaları: ECB, BoE ve TCMB",
-      "dataDate": "10–17 Aralık 2026",
+      "dataDate": "10–18 Aralık 2026",
       "direction": "karışık",
-      "reading": "ECB 17 Aralık'ta 25 bp artırarak mevduat faizini %2,75'e çıkardı (2026'nın üçüncü artışı); 2026 enflasyon projeksiyonu %3,1, çekirdek 2027'de %2,8 (TE). BoE ise beklentinin aksine faizi 5-4 oyla %4,00'te sabit tuttu, dört üye artış istedi ve Şubat'ta artış kapısı açık bırakıldı (TE). TCMB 10 Aralık'ta politika faizini %36'da sabit tuttu, sonraki karar 21 Ocak 2027; Türkiye Kasım TÜFE'si %30,08 (TE).",
-      "impact": "Küresel eşzamanlı sıkılaşma (Fed, ECB, BoJ) tahvil getirilerini ve dolar dışı paraları destekliyor; BoE'nin güvercin sürprizi sterlini zayıflatabilir. Türkiye'de yüksek reel faiz ve %30 enflasyon BIST bankaları ve TL varlıklar için belirleyici.",
-      "uncertainty": "ECB'nin oy dağılımı ve sonraki adım ipuçları okunamadı (ING artışın son olabileceğini yazıyor, FXStreet başlığı); BIST 100 17 Aralık'ta +%1,72 ile 10.891 (TE).",
+      "reading": "Bu hafta ECB ve BoJ faiz artırdı, BoE sabit kaldı (TE, 17 Aralık). TCMB 10 Aralık'ta politika faizini %36'da sabit tuttu (gecelik borç verme %39, borçlanma %34,5); sonraki PPK 21 Ocak 2027 (TE). Türkiye'de Kasım yıllık TÜFE %30,08.",
+      "impact": "Küresel sıkılaşma eşzamanlılığı dolar dışı getirileri de yükseltiyor; Türkiye'de yüksek reel faiz bankalar ve iç tüketim hisseleri üzerinde baskı.",
+      "uncertainty": "TÜİK Aralık enflasyonu (Ocak başı) ve TCMB'nin 21 Ocak kararı; ECB'nin oy dağılımı okunamadı.",
       "source": {
-        "title": "Trading Economics: ECB faiz kararı",
-        "url": "https://tradingeconomics.com/euro-area/interest-rate",
-        "date": "2026-12-17"
+        "title": "Trading Economics: TCMB politika faizi",
+        "url": "https://tradingeconomics.com/turkey/interest-rate",
+        "date": "2026-12-18"
       }
     },
     {
       "topic": "Ticaret ve düzenleme: ABD-Çin çip ilişkisi",
-      "dataDate": "15–17 Aralık 2026",
+      "dataDate": "18 Aralık 2026",
       "direction": "karışık",
-      "reading": "TE, 16–17 Aralık çip rallisinin itici güçleri arasında Trump ile Şi'nin yarı iletkenlerde işbirliği konusunda anlaşmasını ve Anthropic'in Nvidia çipleri için yaklaşık 17 mlr $ finansman aradığı haberlerini sayıyor. Öte yandan New York Başsavcılığı'nın Nvidia yönetim kurulunun CEO Huang'a ilişkin bilgisini soruşturduğu bildirildi (Reuters/WSJ, StockAnalysis haber akışı, 16 Aralık).",
-      "impact": "Politika manşetleri yarı iletken hisselerinde günlük %5–12'lik dalgalanmalara yol açıyor; SOXQ 17 Aralık'ta +%8,8 ile 80,25 $'a çıktı ama kapanış sonrası −%2,8 (FXEmpire).",
-      "uncertainty": "Anlaşmanın lisans kurallarına etkisi birincil kaynaktan okunmadı; 19 Kasım lisans kuralının yorum süresi 19 Ocak 2027 (önceki analiz bilgisi).",
+      "reading": "ABD ve Çin'in çiplerde işbirliği anlaşması 18 Aralık rallisini destekledi (TE). Aynı gün ABD Ticaret Bakanlığı, Megaspeed Indonesia dahil 47 kuruluşu ihracat kara listesine ekledi (CNBC, StockAnalysis NVDA sayfası). Nvidia yönetim kurulu Kongre'ye Jensen Huang'ı yeniden CEO yapmaktan başka seçeneği olmadığını söyledi (TipRanks).",
+      "impact": "İşbirliği çip talebine olumlu; kara liste genişlemesi ise yeniden ihracat kanallarını sıkılaştırarak Nvidia gibi şirketlerde satış belirsizliğini artırıyor.",
+      "uncertainty": "Anlaşmanın ayrıntıları ve ihracat lisansları; Nvidia yönetişim süreci.",
       "source": {
-        "title": "Trading Economics: ABD borsası",
-        "url": "https://tradingeconomics.com/united-states/stock-market",
-        "date": "2026-12-17"
+        "title": "StockAnalysis: NVDA",
+        "url": "https://stockanalysis.com/stocks/nvda/",
+        "date": "2026-12-18"
       }
     }
   ],
@@ -734,44 +657,44 @@
     {
       "sector": "Yapay zekâ yarı iletkenleri ve bellek",
       "confidence": "düşük",
-      "bull": "17 Aralık'ta Nvidia +%11,8, Broadcom +%7,9, Micron +%7,2 ile güçlü toparlanma; değerlemeler düşük (Nvidia ileri F/K ~9–10, Broadcom 19,5) ve Micron 1. çeyrekte HBK'da beklentiyi aştı (39,93 $; TE).",
-      "bear": "Micron'un 2. çeyrek gelir rehberi (68 mlr $) beklentinin altında kaldı ve hisse kapanış sonrası ~%8 düştü; Nvidia ve SOXQ hâlâ 200 günlük ortalamaların altında, Nvidia hakkında NY Başsavcılık soruşturması var.",
-      "indicators": "Micron rehberine bugünkü tepki, bellek fiyatları, Nvidia'nın 175–199 $ ortalamalarına dönüş çabası, ABD-Çin çip anlaşmasının ayrıntıları."
+      "bull": "17–18 Aralık'ta Nvidia iki günde ~%14 toparlandı; ABD-Çin çip işbirliği ve Samsung'un ABD çip yatırım planları destek (TE). Değerlemeler düşük (Nvidia ileri F/K ~9,7, Broadcom ~17,8).",
+      "bear": "Micron'un zayıf gelir rehberi ve gelecek yıl büyümenin %14'e inmesi beklentisi bellek döngüsünün zirveye yaklaştığı endişesini besliyor; Nvidia ve SOXQ 200 günlük ortalamaların altında, 47 kuruluş kara listeye eklendi.",
+      "indicators": "Bellek fiyatları, Nvidia'nın 143–149 $ direnç bölgesi, SOXQ'nun 80 $ (MA50) üzerinde kalması, ihracat lisansları."
     },
     {
       "sector": "Hiperskaler / yazılım ve platform",
       "confidence": "orta",
-      "bull": "17 Aralık'ta Alphabet +%5,2, Microsoft +%4,0, Amazon +%3,7, Oracle +%6,8; Microsoft ve Alphabet ileri F/K ~20 ile tarihsel ortalamalara yakın ve analist ortalama hedefleri fiyatın %25–45 üzerinde (StockAnalysis, 11–14 Aralık kopyaları).",
-      "bear": "Yapay zekâ harcamalarının finansmanı (Oracle, Nvidia'nın sağladığı 15,7 mlr $'lık ekipman finansmanı haberi) ve aramaya yönelik yapay zekâ tehdidi kaygısı; %5'e yaklaşan getiriler uzun vadeli nakit akışlarını iskontoluyor.",
-      "indicators": "10 yıllık getiri %5 eşiği, Ocak sonu bilançoları (Microsoft 27 Ocak tahmini), yapay zekâ finansman haberleri."
+      "bull": "Microsoft 18 Aralık'ta +%3; Alphabet, Amazon ve Microsoft'ta çift haneli gelir büyümesi beklentisi ve 20–26 aralığında ileri F/K (StockAnalysis).",
+      "bear": "Yüksek faizler yapay zekâ altyapısının finansmanını zorlaştırıyor (TE); Oracle'da hedef fiyat indirimleri borçla finanse edilen yatırımların riskini gösteriyor.",
+      "indicators": "10 yıllık getirinin %5 eşiği, bulut gelir büyümesi, yatırım harcaması rehberleri."
     },
     {
       "sector": "Sağlık",
       "confidence": "orta",
-      "bull": "Eli Lilly'nin Foundayo (orforglipron) hapı 11 Aralık'ta FDA onayı aldı, 30 mlr $ geri alım ve %15 temettü artışı açıklandı; XLV 1 yılda ~%20 getiri sağladı (StockAnalysis).",
-      "bear": "Teknoloji rallisinde defansiflerden çıkış olabilir; XLV'de Lilly ağırlığı ~%17 ile yoğunlaşma yüksek, ilaç fiyatı politikası riski sürüyor.",
-      "indicators": "Lilly hacim verileri ve fiyat düzenlemeleri, sektör rotasyonu, XLV'nin göreli performansı."
+      "bull": "Lilly'nin Foundayo onayı ve retatrutide verisi; XLV 1 yılda ~%20 getiri sağladı ve beta düşük.",
+      "bear": "İlaç fiyatı politikası ve Lilly'nin yüksek değerlemesi; XLV'de Lilly ağırlığı ~%17.",
+      "indicators": "İlaç fiyatlandırma düzenlemeleri, obezite ilaçlarında fiyat rekabeti."
     },
     {
       "sector": "Finans / bankalar",
       "confidence": "düşük",
-      "bull": "Yükselen getiriler ve dik olmayan ama pozitif eğri net faiz gelirini destekliyor; JPM ileri F/K ~12,9 (StockAnalysis, 27 Kasım kopyası).",
-      "bear": "Kredi primleri Aralık'ta açıldı (son risk ölçümünde HY 3,85), konut verileri zayıf; JPM verisi yalnızca 3 hafta eski kopyadan okunabildi.",
-      "indicators": "Yüksek getirili kredi primi, 10Y–3A farkı, Ocak ortası banka bilançoları."
+      "bull": "Yüksek kısa vadeli faizler net faiz gelirini destekliyor; JPM ileri F/K ~12,3.",
+      "bear": "Getiri eğrisi yatay (2–10 yıl ~16 bp), 2027 kâr büyümesi yavaşlıyor; JPM 14 Aralık'ta %2,9 düştü.",
+      "indicators": "Kredi primleri, eğri eğimi, Ocak bilanço sezonu."
     },
     {
       "sector": "Enerji",
       "confidence": "orta",
-      "bull": "Brent 17 Aralık'ta ~89 $'a sıçradı (yıllık +%49); İran'ın gemilere saldırıları ve rekor düşük ABD stratejik rezervi arz riskini canlı tutuyor; Exxon 2027 için 20 mlr $ geri alım hedefliyor (TE, StockAnalysis).",
-      "bear": "UEA 2027'de arz fazlası öngörüyor, Körfez sevkiyatları savaş öncesi seviyelere yakın (~23 mn varil/gün); XLE 11 Aralık'ta tek günde −%4,8 düştü, petrol manşetlere aşırı duyarlı.",
-      "indicators": "Hürmüz'deki saldırılar, OPEC ve UEA tahminleri, haftalık EIA stokları."
+      "bull": "Brent 90,5 $ ve haftalık ~+%5; İran'ın tanker saldırıları ve rekor düşük ABD stratejik rezervi destek (TE).",
+      "bear": "Orta Doğu sevkiyatları savaş öncesine yakın, IEA 2027'de arz fazlası bekliyor; XLE 11 Aralık'ta tek günde %4,8 düştü.",
+      "indicators": "Körfez'deki saldırılar, Brent 83–95 $ bandı, OPEC ve IEA raporları."
     },
     {
       "sector": "Temel tüketim ve defansifler",
       "confidence": "orta",
-      "bull": "Costco'nun 1. çeyrek satışları %13 artışla 74 mlr $ (StockAnalysis); güçlü işgücü piyasası (başvurular 181 bin) tüketimi destekliyor.",
-      "bear": "Costco ileri F/K ~48,5 ile pahalı ve ortalama hedef fiyata ulaşmış (4 Aralık kopyası); petrol fiyatı ve yüksek faiz reel gelirleri baskılıyor.",
-      "indicators": "Michigan tüketici güveni (bugün), 23 Aralık kişisel harcamalar, enerji fiyatları."
+      "bull": "Güçlü perakende satışlar ve düşük işsizlik başvuruları tüketiciyi destekliyor; Costco istikrarlı büyüme gösteriyor.",
+      "bear": "Costco ileri F/K ~46; yüksek getiriler defansif hisselerin değerlemesini baskılıyor.",
+      "indicators": "22 Aralık tüketici güveni, 23 Aralık kişisel harcamalar, tatil sezonu satışları."
     }
   ]
 }

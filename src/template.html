@@ -100,6 +100,8 @@ td .small{font-size:12px;color:var(--muted);display:block;margin-top:3px}
 .agi.imp-orta{border-left-color:var(--takip)}
 .agi.imp-düşük{border-left-color:var(--line)}
 .agt{font-size:12.5px;color:var(--muted)}
+.agshift{font-size:11px}
+.loct{color:var(--muted);font-size:.92em;white-space:nowrap}
 .age{font-weight:600}
 .agd{font-size:13.5px;margin-top:2px}
 .agw{font-size:13px;margin-top:2px}
@@ -219,7 +221,7 @@ const T = {
   candHead:["Sembol","Ad","Tür","Puan","Etiket","Öne çıkan"], scoring:"Puanlama",
   scoringText:"Her ölçüt 0–5 arası puanlanır: temel görünüm %20, büyüme %20, finansal kalite %15, değerleme %15, analist görüşü %10, risk %10 (5 = düşük risk), verinin güncelliği %10. STAR adayı: toplam ≥ 4,00, veri puanı ≥ 3 ve hiçbir ölçüt ≤ 1 değil. AL adayı: toplam ≥ 3,40. TAKİP ET: 3,40’ın altı. YETERSİZ VERİ: veri puanı 2’nin altında veya ikiden fazla ölçüt puanlanamadı. Etiketler araştırma sınıflarıdır, tavsiye değildir.",
   agTitle:"Bugün ve bu hafta: beklentiler", agNone:"Bu gün için önemli bir olay yok.", agStale:d => `Beklentiler ${d} tarihli; bir sonraki güncellemede yenilenecek.`,
-  agToday:"Bugün", agWeek:"Takvim", agHorizon:"Ufukta", agImp:n => `${n} önemli`, sources:n => `Kaynaklar (${n})`, tz:"Saatler TSİ.",
+  agToday:"Bugün", agWeek:"Takvim", agHorizon:"Ufukta", agImp:n => `${n} önemli`, sources:n => `Kaynaklar (${n})`, tz:"Saatler TSİ.", ist:"TSİ", yours:(hm, dd) => `${dd < 0 ? "önceki gün " : dd > 0 ? "ertesi gün " : ""}${hm} sizin saatinizle`, tzLocal:z => `Saatler sizin saat diliminize (${z}) çevrildi; orijinal TSİ saati için saatin üzerine gelin.`,
   noRisk:"Henüz yayınlanmış risk ölçümü yok.", riskEyebrow:"Piyasa riski", riskTitle:"ABD hisse piyasası risk ölçümü",
   tGen:"Genel risk", tGenSub:"0,6 × stres + 0,4 × kırılganlık", tS:"Anlık stres", tSSub:c => `Kredi, oynaklık, trend, finansal koşullar · veri kapsamı %${c}`,
   tF:"Kırılganlık", tFSub:c => `Değerleme, rahatlık, döngü · veri kapsamı %${c}`,
@@ -252,7 +254,7 @@ const T = {
   candHead:["Symbol","Name","Type","Score","Label","Highlights"], scoring:"Scoring",
   scoringText:"Each criterion is scored 0–5: fundamentals 20%, growth 20%, financial quality 15%, valuation 15%, analyst view 10%, risk 10% (5 = low risk), data freshness 10%. Star candidate: total ≥ 4.00, data score ≥ 3 and no criterion ≤ 1. Buy candidate: total ≥ 3.40. Watch: below 3.40. Insufficient data: data score below 2 or more than two criteria could not be scored. Labels are research classes, not advice.",
   agTitle:"Today and this week: what to expect", agNone:"No major events for this day.", agStale:d => `Expectations are dated ${d}; they will be refreshed in the next update.`,
-  agToday:"Today", agWeek:"Calendar", agHorizon:"Further ahead", agImp:n => `${n} major`, sources:n => `Sources (${n})`, tz:"Times are Istanbul time.",
+  agToday:"Today", agWeek:"Calendar", agHorizon:"Further ahead", agImp:n => `${n} major`, sources:n => `Sources (${n})`, tz:"Times are Istanbul time.", ist:"Istanbul time", yours:(hm, dd) => `${hm} your time${dd < 0 ? ", previous day" : dd > 0 ? ", next day" : ""}`, tzLocal:z => `Times are shown in your time zone (${z}); hover over a time to see the original Istanbul time.`,
   noRisk:"No risk reading published yet.", riskEyebrow:"Market risk", riskTitle:"US stock market risk gauge",
   tGen:"Overall risk", tGenSub:"0.6 × stress + 0.4 × fragility", tS:"Current stress", tSSub:c => `Credit, volatility, trend, financial conditions · data coverage ${c}%`,
   tF:"Fragility", tFSub:c => `Valuation, complacency, cycle · data coverage ${c}%`,
@@ -277,8 +279,32 @@ const L = () => T[lang];
 const OZ = () => DATA[lang].oz || DATA.tr.oz;
 const RISK = () => DATA[lang].risk.length ? DATA[lang].risk : DATA.tr.risk;
 const fmt = (v, d=2) => (v===null||v===undefined||!isFinite(v)) ? "—" : Number(v).toLocaleString(L().loc,{minimumFractionDigits:d,maximumFractionDigits:d});
-const fmtDate = iso => { try { return new Date(iso).toLocaleString(L().loc,{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Istanbul"}); } catch { return iso || "—"; } };
+const fmtDate = iso => { try { return new Date(iso).toLocaleString(L().loc,{dateStyle:"medium",timeStyle:"short"}); } catch { return iso || "—"; } };
 const txt = v => (v === null || v === undefined || v === "") ? '<span class="muted">—</span>' : esc(v);
+/* ---------- local time: times in the data are Istanbul time (UTC+3 all year) ---------- */
+const VIEW_TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } })();
+function istDate(iso, h, m){ const [y, mo, d] = String(iso).split("-").map(Number); return new Date(Date.UTC(y, mo - 1, d, h - 3, m)); }
+function viewParts(dt){ const p = {}; new Intl.DateTimeFormat("en-CA", {year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).formatToParts(dt).forEach(x => p[x.type] = x.value); return {iso:`${p.year}-${p.month}-${p.day}`, hm:`${p.hour}:${p.minute}`}; }
+const refISO = () => { const oz = OZ(); return (oz && oz.agenda && /^\d{4}-\d{2}-\d{2}$/.test(oz.agenda.todayISO || "")) ? oz.agenda.todayISO : localISO(); };
+const LOCAL_ON = () => { try { return !!VIEW_TZ && viewParts(istDate(refISO(), 12, 0)).hm !== "12:00"; } catch { return false; } };
+const dayDiff = (a, b) => Math.round((Date.parse(a + "T00:00:00Z") - Date.parse(b + "T00:00:00Z")) / 864e5);
+const shortDay = iso => new Date(iso + "T12:00:00Z").toLocaleDateString(L().loc, {weekday:"short", day:"numeric", month:"short", timeZone:"UTC"});
+function agTime(time, iso){
+  const s = String(time || ""), m = s.match(/^(\d{1,2}):(\d{2})(.*)$/);
+  if (!m || !iso || +m[1] > 23 || +m[2] > 59 || !LOCAL_ON()) return esc(s);
+  const v = viewParts(istDate(iso, +m[1], +m[2]));
+  return `<span title="${esc(m[1] + ":" + m[2] + " " + L().ist)}">${v.hm}${esc(m[3])}</span>${v.iso !== iso ? `<br><span class="agshift">${esc(shortDay(v.iso))}</span>` : ""}`;
+}
+function withLocal(html){ /* html is already escaped */
+  if (!LOCAL_ON()) return html;
+  const ref = refISO();
+  return html.replace(/(\d{1,2}):(\d{2}) (TSİ|Istanbul time)((?:&#39;|')[a-zçğıöşü]+)?/g, (all, h, mi) => {
+    if (+h > 23 || +mi > 59) return all;
+    const v = viewParts(istDate(ref, +h, +mi));
+    return `${all} <span class="loct">(${esc(L().yours(v.hm, dayDiff(v.iso, ref)))})</span>`;
+  });
+}
+const ltxt = v => (v === null || v === undefined || v === "") ? txt(v) : withLocal(esc(v));
 const tr2 = o => (o && typeof o === "object") ? (o[lang] ?? o.tr) : o;
 function linkify(s){
   if (!s) return "";
@@ -316,21 +342,21 @@ function localISO(){ const d = new Date(new Date().toLocaleString("en-US",{timeZ
 function agendaHtml(ag){
   if (!ag || typeof ag !== "object") return "";
   const today = localISO(), t = L();
-  const row = i => `<li class="agi imp-${esc(i.imp||"orta")}"><div class="agt mono">${esc(i.time||"")}</div>
-    <div><div class="age">${esc(i.event||"")}</div>${i.detail ? `<div class="agd">${esc(i.detail)}</div>` : ""}${i.why ? `<div class="agw muted">${esc(i.why)}</div>` : ""}</div></li>`;
-  const list = items => arr(items).length ? `<ul class="aglist">${arr(items).map(row).join("")}</ul>` : `<p class="muted">${t.agNone}</p>`;
+  const row = iso => i => `<li class="agi imp-${esc(i.imp||"orta")}"><div class="agt mono">${agTime(i.time, iso)}</div>
+    <div><div class="age">${ltxt(i.event||"")}</div>${i.detail ? `<div class="agd">${ltxt(i.detail)}</div>` : ""}${i.why ? `<div class="agw muted">${ltxt(i.why)}</div>` : ""}</div></li>`;
+  const list = (items, iso) => arr(items).length ? `<ul class="aglist">${arr(items).map(row(iso)).join("")}</ul>` : `<p class="muted">${t.agNone}</p>`;
   const stale = ag.todayISO && ag.todayISO < today;
   const td = ag.today || {};
   const days = arr((ag.week||{}).days).filter(d => !d.iso || d.iso >= today);
   return `<div class="card">
-    <div class="head"><span class="eyebrow">${t.agTitle}</span><span class="mono muted" style="font-size:12px">${esc(ag.asOf||"")}</span></div>
-    ${arr(ag.expectations).length ? `<div class="agexp">${arr(ag.expectations).map(e => `<div class="agx"><h4>${esc(e.title||"")}</h4><p>${esc(e.text||"")}</p></div>`).join("")}</div>` : ""}
+    <div class="head"><span class="eyebrow">${t.agTitle}</span><span class="mono muted" style="font-size:12px">${ltxt(ag.asOf||"")}</span></div>
+    ${arr(ag.expectations).length ? `<div class="agexp">${arr(ag.expectations).map(e => `<div class="agx"><h4>${esc(e.title||"")}</h4><p>${ltxt(e.text||"")}</p></div>`).join("")}</div>` : ""}
     ${stale ? `<p class="agstale">${esc(t.agStale(ag.asOf||ag.todayISO))}</p>` : ""}
-    ${!stale && arr(td.items).length ? `<h3 class="agh">${t.agToday} · ${esc(td.label||"")}</h3>${list(td.items)}` : ""}
+    ${!stale && arr(td.items).length ? `<h3 class="agh">${t.agToday} · ${esc(td.label||"")}</h3>${list(td.items, ag.todayISO)}` : ""}
     ${days.length ? `<h3 class="agh">${t.agWeek} · ${esc((ag.week||{}).label||"")}</h3>${days.map(d => { const its = arr(d.items), hi = its.filter(i => i.imp === "yüksek").length;
-      return `<details class="agday ${d.iso===today?"is-today":""}" ${d.iso===today?"open":""}><summary><span class="agdl">${esc(d.label||"")}</span><span class="agsum">${its.map(i => esc(i.short || String(i.event||"").split(":")[0])).join(" · ")}</span>${hi ? `<span class="aghi">${t.agImp(hi)}</span>` : ""}</summary>${list(its)}</details>`; }).join("")}` : ""}
+      return `<details class="agday ${d.iso===today?"is-today":""}" ${d.iso===today?"open":""}><summary><span class="agdl">${esc(d.label||"")}</span><span class="agsum">${its.map(i => esc(i.short || String(i.event||"").split(":")[0])).join(" · ")}</span>${hi ? `<span class="aghi">${t.agImp(hi)}</span>` : ""}</summary>${list(its, d.iso)}</details>`; }).join("")}` : ""}
     ${arr(ag.horizon).length ? `<h3 class="agh">${t.agHorizon}</h3>${list(ag.horizon)}` : ""}
-    <p class="foot">${esc(ag.tzNote||t.tz)} ${esc(ag.notes||"")}</p>
+    <p class="foot">${esc(LOCAL_ON() ? t.tzLocal(VIEW_TZ) : (ag.tzNote||t.tz))} ${ltxt(ag.notes||"")}</p>
     ${arr(ag.sources).length ? `<details><summary>${t.sources(arr(ag.sources).length)}</summary><ul class="clean">${arr(ag.sources).map(s => `<li>${linkify(s)}</li>`).join("")}</ul></details>` : ""}
   </div>`;
 }
@@ -343,12 +369,12 @@ function renderOzet(){
   P.innerHTML = `
     <div class="card">
       <span class="eyebrow">${t.shortSum}</span>
-      <p class="summary">${txt(oz.summary)}</p>
+      <p class="summary">${ltxt(oz.summary)}</p>
       <div class="counts">${["star","al","takip","yv"].map(k => `${labelHtml(k)} <span class="mono">${count(k)}</span>`).join("&nbsp;&nbsp;")}</div>
     </div>
     ${agendaHtml(oz.agenda)}
     <h2>${t.cands}</h2>
-    ${table(t.candHead, sorted.map(x => `<tr><td class="sym">${esc(x.symbol)}</td><td class="min">${txt(x.name)}</td><td>${esc(x.kind||"")}</td><td>${scoreHtml(x._sc)}</td><td>${labelHtml(x._sc.key)}</td><td class="min2">${txt(x.why)}</td></tr>`))}
+    ${table(t.candHead, sorted.map(x => `<tr><td class="sym">${esc(x.symbol)}</td><td class="min">${txt(x.name)}</td><td>${esc(x.kind||"")}</td><td>${scoreHtml(x._sc)}</td><td>${labelHtml(x._sc.key)}</td><td class="min2">${ltxt(x.why)}</td></tr>`))}
     <div class="card"><h3>${t.scoring}</h3><p class="muted" style="font-size:13px">${t.scoringText}</p></div>
     ${oz.disclaimer ? `<p class="foot">${esc(oz.disclaimer)}</p>` : ""}`;
 }
@@ -526,9 +552,9 @@ function renderMakro(){
       <div class="head"><h3>${esc(m.topic||"")}</h3>${m.direction ? `<span class="dir ${DIRC[m.direction]||"mix"}">${esc(t.dirs[m.direction]||m.direction)}</span>` : ""}</div>
       <span class="mono muted" style="font-size:12px">${esc(m.dataDate||"")}</span>
       <dl class="mk" style="margin:0">
-        ${m.reading ? `<dt>${t.mkReading}</dt><dd>${esc(m.reading)}</dd>` : ""}
-        ${m.impact ? `<dt>${t.mkImpact}</dt><dd>${esc(m.impact)}</dd>` : ""}
-        ${m.uncertainty ? `<dt>${t.mkUnc}</dt><dd class="muted">${esc(m.uncertainty)}</dd>` : ""}
+        ${m.reading ? `<dt>${t.mkReading}</dt><dd>${ltxt(m.reading)}</dd>` : ""}
+        ${m.impact ? `<dt>${t.mkImpact}</dt><dd>${ltxt(m.impact)}</dd>` : ""}
+        ${m.uncertainty ? `<dt>${t.mkUnc}</dt><dd class="muted">${ltxt(m.uncertainty)}</dd>` : ""}
       </dl>
       ${m.source ? `<span style="font-size:12px">${t.source}: ${linkify(m.source)}</span>` : ""}
     </div>`).join("")}</div>
@@ -540,8 +566,8 @@ function renderSektor(){
   P.innerHTML = `<div class="card"><span class="eyebrow">${t.scTitle} · ${esc(oz.researchDate||"")}</span><p class="muted" style="font-size:13.5px">${t.scSub}</p></div>
     ${list.map(x => `<div class="card">
       <div class="head"><h3>${esc(x.sector||"")}</h3>${x.confidence ? `<span class="dir ${CONFC[x.confidence]||"mix"}">${t.scConf}: ${esc(t.confs[x.confidence]||x.confidence)}</span>` : ""}</div>
-      <div class="bb"><div><span class="eyebrow">${t.scBull}</span>${txt(x.bull)}</div><div><span class="eyebrow">${t.scBear}</span>${txt(x.bear)}</div></div>
-      ${x.indicators ? `<p style="font-size:13px"><span class="muted">${t.scInd}:</span> ${esc(x.indicators)}</p>` : ""}
+      <div class="bb"><div><span class="eyebrow">${t.scBull}</span>${ltxt(x.bull)}</div><div><span class="eyebrow">${t.scBear}</span>${ltxt(x.bear)}</div></div>
+      ${x.indicators ? `<p style="font-size:13px"><span class="muted">${t.scInd}:</span> ${ltxt(x.indicators)}</p>` : ""}
     </div>`).join("")}
     ${oz.disclaimer ? `<p class="foot">${esc(oz.disclaimer)}</p>` : ""}`;
 }
@@ -558,7 +584,7 @@ function render(){
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.k === tab)));
   $("stDate").textContent = oz ? (oz.researchDate || fmtDate(oz.createdAt)) : "—";
-  $("stCut").textContent = oz ? (oz.dataCutoff || "—") : "—";
+  $("stCut").innerHTML = oz && oz.dataCutoff ? ltxt(oz.dataCutoff) : "—";
   $("stRisk").textContent = rk[0] ? (rk[0].asOf || fmtDate(rk[0].createdAt)) : "—";
   $("built").textContent = t.built + fmtDate(BUILT);
   if (tab === "risk") renderRisk(); else if (tab === "makro") renderMakro(); else if (tab === "sektor") renderSektor(); else renderOzet();

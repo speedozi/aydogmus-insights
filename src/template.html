@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="tr">
+<html lang="__PAGE_LANG__">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Piyasa Notları · aydogmus.org</title>
-<meta name="description" content="ABD piyasaları için günlük araştırma özeti ve piyasa riski ölçümü. Yatırım tavsiyesi değildir.">
-<meta property="og:title" content="Piyasa Notları · aydogmus.org">
-<meta property="og:description" content="ABD piyasaları için günlük araştırma özeti ve piyasa riski ölçümü.">
-<meta property="og:url" content="https://aydogmus.org/insights/">
+<title>__PAGE_TITLE__</title>
+<meta name="description" content="__PAGE_DESC__">
+<meta property="og:title" content="__PAGE_TITLE__">
+<meta property="og:description" content="__PAGE_OGDESC__">
+<meta property="og:url" content="__PAGE_URL__">
+<meta property="og:locale" content="__PAGE_LOCALE__">
 <meta property="og:type" content="website">
-<link rel="canonical" href="https://aydogmus.org/insights/">
+<link rel="canonical" href="__PAGE_URL__">
 <link rel="alternate" hreflang="tr" href="https://aydogmus.org/insights/">
-<link rel="alternate" hreflang="en" href="https://aydogmus.org/insights/?lang=en">
+<link rel="alternate" hreflang="en" href="https://aydogmus.org/insights/en/">
 <link rel="alternate" hreflang="x-default" href="https://aydogmus.org/insights/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -145,9 +146,9 @@ details summary{cursor:pointer;font-weight:600}
 .disc{background:var(--takip-bg);border:1px solid color-mix(in srgb,var(--takip) 40%,transparent);border-radius:8px;padding:10px 14px;font-size:13px}
 .site .right{display:flex;align-items:center;gap:14px}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.lang button{border:0;background:var(--surface);color:var(--muted);font:inherit;font-family:var(--f-mono);font-size:12px;font-weight:500;padding:4px 10px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
-.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lang a{display:inline-block;border:0;background:var(--surface);color:var(--muted);font:inherit;font-family:var(--f-mono);font-size:12px;font-weight:500;padding:4px 10px;cursor:pointer;text-decoration:none}
+.lang a[aria-current="page"]{background:var(--accent);color:#fff}
+.lang a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -157,8 +158,8 @@ details summary{cursor:pointer;font-weight:600}
     <div class="right">
       <span class="muted mono" style="font-size:12px" id="built"></span>
       <div class="lang" role="group" aria-label="Dil / Language">
-        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <a href="/insights/" hreflang="tr" lang="tr" data-lang="tr" aria-current="__TR_CURRENT__">TR</a>
+        <a href="/insights/en/" hreflang="en" lang="en" data-lang="en" aria-current="__EN_CURRENT__">EN</a>
       </div>
     </div>
   </nav>
@@ -273,8 +274,17 @@ const T = {
     ok:["Healthy risk appetite","Stress indicators are low with no notable deterioration."]}
  }
 };
-let lang = "tr";
-try { const q = new URLSearchParams(location.search).get("lang"); const s = localStorage.getItem("insights.lang"); lang = (q === "en" || q === "tr") ? q : (s === "en" ? "en" : "tr"); } catch {}
+const PAGE_LANG = "__PAGE_LANG__", PAGE_PATH = {tr: "/insights/", en: "/insights/en/"};
+let lang = PAGE_LANG;
+/* Each language has its own URL. Old ?lang= links and a remembered choice move the visitor to the right page. */
+try {
+  const q = new URLSearchParams(location.search).get("lang"), s = localStorage.getItem("insights.lang");
+  /* A remembered English choice only redirects from the default (Turkish) page; a direct /en/ link always stays English. */
+  const want = (q === "en" || q === "tr") ? q : (PAGE_LANG === "tr" && s === "en") ? "en" : PAGE_LANG;
+  if (q === "en" || q === "tr") localStorage.setItem("insights.lang", q);
+  if (want !== PAGE_LANG) { location.replace(PAGE_PATH[want] + location.hash); return; }
+  if (q) history.replaceState(null, "", location.pathname + location.hash);
+} catch {}
 const L = () => T[lang];
 const OZ = () => DATA[lang].oz || DATA.tr.oz;
 const RISK = () => DATA[lang].risk.length ? DATA[lang].risk : DATA.tr.risk;
@@ -581,7 +591,6 @@ function render(){
   document.title = t.docTitle;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t[el.dataset.i18nHtml]; });
-  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.k === tab)));
   $("stDate").textContent = oz ? (oz.researchDate || fmtDate(oz.createdAt)) : "—";
   $("stCut").innerHTML = oz && oz.dataCutoff ? ltxt(oz.dataCutoff) : "—";
@@ -591,11 +600,10 @@ function render(){
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = b.dataset.k; try { history.replaceState(null, "", location.pathname + location.search + "#" + tab); } catch {} render(); });
 document.querySelector(".lang").addEventListener("click", e => {
-  const b = e.target.closest("[data-lang]"); if (!b || b.dataset.lang === lang) return;
-  lang = b.dataset.lang;
-  try { localStorage.setItem("insights.lang", lang); } catch {}
-  try { const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); } catch {}
-  render();
+  const a = e.target.closest("a[data-lang]"); if (!a) return;
+  try { localStorage.setItem("insights.lang", a.dataset.lang); } catch {}
+  if (a.dataset.lang === lang) { e.preventDefault(); return; }
+  e.preventDefault(); location.href = a.getAttribute("href") + location.hash;
 });
 $("yr").textContent = new Date().getFullYear();
 render();

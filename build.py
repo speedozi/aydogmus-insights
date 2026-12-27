@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build index.html from src/template.html and the Turkish + English data files:
+"""Build index.html (Turkish, /insights/) and en/index.html (English, /insights/en/) from src/template.html and the Turkish + English data files:
 data/ozet.json, data/ozet.en.json, data/risk.json, data/risk.en.json.
 
 Checks the data before publishing:
@@ -13,6 +13,24 @@ import json, re, sys, datetime, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent
 TEMPLATE = ROOT / "src" / "template.html"
 OUT = ROOT / "index.html"
+OUT_EN = ROOT / "en" / "index.html"
+BASE_URL = "https://aydogmus.org/insights/"
+
+# Per-language page settings. Each language has its own URL, so search engines index both.
+PAGES = {
+    "tr": {"out": OUT, "url": BASE_URL, "locale": "tr_TR", "title": "Piyasa Notları · aydogmus.org",
+           "desc": "ABD piyasaları için günlük araştırma özeti ve piyasa riski ölçümü. Yatırım tavsiyesi değildir.",
+           "ogdesc": "ABD piyasaları için günlük araştırma özeti ve piyasa riski ölçümü."},
+    "en": {"out": OUT_EN, "url": BASE_URL + "en/", "locale": "en_US", "title": "Market Notes · aydogmus.org",
+           "desc": "A daily research summary and market risk gauge for US markets. Not investment advice.",
+           "ogdesc": "A daily research summary and market risk gauge for US markets."},
+}
+STATIC_LABELS = {
+    "tr": {"sum": "Kısa özet", "cands": "Araştırma adayları", "head": ["Sembol", "Ad", "Tür", "Öne çıkan"],
+           "macro": "Makro görünüm", "sectors": "Sektörler", "bull": "Olumlu görüş", "bear": "Olumsuz görüş", "risk": "Piyasa riski"},
+    "en": {"sum": "Short summary", "cands": "Research candidates", "head": ["Symbol", "Name", "Type", "Highlights"],
+           "macro": "Macro view", "sectors": "Sectors", "bull": "Bull case", "bear": "Bear case", "risk": "Market risk"},
+}
 
 # Words that only appear when personal holdings leak into public text.
 PRIVATE_PATTERNS = [
@@ -95,28 +113,44 @@ def strings(x, path=""):
             yield from strings(v, f"{path}[{i}]")
 
 
-def static_html(o, r):
-    """Plain-HTML copy of the Turkish content, so search engines that do not run
+def static_html(o, r, lg="tr"):
+    """Plain-HTML copy of the content in the page's language, so search engines that do not run
     JavaScript can read it. The page script replaces it as soon as it runs."""
     from html import escape as e
-    out = ['<div class="card"><h2>Kısa özet</h2>', f'<p class="summary">{e(o.get("summary", ""))}</p></div>']
+    lb = STATIC_LABELS[lg]
+    out = [f'<div class="card"><h2>{lb["sum"]}</h2>', f'<p class="summary">{e(o.get("summary", ""))}</p></div>']
     rows = "".join(f'<tr><td class="sym">{e(c.get("symbol", ""))}</td><td>{e(c.get("name") or "")}</td>'
                    f'<td>{e(c.get("kind") or "")}</td><td>{e(c.get("why") or "")}</td></tr>' for c in o.get("candidates", []))
-    out.append(f'<h2>Araştırma adayları</h2><div class="tablewrap"><table><thead><tr><th>Sembol</th><th>Ad</th>'
-               f'<th>Tür</th><th>Öne çıkan</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    heads = "".join(f"<th>{h}</th>" for h in lb["head"])
+    out.append(f'<h2>{lb["cands"]}</h2><div class="tablewrap"><table><thead><tr>{heads}'
+               f'</tr></thead><tbody>{rows}</tbody></table></div>')
     if o.get("macro"):
-        out.append('<h2>Makro görünüm</h2>')
+        out.append(f'<h2>{lb["macro"]}</h2>')
         out += [f'<div class="card"><h3>{e(m.get("topic", ""))}</h3><p>{e(m.get("reading", ""))}</p>'
                 f'<p>{e(m.get("impact", ""))}</p></div>' for m in o["macro"]]
     if o.get("sectors"):
-        out.append('<h2>Sektörler</h2>')
-        out += [f'<div class="card"><h3>{e(x.get("sector", ""))}</h3><p>Olumlu görüş: {e(x.get("bull", ""))}</p>'
-                f'<p>Olumsuz görüş: {e(x.get("bear", ""))}</p></div>' for x in o["sectors"]]
+        out.append(f'<h2>{lb["sectors"]}</h2>')
+        out += [f'<div class="card"><h3>{e(x.get("sector", ""))}</h3><p>{lb["bull"]}: {e(x.get("bull", ""))}</p>'
+                f'<p>{lb["bear"]}: {e(x.get("bear", ""))}</p></div>' for x in o["sectors"]]
     if r and r[0].get("summary"):
-        out.append(f'<div class="card"><h2>Piyasa riski · {e(str(r[0].get("asOf", "")))}</h2><p>{e(r[0]["summary"])}</p></div>')
+        out.append(f'<div class="card"><h2>{lb["risk"]} · {e(str(r[0].get("asOf", "")))}</h2><p>{e(r[0]["summary"])}</p></div>')
     if o.get("disclaimer"):
         out.append(f'<p class="foot">{e(o["disclaimer"])}</p>')
     return "".join(out)
+
+
+def localize_static(html, lg):
+    """Put the template's fixed texts (marked data-i18n) into the page's language, using the
+    label table T in the template's script, so the raw HTML already matches the page language."""
+    if lg == "tr":
+        return html
+    m = re.search(r"\n " + lg + r": \{(.*?)\n \}", html, re.S)
+    if not m:
+        raise SystemExit(f"Şablonda '{lg}' etiket tablosu bulunamadı")
+    labels = dict(re.findall(r'(\w+):"((?:[^"\\]|\\.)*)"', m.group(1)))
+    head, sep, rest = html.partition("<script")
+    head = re.sub(r'(<[^>]*data-i18n(?:-html)?="(\w+)"[^>]*>)(.*?)(?=</)', lambda mt: mt.group(1) + labels.get(mt.group(2), mt.group(3)), head, flags=re.S)
+    return head + sep + rest
 
 
 def load(name):
@@ -175,18 +209,35 @@ def main():
         return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     built = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
-    html = TEMPLATE.read_text(encoding="utf-8")
-    tokens = {"__OZET_JSON__": embed(oz["tr"]), "__OZET_EN_JSON__": embed(oz["en"]),
-              "__RISK_JSON__": embed(rk["tr"]), "__RISK_EN_JSON__": embed(rk["en"]), "__BUILT_AT__": built,
-              "__STATIC_HTML__": static_html(oz["tr"], rk["tr"])}
-    for token in tokens:
-        if html.count(token) != 1:
-            print(f"Şablonda {token} tam bir kez bulunmalı", file=sys.stderr)
-            sys.exit(1)
-    for token, val in tokens.items():
-        html = html.replace(token, val)
-    OUT.write_text(html, encoding="utf-8")
-    print(f"index.html yazıldı ({len(html):,} bayt): özet {oz['tr'].get('researchDate')}, risk {rk['tr'][0].get('asOf')}, {len(oz['tr']['candidates'])} aday, {len(oz['tr']['macro'])} makro, {len(oz['tr']['sectors'])} sektör, TR+EN")
+    template = TEMPLATE.read_text(encoding="utf-8")
+    pages = {}
+    for lg, pg in PAGES.items():
+        tokens = {"__OZET_JSON__": embed(oz["tr"]), "__OZET_EN_JSON__": embed(oz["en"]),
+                  "__RISK_JSON__": embed(rk["tr"]), "__RISK_EN_JSON__": embed(rk["en"]), "__BUILT_AT__": built,
+                  "__STATIC_HTML__": static_html(oz[lg], rk[lg], lg)}
+        page_tokens = {"__PAGE_LANG__": lg, "__PAGE_TITLE__": pg["title"], "__PAGE_DESC__": pg["desc"],
+                       "__PAGE_OGDESC__": pg["ogdesc"], "__PAGE_URL__": pg["url"], "__PAGE_LOCALE__": pg["locale"],
+                       "__TR_CURRENT__": "page" if lg == "tr" else "false", "__EN_CURRENT__": "page" if lg == "en" else "false"}
+        html = template
+        for token in tokens:
+            if html.count(token) != 1:
+                print(f"Şablonda {token} tam bir kez bulunmalı", file=sys.stderr)
+                sys.exit(1)
+        for token in page_tokens:
+            if token not in html:
+                print(f"Şablonda {token} bulunmalı", file=sys.stderr)
+                sys.exit(1)
+        for token, val in page_tokens.items():
+            html = html.replace(token, val)
+        html = localize_static(html, lg)
+        for token, val in tokens.items():
+            html = html.replace(token, val)
+        pages[lg] = html
+    for lg, html in pages.items():
+        PAGES[lg]["out"].parent.mkdir(parents=True, exist_ok=True)
+        PAGES[lg]["out"].write_text(html, encoding="utf-8")
+    html = pages["tr"]
+    print(f"index.html ve en/index.html yazıldı ({len(html):,} bayt): özet {oz['tr'].get('researchDate')}, risk {rk['tr'][0].get('asOf')}, {len(oz['tr']['candidates'])} aday, {len(oz['tr']['macro'])} makro, {len(oz['tr']['sectors'])} sektör, TR+EN")
 
 
 if __name__ == "__main__":

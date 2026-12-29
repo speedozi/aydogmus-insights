@@ -1,5 +1,242 @@
 [
   {
+    "id": "r202612290302",
+    "createdAt": "2026-12-29T03:02:00+03:00",
+    "asOf": "29 December 2026",
+    "summary": "Credit spreads are calm and tight: the high-yield spread was 3.55 on 23 December (3.72 a month earlier), the investment-grade spread 0.96 on 24 December (0.98). The VIX edged up to 15.43 on 28 December (21.96 on 30 November) and the VIX/VIX3M ratio, at 0.845, is in a normal (contango) term structure; the ratio did not exceed 0.95 in the last five business days and was 0.970 on 30 November. With MOVE at 82.73 (97.54 on 25 November), NFCI −0.438 and STLFSI −0.24, financial conditions are loose; on 24 December SPY was 0.4% above its 200-day average and 5.3% below its high, with breadth at 58.3. On the other hand the 10-year real yield is high at 2.86, and because of the holidays most indicators are still on 22–24 December data. This is a summary of the indicators, not a trading recommendation.",
+    "context": [
+      {
+        "text": "In the first full session after the holiday (28 December) the VIX rose from 14.82 to 15.43 and touched 17.29 intraday, while VIX3M eased from 18.71 to 18.25; the term structure remains normal (contango).",
+        "source": {
+          "title": "CBOE Volatility Index (VIX) Historical Data – Investing.com",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data",
+          "date": "29 December 2026"
+        }
+      },
+      {
+        "text": "On 21 December the S&P 500 rose to 7,349 on a four-day gain; that day the 10-year yield closed above 5% at 5.02 for the first time since 8 December, and the probability of a Fed rate hike in January was priced at 85%.",
+        "source": {
+          "title": "A Fourth Straight Gain Erases the S&P 500's December Loss as Megacaps Take the Lead – TheStreet Pro",
+          "url": "https://pro.thestreet.com/market-commentary/a-fourth-straight-gain-erases-the-sp-500s-december-loss-as-megacaps-take-the-lead",
+          "date": "29 December 2026"
+        }
+      },
+      {
+        "text": "The US Senate and House approved the AI chip export restriction package on 21 December; chip equipment stocks fell that day.",
+        "source": {
+          "title": "S&P 500 Jumps For Fourth Session Amid A Resurgence In AI Rally – Stocktwits",
+          "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-jumps-for-fourth-session-amid-a-resurgence-in-ai-rally-nvda-ant-dkng-amzn-uber-in-focus/cNdWDooRaEV",
+          "date": "29 December 2026"
+        }
+      },
+      {
+        "text": "Because of the holiday week, FRED credit spreads, financial conditions indices and FactSet forward P/E data were not updated; NFCI and STLFSI4 will be refreshed on 30 December and the FactSet report on 8 January.",
+        "source": {
+          "title": "Chicago Fed National Financial Conditions Index (NFCI) – FRED",
+          "url": "https://fred.stlouisfed.org/series/NFCI",
+          "date": "29 December 2026"
+        }
+      }
+    ],
+    "indicators": {
+      "aaii": {
+        "value": 8.3,
+        "date": "23 December 2026",
+        "prev": -8.3,
+        "prevDate": "25 November 2026",
+        "note": "Bulls 41.5%, neutral 25.4%, bears 33.2% (week of 23 December); next survey in the week of 30 December. Prev from the previous reading.",
+        "calc": null,
+        "source": {
+          "title": "AAII Investor Sentiment Survey",
+          "url": "https://www.aaii.com/sentimentsurvey",
+          "date": "29 December 2026"
+        }
+      },
+      "breadth": {
+        "value": 58.25,
+        "date": "24 December 2026",
+        "prev": 55.06,
+        "prevDate": "25 November 2026",
+        "note": "No new row since 24 December; recovered from the 43.7 low of 15–16 December. The 15 and 16 December rows show the same value, so data quality is doubtful. Prev from the previous reading.",
+        "calc": null,
+        "source": {
+          "title": "S&P 500 Stocks Above 200-Day Average Historical Data – Investing.com",
+          "url": "https://www.investing.com/indices/sp-500-stocks-above-200-day-average-historical-data",
+          "date": "29 December 2026"
+        }
+      },
+      "conc": {
+        "value": 32.6,
+        "date": "December 2026",
+        "prev": null,
+        "prevDate": null,
+        "note": "No current source could be read (the search returned only old articles); the value from The Motley Fool's 7 December update was carried over with its original date.",
+        "calc": null,
+        "source": {
+          "title": "The Motley Fool – Magnificent Seven share of the S&P 500",
+          "url": "https://www.fool.com/research/magnificent-seven-sp-500/",
+          "date": "7 December 2026"
+        }
+      },
+      "curve": {
+        "value": 0.58,
+        "date": "24 December 2026",
+        "prev": null,
+        "prevDate": null,
+        "note": "Last five observations 0.56–0.58; the curve is positive and flat.",
+        "calc": null,
+        "source": {
+          "title": "10-Year Treasury Minus 3-Month (T10Y3M) – FRED",
+          "url": "https://fred.stlouisfed.org/series/T10Y3M",
+          "date": "29 December 2026"
+        }
+      },
+      "dd": {
+        "value": -5.3,
+        "date": "24 December 2026",
+        "prev": null,
+        "prevDate": null,
+        "note": "52-week range 629.28–781.62 (StockAnalysis); 24 December close from Financhill. StockAnalysis's cached copy only showed the 23 December close (734.44; −6.04%).",
+        "calc": "(740.23 / 781.62 − 1) × 100 = −5.30",
+        "source": {
+          "title": "SPDR S&P 500 ETF (SPY) – StockAnalysis",
+          "url": "https://stockanalysis.com/etf/spy/",
+          "date": "29 December 2026"
+        }
+      },
+      "fwd_pe": {
+        "value": 16.9,
+        "date": "18 December 2026",
+        "prev": 17.1,
+        "prevDate": "20 November 2026",
+        "note": "5-year average 19.7, 10-year 19.1; no report on 25 December or 1 January, next report 8 January. Q4 earnings growth estimate 29.1%.",
+        "calc": null,
+        "source": {
+          "title": "FactSet Earnings Insight, 18 December 2026",
+          "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826A.pdf",
+          "date": "29 December 2026"
+        }
+      },
+      "hy_oas": {
+        "value": 3.55,
+        "date": "23 December 2026",
+        "prev": 3.72,
+        "prevDate": "24 November 2026",
+        "note": "No new FRED observation since 23 December (page updated 24 December); narrowed from 3.71 to 3.55 over the last week, 1 December low 3.51.",
+        "calc": null,
+        "source": {
+          "title": "ICE BofA US High Yield Index OAS (BAMLH0A0HYM2) – FRED",
+          "url": "https://fred.stlouisfed.org/data/BAMLH0A0HYM2.txt",
+          "date": "29 December 2026"
+        }
+      },
+      "ig_oas": {
+        "value": 0.96,
+        "date": "24 December 2026",
+        "prev": 0.98,
+        "prevDate": "24 November 2026",
+        "note": "Last five observations in the 0.96–0.97 range; very tight and flat.",
+        "calc": null,
+        "source": {
+          "title": "ICE BofA US Corporate Index OAS (BAMLC0A0CM) – FRED",
+          "url": "https://fred.stlouisfed.org/data/BAMLC0A0CM.txt",
+          "date": "29 December 2026"
+        }
+      },
+      "move": {
+        "value": 82.73,
+        "date": "24 December 2026",
+        "prev": 97.54,
+        "prevDate": "25 November 2026",
+        "note": "No new row on the page since 24 December; falling since 92.60 on 15 December. The value from a month earlier was carried over from the previous reading (25 November).",
+        "calc": null,
+        "source": {
+          "title": "ICE BofAML MOVE Index Historical Data – Investing.com",
+          "url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
+          "date": "29 December 2026"
+        }
+      },
+      "nfci": {
+        "value": -0.438,
+        "date": "18 December 2026",
+        "prev": -0.427,
+        "prevDate": "20 November 2026",
+        "note": "Next release 30 December; slowly loosening for four weeks.",
+        "calc": null,
+        "source": {
+          "title": "Chicago Fed National Financial Conditions Index (NFCI) – FRED",
+          "url": "https://fred.stlouisfed.org/series/NFCI",
+          "date": "29 December 2026"
+        }
+      },
+      "spx_200": {
+        "value": 0.43,
+        "date": "24 December 2026",
+        "prev": null,
+        "prevDate": null,
+        "note": "Financhill page updated: 24 December close 740.23, MA200 737.04, MA50 738.61; the page header says '23 December'. SPY is just above its 200-day average.",
+        "calc": "(740.23 / 737.04 − 1) × 100 = 0.43",
+        "source": {
+          "title": "SPY Technical Analysis – Financhill",
+          "url": "https://financhill.com/stock-price-chart/spy-technical-analysis",
+          "date": "29 December 2026"
+        }
+      },
+      "stlfsi": {
+        "value": -0.2358,
+        "date": "18 December 2026",
+        "prev": -0.0692,
+        "prevDate": "20 November 2026",
+        "note": "Next release 30 December; it had fallen as low as −0.45 on 4 December.",
+        "calc": null,
+        "source": {
+          "title": "St. Louis Fed Financial Stress Index (STLFSI4) – FRED",
+          "url": "https://fred.stlouisfed.org/series/STLFSI4",
+          "date": "29 December 2026"
+        }
+      },
+      "tips10": {
+        "value": 2.86,
+        "date": "22 December 2026",
+        "prev": null,
+        "prevDate": null,
+        "note": "No new FRED observation since 22 December; last five observations 2.81–2.87.",
+        "calc": null,
+        "source": {
+          "title": "10-Year TIPS Real Yield (DFII10) – FRED",
+          "url": "https://fred.stlouisfed.org/series/DFII10",
+          "date": "29 December 2026"
+        }
+      },
+      "vix": {
+        "value": 15.43,
+        "date": "28 December 2026",
+        "prev": 21.96,
+        "prevDate": "30 November 2026",
+        "note": "Rose from 14.82 to 15.43 (+4.1%) on 28 December; touched 17.29 intraday. Because the historical table starts on 30 November, the value from a month earlier is the 30 November close (21.96). The open on the main page (17.14) does not match the table (14.82).",
+        "calc": null,
+        "source": {
+          "title": "CBOE Volatility Index (VIX) – Investing.com",
+          "url": "https://www.investing.com/indices/volatility-s-p-500",
+          "date": "29 December 2026"
+        }
+      },
+      "vix_term": {
+        "value": 0.845,
+        "date": "28 December 2026",
+        "prev": 0.97,
+        "prevDate": "30 November 2026",
+        "note": "VIX 15.43 / VIX3M 18.25, 28 Dec. Last 5 business days: 21 Dec 0.855, 22 Dec 0.862, 23 Dec 0.818, 24 Dec 0.792, 28 Dec 0.845; the ratio did not exceed 0.95. On 28 December the VIX rose while VIX3M fell, taking the ratio from 0.792 to 0.845.",
+        "calc": "15.43 / 18.25 = 0.845 (28 Dec); prev: 21.96 / 22.63 = 0.970 (30 Nov)",
+        "source": {
+          "title": "CBOE S&P 500 3-Month Volatility (VIX3M) – Investing.com",
+          "url": "https://www.investing.com/indices/cboe-s-p500-3-m-volitlity",
+          "date": "29 December 2026"
+        }
+      }
+    }
+  },
+  {
     "id": "r202612260300",
     "createdAt": "2026-12-26T03:00:00+03:00",
     "asOf": "26 December 2026",

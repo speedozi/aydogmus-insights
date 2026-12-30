@@ -1,9 +1,9 @@
 {
-  "id": "w202612290255",
-  "createdAt": "2026-12-29T02:55:00+03:00",
-  "researchDate": "2026-12-29",
-  "dataCutoff": "2026-12-29T02:50:00+03:00",
-  "summary": "US stocks edged lower on 28 December on the chip export bill and the US strike on military targets in Cuba: S&P 500 −0.2% (~7,417), Nasdaq 100 −0.3%, VIX 15.43; Trump saying he will let the bill become law without his signature sent Micron down 1.8%, while Broadcom rose 1.4% (TE). The probability of a Fed hike in January is above 80%, the 10-year yield 5.03%, core PCE 3.4%; the dollar index is at 106.4, Brent $90.2, and there was a new tanker attack in Hormuz (TE). Gold is $3,605 an ounce and 5,983 TL a gram; Bitcoin was $49,201 at 02:49 on 29 December (−44.4% year to date) and spot ETFs took in $281.7 million on the last full day (24 December) (Canlıdöviz, Farside). In Japan the BoJ summary of opinions signalled caution on hikes beyond 1.5%; USD/JPY, at 162.6, is near its July low, the 10-year JGB is at 2.73% and the Nikkei at 59,905 (TE). Compared with the previous analysis (26 December) the candidate list and labels are unchanged; data scores rose for Alphabet, Microsoft, Amazon, Lilly, Nvidia, Costco and Oracle because they were confirmed with current data, and fell to 3 for Micron, JPMorgan and Exxon because their pages could not be read. In the latest market risk reading (26 December) the VIX/VIX3M ratio, at 0.792, was in a normal term structure and the high-yield credit spread was calm at 3.55; the VIX edged up to 15.43 on 28 December. Today the US has Case-Shiller (17:00 Istanbul time) and a 7-year Treasury auction (21:00); the week's main events are the FOMC minutes at 22:00 on 30 December and the 1 January deadline for the chip bill.",
+  "id": "w202612300250",
+  "createdAt": "2026-12-30T03:20:00+03:00",
+  "researchDate": "2026-12-30",
+  "dataCutoff": "2026-12-30T02:50:00+03:00",
+  "summary": "US stocks fell on 29 December on AI security concerns and the chip export bill: S&P 500 −0.3% (~7,387), Nasdaq 100 −0.6%, VIX 15.55; Alphabet fell 1.6% on reports that Gemini source code had been stolen, Micron 4.5% and Nvidia 1.2% (TE). The 10-year yield, at 5.07%, is at its highest since 3 December, and the market prices a 25 bp Fed hike in January at above 80%; the dollar index is at 106.8, Brent $88.4 (TE). Gold is $3,542 an ounce and 5,891 TL a gram (−1.4% on 29 December); Bitcoin was $48,129 at 02:49 on 30 December (−45.2% year to date), and spot ETFs took in $147.8 million on 28 December (Canlıdöviz, Farside). In Japan the 10-year JGB rose to 2.80% and the yen, at 162.74 per dollar, is at its weakest in five months; Japan's ownership of US Treasuries fell by $106 billion in a year (TE, TIC). Compared with the previous analysis (29 December) the candidate list and labels are unchanged; Alphabet's risk score fell to 3.5 because of the security incident. In the latest market risk reading (29 December) the VIX/VIX3M ratio, at 0.845, was in a normal term structure and the high-yield credit spread was calm at 3.55; the VIX was 15.55 on 29 December. Today's main event is the FOMC minutes at 22:00 Istanbul time; the key date of the week is the 1 January deadline for the chip bill to take effect.",
   "disclaimer": "This analysis is for research and decision support and is not personalised investment advice. Labels are the tool's research categories. Analyst price targets are not return expectations. Past performance does not guarantee future results. Investments can lose value.",
   "candidates": [
     {
@@ -11,407 +11,361 @@
       "symbol": "GOOGL",
       "name": "Alphabet",
       "scores": {
-        "temel": 5,
-        "buyume": 4.5,
-        "kalite": 5,
-        "degerleme": 4,
         "analist": 5,
-        "risk": 4,
+        "buyume": 4.5,
+        "degerleme": 4,
+        "kalite": 5,
+        "risk": 3.5,
+        "temel": 5,
         "veri": 4.5
       },
-      "why": "Down 0.9% at $290.16 on 28 December; forward P/E 21.1, trailing 12-month revenue $471.1 billion (+22.2%) (StockAnalysis)."
+      "why": "Down 1.6% at $285.55 on 29 December (TE); forward P/E 21.3, trailing 12-month revenue $471.1 billion (+22.2%) (StockAnalysis)."
     },
     {
       "kind": "stock",
       "symbol": "MSFT",
       "name": "Microsoft",
       "scores": {
-        "temel": 5,
-        "buyume": 4,
-        "kalite": 5,
-        "degerleme": 3.5,
         "analist": 5,
+        "buyume": 4,
+        "degerleme": 3.5,
+        "kalite": 5,
         "risk": 4,
+        "temel": 5,
         "veri": 4.5
       },
-      "why": "Down 0.6% at $463.73 on 28 December; forward P/E 22.3, market cap $3.44 trillion (StockAnalysis)."
+      "why": "Down 0.4% at $461.84 on 29 December (TE); forward P/E 22.5, trailing 12-month revenue $346.5 billion (+17.9%) (StockAnalysis). Earnings expected on 27 January."
     },
     {
       "kind": "stock",
       "symbol": "AVGO",
       "name": "Broadcom",
       "scores": {
-        "temel": 4.5,
-        "buyume": 5,
-        "kalite": 4.5,
-        "degerleme": 3.5,
         "analist": 5,
-        "risk": 2.5,
-        "veri": 4.5
+        "buyume": 5,
+        "degerleme": 3.5,
+        "kalite": 4.5,
+        "risk": 3,
+        "temel": 4.5,
+        "veri": 4
       },
-      "why": "Up 1.4% at $404.12 on 28 December; forward P/E 20.5, trailing 12-month revenue $106.5 billion (+66.7%) (StockAnalysis)."
+      "why": "Down 1.5% at $397.98 on 29 December (TE); forward P/E 19.7, trailing 12-month revenue $106.5 billion (+66.7%) (StockAnalysis)."
     },
     {
       "kind": "stock",
       "symbol": "AMZN",
       "name": "Amazon",
       "scores": {
-        "temel": 4.5,
-        "buyume": 4,
-        "kalite": 4.5,
-        "degerleme": 3,
         "analist": 5,
-        "risk": 3.5,
-        "veri": 4.5
+        "buyume": 4,
+        "degerleme": 3,
+        "kalite": 4.5,
+        "risk": 4,
+        "temel": 4.5,
+        "veri": 5
       },
-      "why": "$274.04 on 28 December (−0.1%), close to its 52-week high ($287.20); forward P/E 27.7. Reported talks with Meta and OpenAI on an AI shopping agent (StockAnalysis, 26 December)."
+      "why": "$273.99 on 29 December (−0.02%); forward P/E 27.7, trailing 12-month revenue $797.5 billion (+15.4%), net income +76% (StockAnalysis)."
     },
     {
       "kind": "stock",
       "symbol": "LLY",
       "name": "Eli Lilly",
       "scores": {
-        "temel": 5,
-        "buyume": 5,
-        "kalite": 5,
-        "degerleme": 3,
         "analist": 4.5,
+        "buyume": 5,
+        "degerleme": 3,
+        "kalite": 5,
         "risk": 4,
-        "veri": 4.5
+        "temel": 5,
+        "veri": 4
       },
-      "why": "Down 0.3% at $1,346.24 on 28 December; forward P/E 28.1. Its oral GLP-1 Foundayo won FDA (type 2 diabetes) and EU approval, and BMO picked it as a 2027 favourite (StockAnalysis)."
+      "why": "Up 0.3% at $1,350.39 on 29 December (TE); trailing 12-month revenue $86.5 billion (+45.5%), forward P/E 27.7 (StockAnalysis). The Foundayo pill was approved for type 2 diabetes in the US and for obesity in the EU; BMO named it a 2027 favourite."
     },
     {
       "kind": "stock",
       "symbol": "NVDA",
-      "name": "NVIDIA",
+      "name": "Nvidia",
       "scores": {
-        "temel": 4,
-        "buyume": 5,
-        "kalite": 4,
-        "degerleme": 4.5,
         "analist": 4.5,
-        "risk": 1.5,
+        "buyume": 5,
+        "degerleme": 4.5,
+        "kalite": 4.5,
+        "risk": 2,
+        "temel": 5,
         "veri": 4.5
       },
-      "why": "$141.85 on 28 December (+0.01%); forward P/E 9.8, below its 50- and 200-day averages ($165.5 / $197.4) (StockAnalysis, SwingTradeBot). The chip export bill will become law without a signature (TE, CNBC headline)."
+      "why": "Down 1.2% at $140.11 on 29 December (TE); forward P/E 9.8, trailing 12-month revenue $361.8 billion (+93.3%) (StockAnalysis). Well below its 200-day average ($197)."
     },
     {
       "kind": "stock",
       "symbol": "MU",
       "name": "Micron",
       "scores": {
-        "temel": 4.5,
-        "buyume": 4,
-        "kalite": 4,
-        "degerleme": 4.5,
         "analist": 4.5,
+        "buyume": 5,
+        "degerleme": 4.5,
+        "kalite": 4,
         "risk": 1.5,
+        "temel": 4.5,
         "veri": 3
       },
-      "why": "Down 1.8% on 28 December on chip export worries, according to TE; the current price page could not be read. 8.6% weight in SOXQ (StockAnalysis)."
+      "why": "$760.19 on 24 December; down 4.5% on 29 December according to TE (closing price not read). Forward P/E 4.0, trailing 12-month revenue $183.2 billion (+332.9%) (StockAnalysis)."
     },
     {
       "kind": "stock",
       "symbol": "JPM",
       "name": "JPMorgan Chase",
       "scores": {
-        "temel": 4.5,
-        "buyume": 3,
-        "kalite": 4.5,
-        "degerleme": 4,
         "analist": 4,
+        "buyume": 3.5,
+        "degerleme": 4,
+        "kalite": 5,
         "risk": 3.5,
+        "temel": 5,
         "veri": 3
       },
-      "why": "$311.42 on 28 December (−0.03%) (TE CFD data)."
+      "why": "$304.23 on 18 December; P/E 12.8, forward P/E 12.1, trailing 12-month revenue $190.7 billion (+14.1%) (StockAnalysis). Earnings on 14 January; the current price could not be read."
     },
     {
       "kind": "stock",
       "symbol": "COST",
       "name": "Costco",
       "scores": {
-        "temel": 4.5,
-        "buyume": 3,
-        "kalite": 5,
+        "analist": 4,
+        "buyume": 3.5,
         "degerleme": 1.5,
-        "analist": 3.5,
+        "kalite": 5,
         "risk": 4.5,
-        "veri": 4.5
+        "temel": 4.5,
+        "veri": 3.5
       },
-      "why": "$1,053.08 on 28 December (+0.1%); forward P/E 45.9. Cutting prices with a tariff refund ($489 million), Q1 2027 beat expectations; Jefferies downgraded (StockAnalysis)."
+      "why": "$1,048.21 on 23 December; forward P/E 45.7, trailing 12-month revenue $311.6 billion (+11.1%) (StockAnalysis). Price cuts funded by a $489 million tariff refund."
     },
     {
       "kind": "stock",
       "symbol": "ORCL",
       "name": "Oracle",
       "scores": {
-        "temel": 3,
-        "buyume": 4.5,
-        "kalite": 3,
-        "degerleme": 4,
         "analist": 4.5,
-        "risk": 1.5,
-        "veri": 4.5
+        "buyume": 4.5,
+        "degerleme": 4,
+        "kalite": 3.5,
+        "risk": 2,
+        "temel": 3.5,
+        "veri": 3.5
       },
-      "why": "Down 1.9% at $117.71 on 28 December; forward P/E 13.1, 53% below its 52-week high ($250.25) (StockAnalysis)."
+      "why": "Down 2.1% at $115.26 on 29 December (TE); forward P/E 13.4, trailing 12-month revenue $77.8 billion (+27.5%) (StockAnalysis). Nvidia reportedly provided $15.7 billion in equipment financing (Reuters)."
     },
     {
       "kind": "stock",
       "symbol": "XOM",
       "name": "Exxon Mobil",
       "scores": {
-        "temel": 4,
-        "buyume": 2.5,
-        "kalite": 4,
-        "degerleme": 4,
         "analist": 3.5,
-        "risk": 3.5,
+        "buyume": 3,
+        "degerleme": 4,
+        "kalite": 4.5,
+        "risk": 4,
+        "temel": 4.5,
         "veri": 3
       },
-      "why": "Up 0.8% at $161.40 on 28 December (TE); 22.6% weight in XLE (StockAnalysis)."
+      "why": "Up 0.9% at $162.84 on 29 December (TE); forward P/E 11.4, trailing 12-month revenue $388.2 billion (+19.5%) (StockAnalysis). Guyana output exceeds 1 million barrels a day."
     },
     {
       "kind": "ETF",
       "symbol": "VOO",
       "name": "Vanguard S&P 500 ETF",
       "scores": {
-        "temel": 5,
-        "buyume": 3.5,
-        "kalite": 5,
-        "degerleme": 3.5,
         "analist": null,
+        "buyume": 3.5,
+        "degerleme": 3.5,
+        "kalite": 5,
         "risk": 4,
+        "temel": 5,
         "veri": 4.5
       },
-      "why": "Very low-cost broad US core holding."
+      "why": "Very low-cost broad US core holding; the S&P 500 is ~6% below its October record."
     },
     {
       "kind": "ETF",
       "symbol": "SGOV",
       "name": "iShares 0-3 Month Treasury Bond ETF",
       "scores": {
-        "temel": 5,
-        "buyume": 2,
-        "kalite": 5,
-        "degerleme": 4,
         "analist": null,
+        "buyume": 2,
+        "degerleme": 4,
+        "kalite": 5,
         "risk": 5,
-        "veri": 4.5
+        "temel": 5,
+        "veri": 4
       },
-      "why": "3-month Treasury yield of 4.42% (TE) and expectations of a Fed hike support short-term yields; very low price volatility."
+      "why": "Short-term yields are rising as the Fed leans towards hikes; very low price volatility."
     },
     {
       "kind": "ETF",
       "symbol": "GLDM",
       "name": "SPDR Gold MiniShares Trust",
       "scores": {
-        "temel": 3.5,
-        "buyume": 2,
-        "kalite": 4.5,
-        "degerleme": 3.5,
         "analist": null,
+        "buyume": 2,
+        "degerleme": 3.5,
+        "kalite": 4.5,
         "risk": 3,
-        "veri": 4.5
+        "temel": 3.5,
+        "veri": 3.5
       },
-      "why": "Low-cost physical gold; supported by central bank buying (675 tonnes in the first 9 months, WGC) and geopolitical risk."
+      "why": "One of the lowest-cost physical gold options; central bank buying (675 tonnes in the first 9 months) and geopolitical risk are supportive (WGC)."
     },
     {
       "kind": "ETF",
       "symbol": "IAU",
       "name": "iShares Gold Trust",
       "scores": {
-        "temel": 3.5,
-        "buyume": 2,
-        "kalite": 4.5,
-        "degerleme": 3.5,
         "analist": null,
+        "buyume": 2,
+        "degerleme": 3.5,
+        "kalite": 4.5,
         "risk": 3,
-        "veri": 4.5
+        "temel": 3.5,
+        "veri": 3
       },
-      "why": "Highly liquid physical gold ETF."
+      "why": "Highly liquid physical gold; the same gold thesis as GLDM."
     },
     {
       "kind": "ETF",
       "symbol": "XLV",
-      "name": "Health Care Select Sector SPDR Fund",
+      "name": "Health Care Select Sector SPDR",
       "scores": {
-        "temel": 4.5,
-        "buyume": 3.5,
-        "kalite": 4.5,
-        "degerleme": 3.5,
         "analist": null,
-        "risk": 4,
-        "veri": 4.5
+        "buyume": 3.5,
+        "degerleme": 4,
+        "kalite": 4.5,
+        "risk": 4.5,
+        "temel": 4.5,
+        "veri": 4
       },
-      "why": "Defensive cash flows and GLP-1 growth."
+      "why": "Defensive, reasonably valued healthcare; relatively resilient as growth slows."
     },
     {
       "kind": "ETF",
       "symbol": "XLE",
-      "name": "Energy Select Sector SPDR Fund",
+      "name": "Energy Select Sector SPDR",
       "scores": {
-        "temel": 4,
-        "buyume": 2.5,
-        "kalite": 4,
-        "degerleme": 3.5,
         "analist": null,
+        "buyume": 3,
+        "degerleme": 3.5,
+        "kalite": 4,
         "risk": 3,
-        "veri": 4.5
+        "temel": 4,
+        "veri": 4
       },
-      "why": "A hedge against geopolitical risk and inflation."
+      "why": "A hedge against geopolitical oil risk, dividend yield 2.5%."
     },
     {
       "kind": "ETF",
       "symbol": "SOXQ",
       "name": "Invesco PHLX Semiconductor ETF",
       "scores": {
-        "temel": 4,
-        "buyume": 4.5,
-        "kalite": 4,
-        "degerleme": 3.5,
         "analist": null,
-        "risk": 1.5,
-        "veri": 4.5
+        "buyume": 4.5,
+        "degerleme": 4,
+        "kalite": 4,
+        "risk": 2,
+        "temel": 4,
+        "veri": 3.5
       },
-      "why": "Low-cost broad exposure to AI chip demand."
+      "why": "Low-cost AI semiconductor basket; low forward P/E at Nvidia and Micron."
     },
     {
       "kind": "ETF",
       "symbol": "IBIT",
-      "name": "iShares Bitcoin Trust ETF",
+      "name": "iShares Bitcoin Trust",
       "scores": {
-        "temel": 2,
-        "buyume": 2,
-        "kalite": 3.5,
-        "degerleme": 3,
         "analist": null,
+        "buyume": 2,
+        "degerleme": 3,
+        "kalite": 3.5,
         "risk": 1,
-        "veri": 4
+        "temel": 2.5,
+        "veri": 3.5
       },
-      "why": "Recovery from the 5 December low and a $135.7 million inflow on 24 December."
+      "why": "Easy institutional access; ETF inflows have resumed in recent days."
     },
     {
       "kind": "ETF",
       "symbol": "EWJ",
       "name": "iShares MSCI Japan ETF",
       "scores": {
-        "temel": 3.5,
-        "buyume": 3,
-        "kalite": 4,
-        "degerleme": 3.5,
         "analist": null,
+        "buyume": 3,
+        "degerleme": 3.5,
+        "kalite": 4,
         "risk": 3,
-        "veri": 4
+        "temel": 3.5,
+        "veri": 3
       },
-      "why": "Banks benefit from BoJ hikes; corporate governance reforms."
+      "why": "BoJ tightening supports banks; the Nikkei recovered ~1% on 29 December."
     }
   ],
   "agenda": {
-    "asOf": "29 December 2026, 03:10 Istanbul time",
-    "todayISO": "2026-12-29",
+    "asOf": "30 December 2026, 03:20 Istanbul time",
+    "todayISO": "2026-12-30",
     "tzNote": "Times are Istanbul time. During US winter time (early November to mid-March) Istanbul = US Eastern time + 8 hours; during summer time + 7.",
-    "notes": "The TE US calendar page came back empty; the calendar is based on Finviz (times converted from ET to Istanbul time with +8, assuming ET) and Thrive's 28 December copies. The TÜİK inflation date and the January FOMC date were not confirmed. There is a report that a court ruling on EchoStar's Hughes bankruptcy plan is expected at the end of December (WSJ headline, StockAnalysis); the exact date was not read. No major company earnings were found for this week (the TheStreet page is out of date).",
+    "notes": "Finviz times do not state a time zone; by comparing them with Thrive's UTC times, US Eastern time was assumed and converted to Istanbul time with +8. Forecasts for the week of 4–8 January have not been published yet (previous values only). The TÜİK December inflation date and the January FOMC date (26–27 January, Thrive) were not confirmed. The TE US calendar page could not be read.",
     "expectations": [
       {
         "title": "Today's mood",
-        "text": "US indices closed 28 December slightly lower on the chip export bill and the Cuba strike (S&P 500 −0.2%, VIX 15.43). The dollar rose to 106.4, Brent $90.2; liquidity is thin because of the holiday week (TE)."
+        "text": "US indices closed 29 December lower on AI security concerns and the chip bill: S&P 500 −0.3%, Nasdaq 100 −0.6%, VIX 15.55. The 10-year yield rose to 5.07% and the dollar index to 106.8; gold −1.5%, Brent −2% (TE). Liquidity is thin because of the holiday week."
       },
       {
         "title": "Main topic of the week: FOMC minutes",
-        "text": "The December minutes at 22:00 Istanbul time on 30 December will test the case for the 25 bp hike the market prices at above 80% for January; 10-year yield 5.03% (TE, Fed). TE describes the week as light on catalysts."
+        "text": "Tonight's minutes at 22:00 Istanbul time will test the case for the 25 bp hike the market prices at above 80% for January and for expectations of at least two hikes in 2027 (TE, Fed). A hawkish tone could push yields towards the October high of 5.31%."
       },
       {
-        "title": "Chip bill and China",
-        "text": "The veto/signature deadline for the chip export bill is 1 January; according to TE, Trump will let the bill become law without his signature. China warned of countermeasures and is considering a rare earth ban (StockAnalysis/Reuters). China's official manufacturing PMI is due on 31 December, expected at 49.4 (TE)."
+        "title": "Chip bill and AI security",
+        "text": "The deadline for the chip export bill runs out on 1 January, and Trump said he will let it become law without his signature; Micron fell 4.5% and Nvidia 1.2% on 29 December (TE). At Alphabet, the Gemini source code leak and congressional testimony in February raise headline risk for AI stocks."
       },
       {
         "title": "Japan and the yen",
-        "text": "USD/JPY, at 162.6, is near its July low; the BoJ summary of opinions is cautious on hikes beyond 1.5% (TE). Tokyo and Frankfurt are closed on 31 December, and all major exchanges are closed on 1 January (Thrive)."
+        "text": "At 162.74 per dollar the yen is at its weakest in five months, and the 10-year JGB is at a three-week high of 2.80% (TE). Officials say they watch the speed of moves more than the level; Tokyo is closed on 31 December, and thin liquidity could amplify the effect of any intervention."
       },
       {
         "title": "Turkey",
-        "text": "The BIST 100 fell 0.27% to 11,043 on 28 December; policy rate 36%, November inflation 30.08% (TE). USD/TRY 51.66 (BloombergHT). December inflation is expected on 4 January because 3 January falls on a Sunday (estimated)."
+        "text": "The BIST 100 jumped 3.92% to 11,476 on 29 December; Aselsan +8.9%, Garanti +3.5% (TE). Policy rate 36%, November inflation 30.08%; USD/TRY 51.68 (BloombergHT). December inflation is expected on 3 January (estimated)."
       }
     ],
     "today": {
-      "label": "Tuesday, 29 December",
+      "label": "Wednesday, 30 December",
       "items": [
         {
-          "time": "17:00",
-          "event": "US S&P/Case-Shiller home prices (October)",
-          "short": "Case-Shiller",
-          "detail": "Annual forecast 2.4%, previous 2.6%; FHFA monthly forecast −0.1% (Finviz).",
-          "why": "Shows the effect of high mortgage rates (30-year 7.3%) on the housing market.",
-          "imp": "düşük"
-        },
-        {
-          "time": "18:30",
-          "event": "US Dallas Fed services index (December)",
-          "short": "Dallas Fed services",
-          "detail": "Previous −2.1; no forecast (Finviz).",
-          "why": "After the Dallas Fed manufacturing index fell to an eight-month low, watch for weakness in services.",
-          "imp": "düşük"
-        },
-        {
-          "time": "21:00",
-          "event": "US 7-year Treasury auction",
-          "short": "7-year auction",
-          "detail": "Previous auction yield 4.708% (Finviz).",
-          "why": "A gauge of demand for long-term yields around 5%.",
+          "time": "17:45",
+          "event": "US Chicago PMI (December)",
+          "short": "Chicago PMI",
+          "detail": "Forecast 56.6, previous 57.4 (Finviz).",
+          "why": "Confirmation of signs of weakness in manufacturing (Dallas Fed at an eight-month low).",
           "imp": "orta"
         },
         {
-          "time": "During the day",
-          "event": "Chip export bill and China's response",
-          "short": "Chip bill",
-          "detail": "Veto/signature deadline 1 January; Trump said he will let it become law without a signature (TE, Al Jazeera).",
-          "why": "The main headline risk for Nvidia, Micron, Broadcom and SOXQ.",
+          "time": "18:30",
+          "event": "US EIA weekly oil inventories",
+          "short": "EIA inventories",
+          "detail": "Previous crude +0.828 million barrels (Finviz); TE has a 'sharp rise in inventories' headline.",
+          "why": "With Brent around $88, inventories are watched for the price direction and energy stocks.",
+          "imp": "düşük"
+        },
+        {
+          "time": "22:00",
+          "event": "FOMC December meeting minutes",
+          "short": "FOMC minutes",
+          "detail": "8–9 December meeting (25 bp hike to 4.00–4.25%); the market prices a 25 bp hike in January at above 80% (Fed, TE). TE expects the minutes to confirm the 'hawkish bias'.",
+          "why": "How firm the January hike and the 2027 path are will be decisive for yields, gold, Bitcoin and tech stocks.",
           "imp": "yüksek"
         }
       ]
     },
     "week": {
-      "label": "30 December – 5 January",
+      "label": "31 December – 6 January",
       "days": [
-        {
-          "iso": "2026-12-30",
-          "label": "Wed 30 Dec",
-          "items": [
-            {
-              "time": "00:30",
-              "event": "US API crude oil inventories",
-              "short": "API inventories",
-              "detail": "Previous +2.484 million barrels (Finviz).",
-              "why": "With Brent around $90, inventory data is watched for the price direction.",
-              "imp": "düşük"
-            },
-            {
-              "time": "17:45",
-              "event": "US Chicago PMI (December)",
-              "short": "Chicago PMI",
-              "detail": "Forecast 56.6, previous 57.4 (Finviz).",
-              "why": "Confirmation of signs of weakness in manufacturing.",
-              "imp": "orta"
-            },
-            {
-              "time": "18:30",
-              "event": "US EIA weekly oil inventories",
-              "short": "EIA inventories",
-              "detail": "Previous crude +0.828 million barrels (Finviz).",
-              "why": "For oil prices and energy stocks.",
-              "imp": "düşük"
-            },
-            {
-              "time": "22:00",
-              "event": "FOMC December meeting minutes",
-              "short": "FOMC minutes",
-              "detail": "8–9 December meeting (unanimous hike); the market prices a 25 bp hike in January at above 80% (Fed, TE).",
-              "why": "How firm the January hike and the 2027 path are will be decisive for yields and stocks.",
-              "imp": "yüksek"
-            }
-          ]
-        },
         {
           "iso": "2026-12-31",
           "label": "Thu 31 Dec",
@@ -428,15 +382,15 @@
               "time": "16:30",
               "event": "US weekly jobless claims",
               "short": "Jobless claims",
-              "detail": "Forecast 185K, previous 181K (Finviz).",
-              "why": "A tight labour market supports expectations of a Fed hike.",
+              "detail": "Forecast 185K, previous 181K; continuing claims previous 1,652K (Finviz).",
+              "why": "The effect of a weakening labour market on Fed expectations.",
               "imp": "orta"
             },
             {
               "time": "All day",
-              "event": "Year-end: Tokyo and Frankfurt closed, London half day; early close for the US bond market",
-              "short": "Year-end holiday",
-              "detail": "According to Thrive, US bonds close at 22:00 Istanbul time.",
+              "event": "Year end: Tokyo and Frankfurt closed, London and Euronext close early; the US bond market closes at 22:00 Istanbul time",
+              "short": "Year-end closures",
+              "detail": "Thrive holiday notes.",
               "why": "Thin liquidity can amplify price moves.",
               "imp": "düşük"
             }
@@ -448,11 +402,19 @@
           "items": [
             {
               "time": "All day",
-              "event": "New Year's Day: US and major exchanges closed",
-              "short": "Markets closed",
-              "detail": "The veto/signature deadline for the chip export bill is 1 January (Al Jazeera).",
-              "why": "If the bill becomes law, semiconductors will price it in at Monday's open.",
-              "imp": "orta"
+              "event": "New Year's Day: all major exchanges closed",
+              "short": "Exchanges closed",
+              "detail": "Thrive holiday notes.",
+              "why": "No trading; crypto markets are open.",
+              "imp": "düşük"
+            },
+            {
+              "time": "All day",
+              "event": "Signature/veto deadline for the chip export bill",
+              "short": "Chip bill",
+              "detail": "Trump said he will let the bill become law without his signature (CNBC headline; StockAnalysis news list).",
+              "why": "China sales risk for Nvidia, Micron and semiconductor ETFs.",
+              "imp": "yüksek"
             }
           ]
         },
@@ -461,12 +423,20 @@
           "label": "Mon 4 Jan",
           "items": [
             {
-              "time": "10:00",
-              "event": "TÜİK December inflation",
-              "short": "Turkey CPI",
-              "detail": "(estimated) Released on the 3rd of each month, which falls on a Sunday; November 30.08% (TE).",
-              "why": "Critical for CBRT decisions and Turkish lira assets.",
-              "imp": "yüksek"
+              "time": "18:00",
+              "event": "US construction spending (November)",
+              "short": "Construction spending",
+              "detail": "Previous 1.7% month on month (Finviz).",
+              "why": "The effect of high rates on investment spending.",
+              "imp": "düşük"
+            },
+            {
+              "time": "22:00",
+              "event": "US total vehicle sales (December)",
+              "short": "Vehicle sales",
+              "detail": "Previous 15.7 million (Finviz).",
+              "why": "A gauge of consumer demand.",
+              "imp": "düşük"
             }
           ]
         },
@@ -476,19 +446,41 @@
           "items": [
             {
               "time": "18:00",
-              "event": "US ISM manufacturing PMI (December) and JOLTS (November)",
-              "short": "ISM manufacturing, JOLTS",
-              "detail": "Forecasts could not be read (Thrive).",
-              "why": "Weakening manufacturing and labour demand affect Fed expectations.",
+              "event": "US ISM manufacturing PMI (December)",
+              "short": "ISM manufacturing",
+              "detail": "Previous 55.4; prices sub-index previous 70.2 (Finviz).",
+              "why": "Inflation pressure and manufacturing momentum matter for Fed expectations.",
+              "imp": "yüksek"
+            },
+            {
+              "time": "18:00",
+              "event": "US JOLTS job openings (November)",
+              "short": "JOLTS",
+              "detail": "Previous 7.739 million (Finviz).",
+              "why": "How fast the labour market is cooling.",
+              "imp": "orta"
+            }
+          ]
+        },
+        {
+          "iso": "2027-01-06",
+          "label": "Wed 6 Jan",
+          "items": [
+            {
+              "time": "13:00",
+              "event": "Euro area flash CPI (December)",
+              "short": "Euro CPI",
+              "detail": "Forecast not read (Thrive).",
+              "why": "For ECB expectations and the dollar index.",
               "imp": "orta"
             },
             {
-              "time": "During the day",
-              "event": "Anthropic (ANT) share lock-up expiry",
-              "short": "ANT lock-up expiry",
-              "detail": "Up to 303 million shares become eligible for sale (TheStreet, 21 December).",
-              "why": "Supply pressure on AI stocks and a sentiment gauge.",
-              "imp": "düşük"
+              "time": "16:15",
+              "event": "US ADP private payrolls (December)",
+              "short": "ADP payrolls",
+              "detail": "Previous 76K (Finviz).",
+              "why": "A hint ahead of the 8 January jobs report.",
+              "imp": "orta"
             }
           ]
         }
@@ -496,40 +488,63 @@
     },
     "horizon": [
       {
-        "time": "6 Jan 13:00",
-        "event": "Euro area December flash CPI",
-        "short": "Euro CPI",
-        "detail": "Forecast could not be read (Thrive).",
-        "why": "For ECB expectations and the dollar index.",
+        "time": "3 Jan 10:00 (estimated)",
+        "event": "TÜİK December inflation",
+        "short": "Turkey CPI",
+        "detail": "(estimated) Released on the 3rd of each month; 3 January falls on a Sunday, date not confirmed. November 30.08% year on year (TE).",
+        "why": "For the CBRT rate path and BIST banks.",
+        "imp": "yüksek"
+      },
+      {
+        "time": "7 Jan 18:00",
+        "event": "US ISM services PMI (December)",
+        "short": "ISM services",
+        "detail": "Previous 55.8, prices 68.5 (Finviz).",
+        "why": "Services inflation is critical for the Fed.",
         "imp": "orta"
       },
       {
         "time": "8 Jan 16:30",
         "event": "US December jobs report",
         "short": "US jobs",
-        "detail": "(Thrive calendar) November unemployment 4.0% (TE).",
+        "detail": "Previous nonfarm payrolls −6K, unemployment 4.0%, hourly earnings 3.0% year on year (Finviz).",
         "why": "The last jobs data before the January Fed decision.",
         "imp": "yüksek"
       },
       {
-        "time": "26–27 Jan (estimated)",
-        "event": "FOMC January meeting",
-        "short": "Fed decision",
-        "detail": "(estimated) Date based on Thrive; the market prices a 25 bp hike at above 80% (TE).",
-        "why": "The first rate decision of 2027.",
-        "imp": "yüksek"
+        "time": "14 Jan, before the US open (estimated time)",
+        "event": "JPMorgan Q4 earnings",
+        "short": "JPMorgan earnings",
+        "detail": "Date 14 January on StockAnalysis; the EPS estimate was not read.",
+        "why": "Opens the bank earnings season and shows credit quality.",
+        "imp": "orta"
       }
     ],
     "sources": [
       {
         "title": "Finviz: Economic calendar (week of 28 December)",
         "url": "https://finviz.com/calendar/economic?dateFrom=2026-12-28",
-        "date": "2026-12-28"
+        "date": "2026-12-29"
+      },
+      {
+        "title": "Finviz: Economic calendar (week of 4 January)",
+        "url": "https://finviz.com/calendar/economic?dateFrom=2027-01-04",
+        "date": "2026-12-29"
       },
       {
         "title": "Thrive in Markets: Calendar, week of 28 December",
         "url": "https://thriveinmarkets.com/calendar/2026-12-28/",
-        "date": "2026-12-28"
+        "date": "2026-12-29"
+      },
+      {
+        "title": "Thrive in Markets: Calendar, week of 4 January",
+        "url": "https://thriveinmarkets.com/calendar/2027-01-04/",
+        "date": "2026-12-29"
+      },
+      {
+        "title": "Federal Reserve: December 2026 calendar",
+        "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+        "date": "2026-12-29"
       },
       {
         "title": "Trading Economics: Week Ahead – 28 December",
@@ -537,146 +552,136 @@
         "date": "2026-12-24"
       },
       {
-        "title": "Federal Reserve: December 2026 calendar",
-        "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
-        "date": "2026-12-28"
-      },
-      {
         "title": "Trading Economics: US stock market",
         "url": "https://tradingeconomics.com/united-states/stock-market",
-        "date": "2026-12-28"
+        "date": "2026-12-29"
       },
       {
         "title": "Trading Economics: US 10-year Treasury yield",
         "url": "https://tradingeconomics.com/united-states/government-bond-yield",
-        "date": "2026-12-28"
+        "date": "2026-12-29"
       },
       {
         "title": "Trading Economics: Japanese yen",
         "url": "https://tradingeconomics.com/japan/currency",
-        "date": "2026-12-28"
+        "date": "2026-12-29"
       },
       {
         "title": "Trading Economics: BIST 100",
         "url": "https://tradingeconomics.com/turkey/stock-market",
-        "date": "2026-12-28"
+        "date": "2026-12-29"
       },
       {
-        "title": "StockAnalysis: Trump chip export bill",
-        "url": "https://stockanalysis.com/news/trump-will-sign-chip-export-bill/",
-        "date": "2026-12-25"
+        "title": "StockAnalysis: NVDA",
+        "url": "https://stockanalysis.com/stocks/nvda/",
+        "date": "2026-12-29"
       },
       {
-        "title": "Al Jazeera: Chip curbs bill – what we know",
-        "url": "https://aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know",
-        "date": "2026-12-25"
-      },
-      {
-        "title": "TheStreet: Stock Market Today 21 December",
-        "url": "https://pro.thestreet.com/stock-market-today/stock-futures-point-to-a-fourth-straight-gain-as-systematic-buyers-step-in",
-        "date": "2026-12-21"
+        "title": "StockAnalysis: JPM",
+        "url": "https://stockanalysis.com/stocks/jpm/",
+        "date": "2026-12-19"
       }
     ]
   },
   "macro": [
     {
       "topic": "Rates and the Fed",
-      "dataDate": "28 December 2026",
+      "dataDate": "29 December 2026",
       "direction": "olumsuz",
-      "reading": "With the December hike the Fed policy rate is 4.00–4.25% (upper bound 4.25%); the market prices the probability of another 25 bp hike at the 26–27 January meeting at above 80% (85% on 24 December) (TE). The December meeting minutes are due at 22:00 Istanbul time on 30 December (Fed).",
-      "impact": "Rising rate expectations weigh on valuations and long-duration growth stocks; short-term Treasury bill yields remain attractive.",
-      "uncertainty": "How firm the January hike and the 2027 path are in the minutes; the January meeting date is from a secondary source (Thrive) and was not confirmed.",
+      "reading": "With the December hike the Fed policy rate is 4.00–4.25%; according to TE the market prices the probability of a 25 bp hike at the 26–27 January meeting at above 80%, and at least two hikes in 2027. The minutes of the 8–9 December meeting are due at 22:00 Istanbul time on 30 December (Fed).",
+      "impact": "Hawkish minutes could weigh on rate-sensitive growth stocks and long-dated bonds; short-term Treasury bill yields remain attractive.",
+      "uncertainty": "How firm the January hike and the 2027 path are in the minutes; the January meeting date is based on Thrive and was not confirmed on the Fed's page.",
       "source": {
         "title": "Trading Economics: US 10-year Treasury yield",
         "url": "https://tradingeconomics.com/united-states/government-bond-yield",
-        "date": "2026-12-28"
+        "date": "2026-12-29"
       }
     },
     {
       "topic": "Bond yields",
-      "dataDate": "28 December 2026",
+      "dataDate": "29 December 2026",
       "direction": "olumsuz",
-      "reading": "On 28 December the 10-year yield was 5.03% (~5.04% intraday), the 2-year 4.86%, the 30-year 5.43%, the 3-month 4.42%; the 10-year TIPS real yield 2.85% (TE).",
-      "impact": "A 10-year yield above 5% and a 2.85% real yield squeeze the equity risk premium; the Cuba strikes and US–China tension capped yields through safe-haven demand.",
-      "uncertainty": "The 7-year Treasury auction on 29 December (previous 4.708%) and jobless claims on 31 December are the things to watch for yields.",
+      "reading": "On 29 December the 10-year yield, at 5.07%, was at its highest since 3 December (October high 5.31%); 2-year 4.87%, 30-year 5.46%, 3-month 4.44%, 10-year TIPS real yield 2.88% (TE). Demand at the 2- and 5-year auctions was moderate.",
+      "impact": "Yields above 5% raise the discount rate for equity valuations and increase the opportunity cost of non-yielding assets such as gold.",
+      "uncertainty": "If the 10-year rises above 5.31% (the October high), equity risk increases; below 4.9% would be a sign of relief.",
       "source": {
         "title": "Trading Economics: US 10-year Treasury yield",
         "url": "https://tradingeconomics.com/united-states/government-bond-yield",
-        "date": "2026-12-28"
+        "date": "2026-12-29"
       }
     },
     {
       "topic": "Inflation",
-      "dataDate": "24 December 2026",
+      "dataDate": "29 December 2026",
       "direction": "olumsuz",
-      "reading": "November core PCE 3.4% year on year (a three-year high), headline PCE 3.8% (forecast 3.7%); November CPI 3.7% (TE, 24 December data).",
-      "impact": "Persistent inflation feeds expectations that the Fed will keep hiking in 2027.",
-      "uncertainty": "December CPI is due in mid-January; record imports and tariffs could push goods inflation up.",
+      "reading": "November core PCE 3.4% year on year (a three-year high), November CPI 3.7% (TE). Breakeven inflation derived from the gap between the 10-year nominal yield and TIPS is about 2.2%.",
+      "impact": "Inflation well above target keeps the Fed tightening.",
+      "uncertainty": "December CPI and PCE data are due in January; the fall in oil (Brent ~$88) could soften headline inflation.",
       "source": {
         "title": "Trading Economics: US 10-year Treasury yield",
         "url": "https://tradingeconomics.com/united-states/government-bond-yield",
-        "date": "2026-12-28"
+        "date": "2026-12-29"
       }
     },
     {
       "topic": "Growth and jobs",
-      "dataDate": "28 December 2026",
+      "dataDate": "29 December 2026",
       "direction": "karışık",
-      "reading": "Weekly jobless claims 181K (forecast 190K), November unemployment 4.0% (TE). The Dallas Fed manufacturing index fell to an eight-month low and the November goods trade deficit hit a record (TE headlines, 28 December).",
-      "impact": "A tight labour market gives the Fed room to hike, while manufacturing and trade data point to slowing growth momentum.",
-      "uncertainty": "Claims on 31 December (forecast 185K) and the December jobs report on 8 January (date according to Thrive).",
+      "reading": "November unemployment 4.0%, November nonfarm payrolls −6K (Finviz previous value); the Dallas Fed manufacturing index is at an eight-month low and the services index at a seven-month low, and November goods imports hit a record (TE headlines). Weekly claims forecast for 31 December 185K (previous 181K).",
+      "impact": "Jobs weakening while inflation stays high: stagflation worries are negative for both stocks and bonds.",
+      "uncertainty": "The December jobs report on 8 January is the last big data release before the January Fed decision.",
       "source": {
-        "title": "Trading Economics: US 10-year Treasury yield",
-        "url": "https://tradingeconomics.com/united-states/government-bond-yield",
-        "date": "2026-12-28"
+        "title": "Trading Economics: US stock market",
+        "url": "https://tradingeconomics.com/united-states/stock-market",
+        "date": "2026-12-29"
       }
     },
     {
       "topic": "Market and AI stocks",
-      "dataDate": "28 December 2026",
-      "direction": "karışık",
-      "reading": "On 28 December the S&P 500 fell 0.2% to ~7,417, the Nasdaq 100 −0.3%, the Dow −57 points; VIX 15.43 (TE CFD data). The chip export bill and the Cuba strikes weighed on AI stocks: Alphabet −0.9%, Meta −1.1%, Micron −1.8%; Broadcom +1.4% (TE, StockAnalysis).",
-      "impact": "The index is more than 5% below its October high (TE weekly preview); chip export curbs are raising volatility in semiconductors.",
-      "uncertainty": "Thin liquidity because of the holidays; the Dow close appears as both 50,451 and 50,484 within TE.",
+      "dataDate": "29 December 2026",
+      "direction": "olumsuz",
+      "reading": "On 29 December the S&P 500 fell 0.3% to ~7,387, the Nasdaq 100 0.6% and the Dow 0.04%; VIX 15.55 (TE CFD data). Alphabet fell 1.6% on reports that Gemini model source code had been stolen; Micron −4.5%, Nvidia −1.2%, Oracle −2.1% (TE).",
+      "impact": "AI security and the chip export bill are weakening tech leadership; the S&P 500 is ~6% below its October record (7,845).",
+      "uncertainty": "AI CEOs are expected to testify before the House of Representatives in February (TE); the chip bill could take effect on 1 January.",
       "source": {
         "title": "Trading Economics: US stock market",
         "url": "https://tradingeconomics.com/united-states/stock-market",
-        "date": "2026-12-28"
+        "date": "2026-12-29"
       }
     },
     {
       "topic": "Dollar and oil",
-      "dataDate": "28 December 2026",
+      "dataDate": "29 December 2026",
       "direction": "karışık",
-      "reading": "The dollar index rose to 106.4 (+0.3%) on news of the Cuba strike; Brent $90.17 (−0.7%), WTI $80.14 (−1.3%) (TE, 28 December). Brent +46.7% year on year.",
-      "impact": "A strong dollar weighs on gold and emerging markets; Brent around $90 supports energy stocks and keeps inflation risk alive.",
-      "uncertainty": "The global oil supply surplus expected for 2027 could pull prices down; attacks in Hormuz are an upside risk.",
+      "reading": "The dollar index, at 106.8 (+0.36%), is near a roughly two-year high; Brent $88.37 (−1.97%; $86.81 in another table on the page), WTI ~$78.6 (TE, 29 December). Brent is up ~44% over the year.",
+      "impact": "A strong dollar weighs on non-US assets and commodities; the pullback in oil is positive for inflation and negative for energy stocks.",
+      "uncertainty": "The TE page gives two different values for Brent; there is a headline about a rise in US inventories, but the figure was not read. A supply surplus is expected next year.",
       "source": {
         "title": "Trading Economics: Brent crude oil",
         "url": "https://tradingeconomics.com/commodity/brent-crude-oil",
-        "date": "2026-12-28"
+        "date": "2026-12-29"
       }
     },
     {
       "topic": "Geopolitics: Iran, Hormuz and Cuba",
-      "dataDate": "28 December 2026",
+      "dataDate": "29 December 2026",
       "direction": "olumsuz",
-      "reading": "On 28 December a tanker was hit by a projectile in the Strait of Hormuz (UKMTO, TE); Iran sees direct talks as pointless unless sanctions are addressed. The US strike on military targets in Cuba was reflected in markets on 28 December (TE); as of 24 December the US press was reporting that strike plans were accelerating (Israel Hayom/Reuters).",
-      "impact": "Geopolitical risk adds a premium to the dollar and oil prices, and pushed tourism (cruise) stocks down (Royal Caribbean −2.3%).",
-      "uncertainty": "The scope and duration of the Cuba operation are unclear; new attacks in Hormuz could take Brent above $95.",
+      "reading": "Tanker attacks continue in Hormuz and off Oman; Iran refuses direct talks until sanctions and the naval blockade are lifted (TE). The US strike on military targets in Cuba and the warning of new action in case of retaliation supported the dollar and yields (TE).",
+      "impact": "A geopolitical risk premium could support oil and gold and increase volatility in risk assets.",
+      "uncertainty": "Disruption to transits through Hormuz could quickly push Brent above $90; day labels in TE news items do not match the dates.",
       "source": {
         "title": "Trading Economics: Brent crude oil",
         "url": "https://tradingeconomics.com/commodity/brent-crude-oil",
-        "date": "2026-12-28"
+        "date": "2026-12-29"
       }
     },
     {
       "topic": "Gold",
-      "dataDate": "29 December 2026",
+      "dataDate": "30 December 2026",
       "direction": "karışık",
-      "reading": "Gold fell 0.9% to ~$3,606 an ounce on 28 December (TE); at 02:49 on 29 December it was $3,604.76, and 5,983.33 TL a gram (+0.27%; Canlıdöviz). According to the WGC, gold was down 16.4% year to date through 30 November (record $5,405; Kitco reports an intraday level above $5,500 in January), central banks bought 675 tonnes in the first nine months, and ETFs took in ~$40 billion in 11 months but saw a $1.6 billion outflow in November (WGC, MiningMX).",
-      "impact": "A 2.85% real rate and a strong dollar are headwinds, while central bank buying and geopolitical risk are supportive. WGC 2027 outlook of 10 December: base case flat, ±5%; −10–15% with higher rates/a stronger dollar, +10–20% if conditions deteriorate.",
-      "uncertainty": "WGC sensitivities: the US 10-year yield rising 50 bp above expectations ≈ −10%, a 2% rise in the dollar ≈ −3%. Levels to watch: $3,500 an ounce (around the November low) and 5,840 TL a gram (2 December low). December ETF flows could not be read.",
+      "reading": "Gold fell 1.5% to ~$3,540 an ounce on 29 December (TE); at 02:49 on 30 December it was $3,541.62 an ounce and 5,891.22 TL a gram (Canlıdöviz). Gram gold was −1.39% on 29 December, −0.74% over the past month and −1.32% year to date. According to the WGC, the ounce price was −16.4% year to date as of 30 November (record close $5,405, above $5,500 intraday in January); central banks bought 675 tonnes in the first nine months, and ETFs took in ~$40 billion in 11 months but saw $1.6 billion of outflows in November (WGC, MiningMX). A 10-year real yield of 2.88% and a dollar index of 106.8 are weighing on it.",
+      "impact": "According to the WGC's sensitivity estimate, every sustained 50 bp unexpected rise in the 10-year yield could lower gold by ~10%, and every 2% rise in the dollar by ~3%; central bank demand and geopolitical risk are offsetting factors. Gold currently reflects rate/dollar pressure more than safe-haven demand for risk assets.",
+      "uncertainty": "WGC 2027 base case flat ±5%, bear case −10%, bull case +10–20% (10 December). To watch: $3,466 an ounce (WGC record low reference) and $3,500; the FOMC minutes and the dollar index. Bank forecasts could not be confirmed.",
       "source": {
         "title": "World Gold Council: Gold Outlook 2027",
         "url": "https://www.gold.org/research/gold-outlook-2027",
@@ -685,41 +690,41 @@
     },
     {
       "topic": "Bitcoin",
-      "dataDate": "29 December 2026",
+      "dataDate": "30 December 2026",
       "direction": "olumsuz",
-      "reading": "Bitcoin was $49,200.68 (+1.0%) at 02:49 Istanbul time on 29 December; it closed 28 December at $48,705 and is down 44.4% year to date (from $87,550; Canlıdöviz). Spot ETFs took in $281.7 million on the last full day, 24 December (IBIT +135.7, FBTC +140.8); net +$7.6 million in the week of 21–24 December, net −$1,092 million over the 10 days of 11–24 December, cumulative $49,148 million since launch (Farside; 28 December row missing). IBIT fell 2.1% to $27.52 on 28 December, −44.5% over one year (StockAnalysis).",
-      "impact": "Although it has recovered from the 5 December low of $40,864, Bitcoin's weakness amid 5% US yields and a strong dollar shows that speculative risk appetite, and appetite for tech stocks, is still limited.",
-      "uncertainty": "Levels to watch: resistance zone $50,300–50,700, support at $47,700 and $44,500. The all-time high, year-to-date ETF flows, the ETFs' average entry price and liquidation data could not be read; no institutional price forecast was used.",
+      "reading": "Bitcoin was $48,128.58 (+0.33%) at 02:49 Istanbul time on 30 December; it closed 29 December at $47,971 (−1.51%), −45.2% from the start of the year ($87,550) and ~51% below the 2026 high of $97,950 (January) (Canlıdöviz). Spot ETFs took in $147.8 million net on 28 December (IBIT +78.1, FBTC +67.6); net +$155.4 million over the five trading days from 21 to 28 December, after outflows dominated from 10 to 23 December; cumulative $49,293 million since launch (Farside; the 29 December row is still empty). Year-to-date ETF flows, the average entry price of ETF investors and liquidation data were not read.",
+      "impact": "Bitcoin staying weak alongside US yields above 5% and a dollar near a two-year high shows that speculative risk appetite is low and that it is moving in the same direction as weakness in tech stocks. Recent ETF inflows suggest selling pressure is easing, but the $40,864 low of 5 December is recent.",
+      "uncertainty": "Levels to watch: support at $46,100 and $44,500, resistance at $50,300–50,700; triggers: the FOMC minutes, whether ETF flows continue, the 10-year yield. The all-time high could not be read; no price target is given.",
       "source": {
-        "title": "Farside: Spot Bitcoin ETF flows",
-        "url": "https://farside.co.uk/btc/",
-        "date": "2026-12-28"
+        "title": "Canlıdöviz: Bitcoin historical data",
+        "url": "https://canlidoviz.com/kripto-paralar/bitcoin/gecmis-veriler",
+        "date": "2026-12-30"
       }
     },
     {
       "topic": "Japan (BoJ, yen and bonds)",
-      "dataDate": "28 December 2026",
-      "direction": "olumsuz",
-      "reading": "In December the BoJ raised its rate to 1.50% by a 7–2 vote (Asada and Sato against); the summary of opinions on 28 December says hikes beyond 1.5% call for a closer assessment of financial conditions (TE). The 10-year JGB is at 2.73%, the 2-year 1.90%, the 30-year 4.04%; USD/JPY 162.6 (~162.8 intraday, near its July low) and the Nikkei closed 28 December down 0.56% at 59,905 (June high 73,007) (TE). National CPI was 2.5% in November and Tokyo core CPI hit an 18-month high in December; the cabinet approved a record ¥151.7 trillion 2027 budget and ¥168.5 trillion of bond issuance (TE).",
-      "impact": "Japan's US Treasury assets were $1,094 billion in October 2026, $106 billion below a year earlier ($1,200 billion) (TIC); rising JGB yields could draw Japanese investors home and put upward pressure on long-term US yields. The weak yen keeps the carry trade (borrowing in yen to buy higher-yielding assets) attractive; a sudden intervention or a surprise BoJ hike could unwind these trades and trigger a sell-off in risk assets.",
-      "uncertainty": "Intervention risk in the USD/JPY 163–165 zone; the January BoJ meeting date and the hike probability priced by the market could not be read. Wage data was not read; the Tokyo exchange is closed on 31 December.",
+      "dataDate": "29 December 2026",
+      "direction": "karışık",
+      "reading": "On 18 December the BoJ raised its rate to 1.50% by a 7–2 vote (the highest since 1995; Asada and Sato wanted a pause); in the summary of opinions some members saw yen weakness as an inflation risk, and it was noted that financial conditions will be watched for further hikes (TE). The 10-year JGB was 2.80% on 29 December (+6.6 bp, a three-week high), 2-year 1.93%, 30-year 4.10%; at 162.74 per dollar the yen is at its weakest in five months (TE). The Nikkei closed 29 December up ~1% at ~60,550 (TE shows different values between 60,463 and 60,756; June high 73,007). National CPI 2.5% (November), Tokyo core CPI at an 18-month high; the cabinet approved a record ¥151.7 trillion 2027 budget.",
+      "impact": "Japan's ownership of US Treasuries was $1,094.0 billion in October 2026, $106 billion less than a year earlier ($1,200.0 billion) (TIC); rising JGB yields could draw Japanese investors home and put upward pressure on US yields. A weak yen keeps the carry trade (borrowing in yen to buy higher-yielding assets) attractive; a sudden yen rally or intervention could trigger selling in risk assets as these trades unwind.",
+      "uncertainty": "To watch: the USD/JPY 165 area and any intervention signal from officials (officials say they watch speed and volatility more than the level), the 10-year JGB at 3%, the January BoJ meeting (date and market hike probability could not be read), wage data (not read).",
       "source": {
         "title": "Trading Economics: Japanese yen",
         "url": "https://tradingeconomics.com/japan/currency",
-        "date": "2026-12-28"
+        "date": "2026-12-29"
       }
     },
     {
       "topic": "Trade and regulation: chip export controls",
-      "dataDate": "28 December 2026",
+      "dataDate": "29 December 2026",
       "direction": "olumsuz",
-      "reading": "The Export Controls Modernization Act (S. 6088) passed Congress unanimously; it bans licensing the most powerful AI chips to China, requires location verification and gives allies 150 days to align equipment restrictions (StockAnalysis, Al Jazeera). According to TE, Trump said he will let the bill become law without his signature; China warned of 'resolute countermeasures' and is considering a ban on rare earth exports (as reported by Reuters).",
-      "impact": "Equipment makers (Applied Materials' China revenue was $9.33 billion in fiscal 2026, 27% of revenue) and memory/Japanese equipment stocks are the most sensitive group; Nvidia's expectations from China are already low.",
-      "uncertainty": "When the bill takes effect (veto/signature deadline 1 January) and the scope of China's retaliation; the US–China trade truce has been extended to 10 July 2027.",
+      "reading": "The veto/signature deadline for Congress's chip export bill runs out on 1 January; Trump said he will let the bill become law without his signature (CNBC headline, StockAnalysis news list). The law could limit China sales by companies such as Nvidia and Micron; Invezz speaks of a '1 January test' for Nvidia.",
+      "impact": "The risk to the China share of semiconductor revenue and possible Chinese countermeasures (rare earths) are increasing volatility in chip stocks; some commentary sees Broadcom as relatively resilient to the restrictions (Invezz).",
+      "uncertainty": "Implementation details, the compliance period for allies and China's response are uncertain; the detailed text of the bill could not be read.",
       "source": {
-        "title": "StockAnalysis: Trump chip export bill",
-        "url": "https://stockanalysis.com/news/trump-will-sign-chip-export-bill/",
-        "date": "2026-12-25"
+        "title": "StockAnalysis: NVDA",
+        "url": "https://stockanalysis.com/stocks/nvda/",
+        "date": "2026-12-29"
       }
     }
   ],
@@ -727,44 +732,44 @@
     {
       "sector": "Hyperscalers / software and platforms",
       "confidence": "orta",
-      "bull": "Alphabet (forward P/E 21.1, revenue +22.2%) and Microsoft (forward P/E 22.3) offer strong cash flow and AI demand at reasonable valuations; average analyst targets are 35–37% higher (StockAnalysis, 28 December).",
-      "bear": "Yields above 5% lower the present value of long-dated cash flows; the report that OpenAI burned $13.5 billion in a quarter and fell short of its revenue targets raises questions about the return on AI spending.",
-      "indicators": "10-year yield (5.03%), cloud growth rates, late-January earnings, OpenAI funding."
+      "bull": "Alphabet (forward P/E 21.3, revenue +22.2%) and Microsoft (forward P/E 22.5) offer strong cash flow at reasonable valuations; Amazon is near its high and analyst targets are 19–38% higher (StockAnalysis).",
+      "bear": "Yields above 5% lower the value of long-dated cash flows; the Gemini source code leak at Alphabet and congressional testimony in February have brought AI security risk to the fore (TE).",
+      "indicators": "10-year yield (5.07%), cloud growth rates, late-January to early-February earnings, AI security regulation."
     },
     {
       "sector": "AI semiconductors and memory",
       "confidence": "düşük",
-      "bull": "Nvidia's forward P/E of 9.8 is historically low, Broadcom revenue +66.7%; SOXQ +0.8% on 28 December (StockAnalysis).",
-      "bear": "Chip and equipment curbs on China are becoming law; China's rare earth retaliation could hit the supply chain. SOXQ is 11% below its 200-day average ($87.1).",
-      "indicators": "The bill taking effect, China's retaliation, Korea's December exports (a memory gauge), Micron prices."
+      "bull": "Nvidia (forward P/E 9.8) and Micron (forward P/E 4.0) trade at very low valuations with strong earnings growth (StockAnalysis).",
+      "bear": "The chip export bill, expected to take effect on 1 January, could limit China sales; Micron fell 4.5% on 29 December and the sector is below its 200-day average (TE, SwingTradeBot).",
+      "indicators": "Implementation of the chip bill and China's response, memory prices, hyperscaler capex guidance."
     },
     {
-      "sector": "Health care",
+      "sector": "Healthcare",
       "confidence": "orta",
-      "bull": "Eli Lilly's oral GLP-1 pill Foundayo won US and EU approval; XLV is low-cost (0.08%) and at $181.35 close to its 52-week high ($192.3) (StockAnalysis).",
-      "bear": "Lilly's 16.3% weight in XLV means high concentration; drug pricing policy risk.",
-      "indicators": "GLP-1 prescription data, drug pricing regulation, Lilly earnings."
+      "bull": "Lilly's new oral obesity/diabetes drug approvals and the defensive nature of XLV; XLV +17.65% over one year (StockAnalysis).",
+      "bear": "Drug pricing policy risk and Lilly's high valuation (forward P/E 27.7).",
+      "indicators": "Foundayo launch data, drug pricing regulation, February earnings."
     },
     {
       "sector": "Financials / banks",
       "confidence": "orta",
-      "bull": "A high, positive though not steep yield curve supports net interest income; JPMorgan is flat around $311 (TE).",
-      "bear": "Weakening manufacturing and high rates could hurt credit quality.",
-      "indicators": "Yield curve (10-year − 3-month ≈ 0.6 points), credit spreads, mid-January bank earnings."
+      "bull": "Net interest income is strong with high rates; JPM is reasonably valued at a forward P/E of 12.1 (StockAnalysis).",
+      "bear": "A weakening labour market (November −6K) could hurt credit quality; JPM strategists pointed to a risk of an earnings decline in 2027.",
+      "indicators": "Bank earnings starting on 14 January, credit spreads, the yield curve."
     },
     {
       "sector": "Energy",
-      "confidence": "orta",
-      "bull": "Brent is around $90 and the geopolitical risk premium persists; XLE +44.7% over one year, Exxon +0.8% on 28 December (StockAnalysis, TE).",
-      "bear": "The global supply surplus expected in 2027 and possible Iran talks could push prices down.",
-      "indicators": "Brent $85–95 range, Hormuz incidents, OPEC+ decisions, EIA inventories."
+      "confidence": "düşük",
+      "bull": "Tanker attacks in Hormuz and Iran–US tensions provide a risk premium; XLE +42.9% over one year (StockAnalysis, TE).",
+      "bear": "Brent has fallen from its high to $88 and a supply surplus is expected for 2027; headline about a rise in US inventories (TE).",
+      "indicators": "Brent, Hormuz transits, OPEC+ decisions, EIA inventories."
     },
     {
       "sector": "Consumer staples and defensives",
       "confidence": "orta",
-      "bull": "Costco is cutting prices with a tariff refund ($489 million) and beat Q1 expectations (StockAnalysis).",
-      "bear": "Expensive at a forward P/E of 45.9; valuation pressure in a high-yield environment.",
-      "indicators": "Monthly sales data, consumer confidence, real wages."
+      "bull": "Companies with stable cash flow such as Costco are resilient to stagflation risk; tariff refunds allow price cuts.",
+      "bear": "Valuations are very high (Costco forward P/E ~46) and bond yields above 5% compete with dividend stocks.",
+      "indicators": "December retail data, consumer confidence, real wages."
     }
   ]
 }

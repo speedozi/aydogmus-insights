@@ -185,6 +185,7 @@ details summary{cursor:pointer;font-weight:600}
     <button class="tab" role="tab" data-k="makro" data-i18n="tabMakro">Makro</button>
     <button class="tab" role="tab" data-k="sektor" data-i18n="tabSektor">Sektörler</button>
     <button class="tab" role="tab" data-k="risk" data-i18n="tabRisk">Piyasa riski</button>
+    <button class="tab" role="tab" data-k="tahmin" data-i18n="tabTahmin">2027 Tahminleri</button>
   </nav>
   <main id="pane" class="pane">__STATIC_HTML__</main>
 
@@ -195,6 +196,7 @@ details summary{cursor:pointer;font-weight:600}
 <script id="ozet-en-data" type="application/json">__OZET_EN_JSON__</script>
 <script id="risk-data" type="application/json">__RISK_JSON__</script>
 <script id="risk-en-data" type="application/json">__RISK_EN_JSON__</script>
+<script id="tahmin-data" type="application/json">__TAHMIN_JSON__</script>
 <script>
 (() => {
 "use strict";
@@ -211,7 +213,7 @@ const T = {
   loc:"tr-TR", home:"← aydogmus.org", eyebrow:"Araştırma notları · ABD piyasaları", title:"Piyasa Notları", docTitle:"Piyasa Notları · aydogmus.org",
   sub:"Makro, sektör, hisse ve ETF taramasının günlük özeti ile ABD hisse piyasası için risk ölçümü. Claude ile web kaynaklarından derlenir ve hafta içi her sabah güncellenir.",
   disc:"<b>Yatırım tavsiyesi değildir.</b> Bu sayfa kişisel araştırma notlarıdır; kimsenin finansal durumu dikkate alınmadan hazırlanır. Etiketler (AL adayı, TAKİP ET, STAR adayı, YETERSİZ VERİ) aracın kendi araştırma sınıflarıdır, alım-satım önerisi değildir. Veriler hatalı veya eski olabilir; kaynaklarını kontrol edin.",
-  stDate:"Araştırma tarihi", stCut:"Veri kapsamı", stRisk:"Risk ölçümü", tabOzet:"Özet", tabRisk:"Piyasa riski", tabMakro:"Makro", tabSektor:"Sektörler", built:"Son yayın: ",
+  stDate:"Araştırma tarihi", stCut:"Veri kapsamı", stRisk:"Risk ölçümü", tabOzet:"Özet", tabRisk:"Piyasa riski", tabMakro:"Makro", tabSektor:"Sektörler", tabTahmin:"2027 Tahminleri", built:"Son yayın: ",
   mkTitle:"Makro görünüm", mkSub:"ABD piyasalarını etkileyen başlıca makro konular; yön, konunun ABD hisseleri için şu anki etkisidir.", mkReading:"Okuma", mkImpact:"Etkisi", mkUnc:"Belirsizlik ve izlenecekler",
   dirs:{olumlu:"Olumlu", olumsuz:"Olumsuz", "karışık":"Karışık"}, noMakro:"Bu analizde makro bölümü yok.",
   scTitle:"Sektörler", scSub:"Öne çıkan sektörler için olumlu ve olumsuz görüş. Güven, görüşün dayandığı verinin gücünü gösterir.", scBull:"Olumlu görüş", scBear:"Olumsuz görüş", scInd:"İzlenecek göstergeler", scConf:"Güven",
@@ -244,7 +246,7 @@ const T = {
   loc:"en-US", home:"← aydogmus.org", eyebrow:"Research notes · US markets", title:"Market Notes", docTitle:"Market Notes · aydogmus.org",
   sub:"A daily summary of a macro, sector, stock and ETF screen, plus a risk gauge for the US stock market. Compiled from web sources with Claude and updated every weekday morning.",
   disc:"<b>Not investment advice.</b> These are personal research notes, prepared without regard to anyone's financial situation. The labels (Buy candidate, Watch, Star candidate, Insufficient data) are the tool's own research classes, not recommendations to buy or sell. Data may be wrong or out of date; check the sources.",
-  stDate:"Research date", stCut:"Data as of", stRisk:"Risk reading", tabOzet:"Summary", tabRisk:"Market risk", tabMakro:"Macro", tabSektor:"Sectors", built:"Last published: ",
+  stDate:"Research date", stCut:"Data as of", stRisk:"Risk reading", tabOzet:"Summary", tabRisk:"Market risk", tabMakro:"Macro", tabSektor:"Sectors", tabTahmin:"2027 Forecasts", built:"Last published: ",
   mkTitle:"Macro view", mkSub:"The main macro themes moving US markets; the direction is the theme's current effect on US stocks.", mkReading:"Reading", mkImpact:"Impact", mkUnc:"Uncertainty and what to watch",
   dirs:{olumlu:"Positive", olumsuz:"Negative", "karışık":"Mixed"}, noMakro:"This analysis has no macro section.",
   scTitle:"Sectors", scSub:"The bull and bear case for the sectors in focus. Confidence reflects how strong the supporting data is.", scBull:"Bull case", scBear:"Bear case", scInd:"Indicators to watch", scConf:"Confidence",
@@ -582,8 +584,145 @@ function renderSektor(){
     ${oz.disclaimer ? `<p class="foot">${esc(oz.disclaimer)}</p>` : ""}`;
 }
 
+/* ---------- 2027 year-end forecasts (shared by the radar and aydogmus.org/insights) ----------
+   fcRender(doc, cur, fin, lang) returns the tab's HTML.
+   doc  = frozen forecasts (forecasts/2027), cur = latest values (forecasts/current), fin = end-2027 actuals (forecasts/final2027) or null.
+   Every value from the data is escaped before it joins the HTML. */
+const FC = (() => {
+const L = {
+ tr: {loc:"tr-TR", frozen:"Sabitlendi", base:"Başlangıç", baseD:"31 Ara 2026", cur:"Güncel", avg:"Kurum ortalaması", med:"Medyan", range:"Aralık", n:k => `${k} kurum`,
+  expChg:"Başlangıca göre beklenen", toGo:"Güncelin ortalamaya uzaklığı", toGoShort:"Ortalamaya kalan", bp:"bp",
+  head:["Kurum","Bölge","Tahmin","Vade","Tarih","Başlangıca göre","Güncele göre"], headFin:"2027 sonu hatası",
+  sumTitle:"Özet tablo", sumHead:["Varlık","Başlangıç","Kurum ortalaması","Medyan","Güncel","Ortalamaya kalan"],
+  ref:"Referans, ortalamaya girmez", excl:"Ortalamaya girmez", src:"Kaynak", noCur:"Güncel değer henüz gelmedi; ilk sabah güncellemesinde görünür.",
+  curNote:(d) => `Güncel değerler: ${d}`, noDoc:"Tahmin verisi henüz yüklenmedi.",
+  legBase:"Başlangıç", legCur:"Güncel", legAvg:"Ortalama", legFin:"2027 sonu",
+  hor:{yil_sonu:"Yıl sonu", "4c":"4. çeyrek", "12ay":"12 ay", yil_ortasi:"2027 ortası", turetilmis:"Türetilmiş"},
+  reg:{ABD:"ABD", Avrupa:"Avrupa", Asya:"Asya", Kanada:"Kanada", Anket:"Anket", Kamu:"Kamu"},
+  cardTitle:"2027 sonunda kim tutturdu?", cardWait:"31 Aralık 2027'den sonra her kurumun hatası burada hesaplanır ve kurumlar ortalama sapmaya göre sıralanır.",
+  cardHead:["Sıra","Kurum","Tahmin sayısı","Ortalama sapma"], cardNote:"Sapma, tahminin gerçekleşen değerden yüzde farkının mutlak değeridir; faizde baz puan değil yüzde kullanılır.",
+  closest:"En yakın"},
+ en: {loc:"en-US", frozen:"Frozen", base:"Start", baseD:"31 Dec 2026", cur:"Current", avg:"Institution average", med:"Median", range:"Range", n:k => `${k} institutions`,
+  expChg:"Expected change from start", toGo:"Current level's distance to the average", toGoShort:"Distance to average", bp:"bp",
+  head:["Institution","Region","Forecast","Horizon","Date","Vs start","Vs current"], headFin:"End-2027 error",
+  sumTitle:"Summary", sumHead:["Asset","Start","Institution average","Median","Current","Distance to average"],
+  ref:"Reference, not averaged", excl:"Not averaged", src:"Source", noCur:"No current value yet; it appears after the first morning update.",
+  curNote:(d) => `Current values: ${d}`, noDoc:"No forecast data loaded yet.",
+  legBase:"Start", legCur:"Current", legAvg:"Average", legFin:"End-2027",
+  hor:{yil_sonu:"Year-end", "4c":"Q4", "12ay":"12 months", yil_ortasi:"Mid-2027", turetilmis:"Derived"},
+  reg:{ABD:"US", Avrupa:"Europe", Asya:"Asia", Kanada:"Canada", Anket:"Survey", Kamu:"Public agency"},
+  cardTitle:"Who called it at the end of 2027?", cardWait:"After 31 December 2027, each institution's error is calculated here and institutions are ranked by average deviation.",
+  cardHead:["Rank","Institution","Forecasts","Average deviation"], cardNote:"Deviation is the absolute percentage difference between the forecast and the actual value; for the yield it is a percentage, not basis points.",
+  closest:"Closest"}
+};
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const arr = v => Array.isArray(v) ? v : [];
+const tx = (o, lg) => (o && typeof o === "object") ? (o[lg] ?? o.tr ?? "") : (o ?? "");
+function num(v, d, lg){ return (v===null||v===undefined||!isFinite(v)) ? "—" : Number(v).toLocaleString(L[lg].loc, {minimumFractionDigits:d, maximumFractionDigits:d}); }
+function pct(v, lg, sign=true){ if (v===null||v===undefined||!isFinite(v)) return "—"; const s = (sign && v > 0 ? "+" : "") + num(v, 1, lg); return lg === "tr" ? (v < 0 ? "−%" + num(Math.abs(v),1,lg) : (sign && v > 0 ? "+%" : "%") + num(Math.abs(v),1,lg)) : s + "%"; }
+const chg = (to, from) => (ok(to) && ok(from) && from) ? (to / from - 1) * 100 : null;
+function dt(iso, lg){ if (!iso) return ""; const m = String(iso).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/); if (!m) return esc(iso);
+  try { const d = new Date(Date.UTC(+m[1], +m[2]-1, m[3] ? +m[3] : 15)); return d.toLocaleDateString(L[lg].loc, m[3] ? {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"} : {month:"short", year:"numeric", timeZone:"UTC"}); } catch { return esc(iso); } }
+const col = () => "inherit";
+const ok = v => typeof v === "number" && Number.isFinite(v);
+function link(s, lg){ if (!s) return ""; const t = esc(s.title || s.url || ""); return (s.url && /^https:\/\//.test(s.url)) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">${t}</a>` : t; }
+function inAvg(f){ return !f.ref && !f.excl && isFinite(f.value); }
+function stats(a){ const v = arr(a.forecasts).filter(inAvg).map(f => +f.value).sort((x,y)=>x-y); if (!v.length) return null;
+  const avg = v.reduce((t,x)=>t+x,0)/v.length, med = v.length % 2 ? v[(v.length-1)/2] : (v[v.length/2-1]+v[v.length/2])/2; return {avg, med, min:v[0], max:v[v.length-1], n:v.length}; }
+function bar(a, s, curV, finV, lg){
+  const t = L[lg], pts = [a.base && a.base.value, s.min, s.max, curV, finV].filter(ok);
+  let lo = Math.min(...pts), hi = Math.max(...pts); const pad = (hi - lo) * 0.06 || Math.abs(hi) * 0.02 || 1; lo -= pad; hi += pad;
+  const x = v => ((v - lo) / (hi - lo) * 100).toFixed(2);
+  const dots = arr(a.forecasts).filter(inAvg).map(f => `<i class="fcdot" style="left:${x(+f.value)}%" title="${esc(f.inst)}: ${esc(num(+f.value, a.dec, lg))}"></i>`).join("");
+  const mk = (v, cls, lab) => ok(v) ? `<span class="fcmk ${cls}" style="left:${x(v)}%" title="${esc(lab)}: ${esc(num(v, a.dec, lg))}"></span>` : "";
+  const leg = (v, cls, lab) => ok(v) ? `<span><i class="fclg ${cls}"></i>${esc(lab)} <b class="mono">${esc(num(v, a.dec, lg))}</b></span>` : "";
+  return `<div class="fcbar" role="img" aria-label="${esc(t.range)} ${esc(num(s.min,a.dec,lg))} – ${esc(num(s.max,a.dec,lg))}">
+    <div class="fcrange" style="left:${x(s.min)}%;width:${(x(s.max)-x(s.min)).toString()}%"></div>${dots}
+    ${mk(a.base && a.base.value, "b", t.legBase)}${mk(s.avg, "a", t.legAvg)}${mk(curV, "c", t.legCur)}${mk(finV, "f", t.legFin)}</div>
+    <div class="fcleg">${leg(a.base && a.base.value, "b", t.legBase)}${leg(s.avg, "a", t.legAvg)}${leg(curV, "c", t.legCur)}${leg(finV, "f", t.legFin)}<span><i class="fclg d"></i>${esc(t.range)} ${esc(num(s.min, a.dec, lg))} – ${esc(num(s.max, a.dec, lg))}</span></div>`;
+}
+function render(doc, cur, fin, lg){
+  lg = L[lg] ? lg : "tr"; const t = L[lg];
+  if (!doc || !arr(doc.assets).length) return `<div class="card"><p class="muted">${t.noDoc}</p></div>`;
+  const cv = k => cur && cur.values && cur.values[k] && ok(+cur.values[k].value) && cur.values[k].value !== null ? +cur.values[k].value : null;
+  const fv = k => fin && fin.values && fin.values[k] && ok(+fin.values[k].value) && fin.values[k].value !== null ? +fin.values[k].value : null;
+  const rows = doc.assets.map(a => {
+    const s = stats(a); if (!s) return "";
+    const c = cv(a.key), b = a.base && a.base.value;
+    return `<tr><td><a href="#fc-${esc(a.key)}" data-fcjump="${esc(a.key)}">${esc(tx(a.name, lg))}</a></td><td class="num">${num(b, a.dec, lg)}</td>
+      <td class="num"><b>${num(s.avg, a.dec, lg)}</b><span class="small" style="color:${col(chg(s.avg,b))}">${pct(chg(s.avg, b), lg)}</span></td>
+      <td class="num">${num(s.med, a.dec, lg)}</td><td class="num">${c === null ? "—" : num(c, a.dec, lg)}</td>
+      <td class="num">${c === null ? "—" : pct(chg(s.avg, c), lg)}${a.kind === "rate" && c !== null ? `<span class="small">${num((s.avg - c) * 100, 0, lg)} ${t.bp}</span>` : ""}</td></tr>`;
+  }).join("");
+  const cards = doc.assets.map(a => {
+    const s = stats(a); if (!s) return "";
+    const b = a.base && a.base.value, c = cv(a.key), f = fv(a.key), cd = cur && cur.values && cur.values[a.key] ? cur.values[a.key] : null;
+    const list = [...arr(a.forecasts)].sort((x, y) => (x.ref||x.excl ? 1 : 0) - (y.ref||y.excl ? 1 : 0) || (+y.value) - (+x.value));
+    const closest = f !== null ? list.filter(inAvg).reduce((m, r) => Math.abs(r.value - f) < Math.abs(m.value - f) ? r : m, list.filter(inAvg)[0]) : null;
+    const trs = list.map(r => {
+      const muted = r.ref || r.excl, vb = chg(+r.value, b), vc = c === null ? null : chg(+r.value, c), err = f === null ? null : Math.abs(chg(+r.value, f));
+      const tag = r.ref ? `<span class="small">${t.ref}</span>` : r.excl ? `<span class="small">${t.excl}: ${esc(tx(r.excl, lg))}</span>` : "";
+      return `<tr${muted ? ' class="fcmuted"' : ""}><td><b>${esc(r.inst)}</b>${r.note ? `<span class="small">${esc(tx(r.note, lg))}</span>` : ""}${tag}${closest === r ? ` <span class="dir pos">${t.closest}</span>` : ""}</td>
+        <td>${esc(t.reg[r.region] || r.region || "")}</td><td class="num"><b>${num(+r.value, a.dec, lg)}</b></td><td>${esc(t.hor[r.h] || r.h || "")}</td><td class="mono" style="font-size:12px">${dt(r.date, lg)}</td>
+        <td class="num" style="color:${col(vb)}">${pct(vb, lg)}</td><td class="num">${pct(vc, lg)}${a.kind === "rate" && c !== null ? `<span class="small">${num((+r.value - c) * 100, 0, lg)} ${t.bp}</span>` : ""}</td>
+        ${f !== null ? `<td class="num">${pct(err, lg, false)}</td>` : ""}<td style="font-size:12px">${link(r.source, lg)}</td></tr>`;
+    }).join("");
+    const head = [...t.head, ...(f !== null ? [t.headFin] : []), t.src];
+    return `<section class="card fccard" id="fc-${esc(a.key)}">
+      <div class="head"><h3>${esc(tx(a.name, lg))} <span class="muted" style="font-weight:400;font-size:13px">${esc(tx(a.unit, lg))}</span></h3><span class="mono muted" style="font-size:12px">${t.n(s.n)}</span></div>
+      <div class="fckv">
+        <div><span class="eyebrow">${t.base} · ${t.baseD}</span><b class="mono">${num(b, a.dec, lg)}</b></div>
+        <div><span class="eyebrow">${t.avg}</span><b class="mono">${num(s.avg, a.dec, lg)}</b><span class="small" style="color:${col(chg(s.avg,b))}">${t.expChg} ${pct(chg(s.avg, b), lg)}</span></div>
+        <div><span class="eyebrow">${t.med} · ${t.range}</span><b class="mono">${num(s.med, a.dec, lg)}</b><span class="small">${num(s.min, a.dec, lg)} – ${num(s.max, a.dec, lg)}</span></div>
+        <div><span class="eyebrow">${t.cur}${cd && cd.date ? " · " + dt(cd.date, lg) : ""}</span><b class="mono">${c === null ? "—" : num(c, a.dec, lg)}</b>${c === null ? `<span class="small">${t.noCur}</span>` : `<span class="small">${t.toGoShort} ${pct(chg(s.avg, c), lg)}${a.kind === "rate" ? ` (${num((s.avg - c) * 100, 0, lg)} ${t.bp})` : ""}</span>`}</div>
+        ${f !== null ? `<div><span class="eyebrow">${t.legFin}</span><b class="mono">${num(f, a.dec, lg)}</b></div>` : ""}
+      </div>
+      ${bar(a, s, c, f, lg)}
+      ${a.note ? `<p class="muted" style="font-size:12.5px">${esc(tx(a.note, lg))}</p>` : ""}
+      <div class="tablewrap"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${trs}</tbody></table></div>
+    </section>`;
+  }).join("");
+  let card = `<div class="card"><h3>${t.cardTitle}</h3><p class="muted" style="font-size:13px">${t.cardWait}</p></div>`;
+  if (fin && fin.values){
+    const m = new Map();
+    for (const a of doc.assets){ const f = fv(a.key); if (f === null) continue;
+      for (const r of arr(a.forecasts).filter(inAvg)){ const e = Math.abs(chg(+r.value, f)); const o = m.get(r.inst) || {inst:r.inst, n:0, sum:0}; o.n++; o.sum += e; m.set(r.inst, o); } }
+    const ranked = [...m.values()].map(o => ({...o, avg:o.sum/o.n})).sort((x,y) => x.avg - y.avg);
+    card = `<div class="card"><h3>${t.cardTitle}</h3><div class="tablewrap"><table><thead><tr>${t.cardHead.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${ranked.map((o,i) => `<tr><td class="num">${i+1}</td><td><b>${esc(o.inst)}</b></td><td class="num">${o.n}</td><td class="num">${pct(o.avg, lg, false)}</td></tr>`).join("")}</tbody></table></div><p class="muted" style="font-size:12px">${t.cardNote}</p></div>`;
+  }
+  return `<div class="card fcintro"><span class="eyebrow">${t.frozen} · ${esc(tx(doc.frozenLabel, lg))}</span><h2>${esc(tx(doc.title, lg))}</h2>
+      <p>${esc(tx(doc.intro, lg))}</p><p class="muted" style="font-size:12.5px">${esc(tx(doc.method, lg))}</p>
+      <p class="mono muted" style="font-size:12px">${cur && cur.asOf ? esc(t.curNote(dt(cur.asOf, lg))) : esc(t.noCur)}</p></div>
+    <div class="card"><h3>${t.sumTitle}</h3><div class="tablewrap"><table><thead><tr>${t.sumHead.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>
+    ${card}${cards}`;
+}
+const CSS = `.fckv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.fckv>div{display:flex;flex-direction:column;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.fckv b{font-size:17px}
+.fcbar{position:relative;height:30px;margin:14px 6px 4px;border-bottom:2px solid var(--line)}
+.fcrange{position:absolute;bottom:-2px;height:8px;background:color-mix(in srgb,var(--accent) 22%,transparent);border-radius:4px}
+.fcdot{position:absolute;bottom:-1px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--accent);opacity:.75}
+.fcmk{position:absolute;bottom:-2px;width:0;height:26px;border-left:3px solid var(--muted);margin-left:-1px}
+.fcmk.a{border-color:var(--accent)} .fcmk.c{border-color:var(--takip)} .fcmk.f{border-color:var(--al)}
+.fcleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.fcleg b{color:var(--ink);font-weight:500}
+.fclg{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--muted)}
+.fclg.a{background:var(--accent)} .fclg.c{background:var(--takip)} .fclg.f{background:var(--al)} .fclg.d{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+tr.fcmuted td{opacity:.62}
+.fccard td .small{font-size:12px;color:var(--muted);display:block;margin-top:2px}
+td.num .small{display:block;font-size:11.5px}`;
+return {render, CSS, stats};
+})();
+const TAHMIN = read("tahmin-data");
+try { document.head.insertAdjacentHTML("beforeend", "<style>" + FC.CSS + "</style>"); } catch {}
+function renderTahmin(){ const t = TAHMIN || {}; $("pane").innerHTML = FC.render(t.doc, t.current, t.final, lang); }
+$("pane").addEventListener("click", e => {
+  const j = e.target.closest("[data-fcjump]"); if (!j || tab !== "tahmin") return;
+  e.preventDefault(); const el = document.getElementById("fc-" + j.dataset.fcjump); if (el && el.scrollIntoView) el.scrollIntoView({block:"start", behavior:"smooth"});
+});
+
 /* ---------- boot ---------- */
-const TABS = ["ozet","makro","sektor","risk"];
+const TABS = ["ozet","makro","sektor","risk","tahmin"];
 let tab = TABS.includes((location.hash || "").replace("#","")) ? location.hash.replace("#","") : "ozet";
 function render(){
   const t = L(), oz = OZ(), rk = RISK();
@@ -596,7 +735,7 @@ function render(){
   $("stCut").innerHTML = oz && oz.dataCutoff ? ltxt(oz.dataCutoff) : "—";
   $("stRisk").textContent = rk[0] ? (rk[0].asOf || fmtDate(rk[0].createdAt)) : "—";
   $("built").textContent = t.built + fmtDate(BUILT);
-  if (tab === "risk") renderRisk(); else if (tab === "makro") renderMakro(); else if (tab === "sektor") renderSektor(); else renderOzet();
+  if (tab === "tahmin") renderTahmin(); else if (tab === "risk") renderRisk(); else if (tab === "makro") renderMakro(); else if (tab === "sektor") renderSektor(); else renderOzet();
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = b.dataset.k; try { history.replaceState(null, "", location.pathname + location.search + "#" + tab); } catch {} render(); });
 document.querySelector(".lang").addEventListener("click", e => {

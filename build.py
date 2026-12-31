@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build index.html (Turkish, /insights/) and en/index.html (English, /insights/en/) from src/template.html and the Turkish + English data files:
-data/ozet.json, data/ozet.en.json, data/risk.json, data/risk.en.json.
+data/ozet.json, data/ozet.en.json, data/risk.json, data/risk.en.json and data/tahmin2027.json (bilingual, frozen
+end-2027 forecasts plus the latest values).
 
 Checks the data before publishing:
   * both files parse and have the fields the page needs;
@@ -51,6 +52,28 @@ ITEM_KEYS = {"time", "event", "short", "detail", "why", "imp"}
 RISK_KEYS = {"id", "createdAt", "asOf", "summary", "context", "indicators"}
 IND_KEYS = {"value", "date", "prev", "prevDate", "note", "calc", "source"}
 SRC_KEYS = {"title", "url", "date"}
+FC_DOC_KEYS = {"id", "title", "frozenAt", "frozenLabel", "intro", "method", "assets"}
+FC_ASSET_KEYS = {"key", "name", "unit", "dec", "kind", "base", "note", "forecasts"}
+FC_ROW_KEYS = {"inst", "region", "value", "h", "date", "source", "note", "ref", "excl"}
+
+
+def clean_tahmin(t):
+    """Frozen forecasts: only allow-listed fields; numbers must be numbers."""
+    t = t or {}
+    doc = pick(t.get("doc") or {}, FC_DOC_KEYS)
+    assets = []
+    for a in doc.get("assets") or []:
+        a = pick(a, FC_ASSET_KEYS)
+        b = a.get("base") or {}
+        a["base"] = {"value": b.get("value"), "date": b.get("date"), "source": src(b.get("source"))}
+        a["forecasts"] = [{**pick(f, FC_ROW_KEYS), "source": src(f.get("source"))} for f in a.get("forecasts") or [] if isinstance(f, dict)]
+        assets.append(a)
+    doc["assets"] = assets
+    def vals(x):
+        x = x or {}
+        return {"asOf": x.get("asOf"), "values": {k: {"value": v.get("value"), "date": v.get("date"), "source": src(v.get("source"))}
+                                                   for k, v in (x.get("values") or {}).items() if isinstance(v, dict)}} if x else None
+    return {"doc": doc, "current": vals(t.get("current")), "final": vals(t.get("final"))}
 
 
 def pick(d, keys):
@@ -157,6 +180,11 @@ def load(name):
     return json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
 
 
+def load_opt(name):
+    f = ROOT / "data" / name
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
 def risk_list(x):
     x = x if isinstance(x, list) else [x]
     x.sort(key=lambda r: str(r.get("createdAt", "")), reverse=True)
@@ -167,6 +195,22 @@ def main():
     errors = []
     oz = {"tr": clean_ozet(load("ozet.json")), "en": clean_ozet(load("ozet.en.json"))}
     rk = {"tr": risk_list(load("risk.json")), "en": risk_list(load("risk.en.json"))}
+    th = clean_tahmin(load_opt("tahmin2027.json"))
+    num_ok = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    for a in th["doc"].get("assets", []):
+        if not num_ok((a.get("base") or {}).get("value")):
+            errors.append(f"tahmin: {a.get('key')} başlangıç değeri sayı değil")
+        for f in a.get("forecasts", []):
+            if not num_ok(f.get("value")):
+                errors.append(f"tahmin: {a.get('key')} / {f.get('inst')} tahmini sayı değil")
+    for blk in ("current", "final"):
+        for k, v in ((th.get(blk) or {}).get("values") or {}).items():
+            if v.get("value") is not None and not num_ok(v.get("value")):
+                errors.append(f"tahmin {blk}: {k} değeri sayı değil")
+    for path, s in strings(th, "tahmin"):
+        m = PRIVATE_RE.search(s)
+        if m:
+            errors.append(f"Gizli içerik şüphesi ({m.group(0)!r}) → {path}: {s[:120]}")
 
     for lg in ("tr", "en"):
         o, r = oz[lg], rk[lg]
@@ -213,7 +257,7 @@ def main():
     pages = {}
     for lg, pg in PAGES.items():
         tokens = {"__OZET_JSON__": embed(oz["tr"]), "__OZET_EN_JSON__": embed(oz["en"]),
-                  "__RISK_JSON__": embed(rk["tr"]), "__RISK_EN_JSON__": embed(rk["en"]), "__BUILT_AT__": built,
+                  "__RISK_JSON__": embed(rk["tr"]), "__RISK_EN_JSON__": embed(rk["en"]), "__TAHMIN_JSON__": embed(th), "__BUILT_AT__": built,
                   "__STATIC_HTML__": static_html(oz[lg], rk[lg], lg)}
         page_tokens = {"__PAGE_LANG__": lg, "__PAGE_TITLE__": pg["title"], "__PAGE_DESC__": pg["desc"],
                        "__PAGE_OGDESC__": pg["ogdesc"], "__PAGE_URL__": pg["url"], "__PAGE_LOCALE__": pg["locale"],
@@ -237,7 +281,7 @@ def main():
         PAGES[lg]["out"].parent.mkdir(parents=True, exist_ok=True)
         PAGES[lg]["out"].write_text(html, encoding="utf-8")
     html = pages["tr"]
-    print(f"index.html ve en/index.html yazıldı ({len(html):,} bayt): özet {oz['tr'].get('researchDate')}, risk {rk['tr'][0].get('asOf')}, {len(oz['tr']['candidates'])} aday, {len(oz['tr']['macro'])} makro, {len(oz['tr']['sectors'])} sektör, TR+EN")
+    print(f"index.html ve en/index.html yazıldı ({len(html):,} bayt): özet {oz['tr'].get('researchDate')}, risk {rk['tr'][0].get('asOf')}, {len(oz['tr']['candidates'])} aday, {len(oz['tr']['macro'])} makro, {len(oz['tr']['sectors'])} sektör, {len(th['doc'].get('assets', []))} tahmin varlığı (güncel: {(th.get('current') or {}).get('asOf')}), TR+EN")
 
 
 if __name__ == "__main__":

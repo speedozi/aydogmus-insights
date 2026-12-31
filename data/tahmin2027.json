@@ -1,0 +1,1449 @@
+{
+ "doc": {
+  "id": "f2027",
+  "title": {
+   "tr": "2027 Sonu Tahminler",
+   "en": "End-2027 Forecasts"
+  },
+  "frozenAt": "2026-12-31",
+  "frozenLabel": {
+   "tr": "31 Aralık 2026",
+   "en": "31 December 2026"
+  },
+  "intro": {
+   "tr": "Bu sayfadaki kurum tahminleri 31 Aralık 2026'da yapılan araştırmaya göre sabitlenmiştir; sonradan yapılan revizyonlar buraya yansıtılmaz. Amaç, 2027 sonunda gerçekleşen değerle karşılaştırıp hangi kurumun neyi ne kadar tutturduğunu görmektir. Güncel değerler hafta içi her sabah yenilenir.",
+   "en": "The institutional forecasts on this page were frozen on 31 December 2026, from the research done that day; later revisions are not reflected here. The aim is to compare them with the actual values at the end of 2027 and see which institution called what, and how closely. Current values are refreshed every weekday morning."
+  },
+  "method": {
+   "tr": "Ortalama yalnızca yıl sonu, 2027 dördüncü çeyrek ve 12 aylık hedeflerle hesaplanır; anketler ve kamu kurumları referans olarak gösterilir, ortalamaya girmez. 2027 ortalaması veren kurumlar karşılaştırılamaz olduğu için alınmadı. Faizde uzaklık baz puan olarak da gösterilir.",
+   "en": "The average uses only year-end, fourth-quarter-2027 and 12-month targets; surveys and public agencies are shown for reference and are not averaged. Institutions that give only a 2027 average are left out because they are not comparable. For the yield, the gap is also shown in basis points."
+  },
+  "assets": [
+   {
+    "key": "spx",
+    "name": {
+     "tr": "S&P 500",
+     "en": "S&P 500"
+    },
+    "unit": {
+     "tr": "puan",
+     "en": "points"
+    },
+    "dec": 0,
+    "kind": "level",
+    "base": {
+     "value": 7316.74,
+     "date": "2026-12-30",
+     "source": {
+      "title": "Trading Economics: US stock market",
+      "url": "https://tradingeconomics.com/united-states/stock-market",
+      "date": "2026-12-31"
+     }
+    },
+    "forecasts": [
+     {
+      "inst": "Deutsche Bank Research",
+      "region": "Avrupa",
+      "value": 9000,
+      "h": "yil_sonu",
+      "date": "2026-11-23",
+      "source": {
+       "title": "aktiencheck: S&P 500 Prognose 2027 (22.12.2026)",
+       "url": "https://aktiencheck.de/en/artikel/sp-500-prognose-2027-22-12-2026",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "UBS Global Research",
+      "region": "Avrupa",
+      "value": 8900,
+      "h": "yil_sonu",
+      "date": "2026-11",
+      "source": {
+       "title": "aktiencheck: S&P 500 Prognose 2027 (22.12.2026)",
+       "url": "https://aktiencheck.de/en/artikel/sp-500-prognose-2027-22-12-2026",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Goldman Sachs",
+      "region": "ABD",
+      "value": 8700,
+      "h": "yil_sonu",
+      "date": "2026-12-11",
+      "source": {
+       "title": "aktiencheck: S&P 500 Prognose 2027 (22.12.2026)",
+       "url": "https://aktiencheck.de/en/artikel/sp-500-prognose-2027-22-12-2026",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Morgan Stanley",
+      "region": "ABD",
+      "value": 8700,
+      "h": "12ay",
+      "date": "2026-11",
+      "source": {
+       "title": "aktiencheck: S&P 500 Prognose 2027 (22.12.2026)",
+       "url": "https://aktiencheck.de/en/artikel/sp-500-prognose-2027-22-12-2026",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Barclays",
+      "region": "Avrupa",
+      "value": 8700,
+      "h": "yil_sonu",
+      "date": "2026-11",
+      "source": {
+       "title": "aktiencheck: S&P 500 Prognose 2027 (22.12.2026)",
+       "url": "https://aktiencheck.de/en/artikel/sp-500-prognose-2027-22-12-2026",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "HSBC",
+      "region": "Avrupa",
+      "value": 8500,
+      "h": "yil_sonu",
+      "date": "2026-12",
+      "source": {
+       "title": "aktiencheck: S&P 500 Prognose 2027 (22.12.2026)",
+       "url": "https://aktiencheck.de/en/artikel/sp-500-prognose-2027-22-12-2026",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Société Générale",
+      "region": "Avrupa",
+      "value": 8500,
+      "h": "yil_sonu",
+      "date": "2026-11",
+      "source": {
+       "title": "aktiencheck: S&P 500 Prognose 2027 (22.12.2026)",
+       "url": "https://aktiencheck.de/en/artikel/sp-500-prognose-2027-22-12-2026",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Citigroup",
+      "region": "ABD",
+      "value": 8300,
+      "h": "yil_sonu",
+      "date": "2026-12-03",
+      "source": {
+       "title": "aktiencheck: S&P 500 Prognose 2027 (22.12.2026)",
+       "url": "https://aktiencheck.de/en/artikel/sp-500-prognose-2027-22-12-2026",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Wells Fargo",
+      "region": "ABD",
+      "value": 8200,
+      "h": "yil_sonu",
+      "date": "2026-11",
+      "source": {
+       "title": "aktiencheck: S&P 500 Prognose 2027 (22.12.2026)",
+       "url": "https://aktiencheck.de/en/artikel/sp-500-prognose-2027-22-12-2026",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Deutsche Bank (Özel Bankacılık)",
+      "region": "Avrupa",
+      "value": 8200,
+      "h": "yil_sonu",
+      "date": "2026-11-26",
+      "source": {
+       "title": "MarketScreener: Deutsche Bank Capital Market Outlook 2027",
+       "url": "https://www.marketscreener.com/news/deutsche-bank-capital-market-outlook-2027-ce7851d8de8ff323",
+       "date": "2026-11-26"
+      },
+      "note": {
+       "tr": "Bankanın yatırım stratejistlerinin Aralık 2027 hedefi; araştırma birimi 9.000 diyor.",
+       "en": "The bank's investment strategists' December 2027 target; its research arm says 9,000."
+      }
+     },
+     {
+      "inst": "DZ Bank",
+      "region": "Avrupa",
+      "value": 8200,
+      "h": "yil_sonu",
+      "date": "2026-11-12",
+      "source": {
+       "title": "DZ BANK Research – Outlook for 2027",
+       "url": "https://www.dzbank.com/content/dzbank/en/home/about-us/press-center-of-dz-bank/press-releases-and-key-themes.html",
+       "date": "2026-11-12"
+      }
+     },
+     {
+      "inst": "Bank of America",
+      "region": "ABD",
+      "value": 7800,
+      "h": "yil_sonu",
+      "date": "2026-11",
+      "source": {
+       "title": "aktiencheck: S&P 500 Prognose 2027 (22.12.2026)",
+       "url": "https://aktiencheck.de/en/artikel/sp-500-prognose-2027-22-12-2026",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "JPMorgan",
+      "region": "ABD",
+      "value": 7700,
+      "h": "yil_sonu",
+      "date": "2026-12-15",
+      "source": {
+       "title": "aktiencheck: S&P 500 Prognose 2027 (22.12.2026)",
+       "url": "https://aktiencheck.de/en/artikel/sp-500-prognose-2027-22-12-2026",
+       "date": "2026-12-22"
+      },
+      "note": {
+       "tr": "15 Aralık'ta 8.200'den indirildi.",
+       "en": "Cut from 8,200 on 15 December."
+      }
+     },
+     {
+      "inst": "UBS Global Wealth Management",
+      "region": "Avrupa",
+      "value": 7700,
+      "h": "yil_sonu",
+      "date": "2026-12-18",
+      "source": {
+       "title": "aktiencheck: S&P 500 Prognose 2027 (22.12.2026)",
+       "url": "https://aktiencheck.de/en/artikel/sp-500-prognose-2027-22-12-2026",
+       "date": "2026-12-22"
+      },
+      "note": {
+       "tr": "18 Aralık'ta 8.200'den indirildi.",
+       "en": "Cut from 8,200 on 18 December."
+      }
+     }
+    ],
+    "avg": 8364.29,
+    "median": 8400.0,
+    "n": 14,
+    "min": 7700,
+    "max": 9000
+   },
+   {
+    "key": "ndx",
+    "name": {
+     "tr": "Nasdaq 100",
+     "en": "Nasdaq 100"
+    },
+    "unit": {
+     "tr": "puan",
+     "en": "points"
+    },
+    "dec": 0,
+    "kind": "level",
+    "base": {
+     "value": 27527.61,
+     "date": "2026-12-30",
+     "source": {
+      "title": "Trading Economics: US stock market",
+      "url": "https://tradingeconomics.com/united-states/stock-market",
+      "date": "2026-12-31"
+     }
+    },
+    "note": {
+     "tr": "Büyük bankaların çoğu Nasdaq için hedef yayınlamıyor; yalnızca S&P 500 hedefi veriyor. Bulunabilen tek kurum hedefi aşağıda.",
+     "en": "Most big banks publish no Nasdaq target, only an S&P 500 one. The only institutional target found is below."
+    },
+    "forecasts": [
+     {
+      "inst": "Standard Chartered",
+      "region": "Avrupa",
+      "value": 32400,
+      "h": "12ay",
+      "date": "2026-12-03",
+      "source": {
+       "title": "Beinsure: Nasdaq rebounds as investors return to AI stocks",
+       "url": "https://beinsure.com/news/nasdaq-rebounds-as-investors-returned-to-large-cap-ai-technology-stocks/",
+       "date": "2026-12"
+      }
+     }
+    ],
+    "avg": 32400,
+    "median": 32400,
+    "n": 1,
+    "min": 32400,
+    "max": 32400
+   },
+   {
+    "key": "ust10",
+    "name": {
+     "tr": "ABD 10 yıllık tahvil faizi",
+     "en": "US 10-year Treasury yield"
+    },
+    "unit": {
+     "tr": "%",
+     "en": "%"
+    },
+    "dec": 2,
+    "kind": "rate",
+    "base": {
+     "value": 5.087,
+     "date": "2026-12-30",
+     "source": {
+      "title": "Trading Economics: US stock market",
+      "url": "https://tradingeconomics.com/united-states/stock-market",
+      "date": "2026-12-31"
+     }
+    },
+    "forecasts": [
+     {
+      "inst": "Goldman Sachs",
+      "region": "ABD",
+      "value": 4.6,
+      "h": "yil_sonu",
+      "date": "2026-11-16",
+      "source": {
+       "title": "ROIC: Goldman expects 10-year yield to fall to 4.6% by December 2027",
+       "url": "https://www.roic.ai/news/goldman-sachs-expects-10-year-treasury-yield-to-fall-to-46-by-december-2027-11-16-2026",
+       "date": "2026-11-16"
+      }
+     },
+     {
+      "inst": "JPMorgan",
+      "region": "ABD",
+      "value": 4.95,
+      "h": "yil_sonu",
+      "date": "2026-11",
+      "source": {
+       "title": "Newsquawk: JPMorgan sees US 10yr near 4.95% by end-2027",
+       "url": "https://www.newsquawk.com/headlines/jpmorgan-forecasts-us-10yr-yields-to-peak-at-around-510-in-q127-before-pulling-back-towards-495-by-end-2027",
+       "date": "2026-11"
+      }
+     },
+     {
+      "inst": "Morgan Stanley",
+      "region": "ABD",
+      "value": 5.0,
+      "h": "yil_sonu",
+      "date": "2026-11-17",
+      "source": {
+       "title": "Intellectia: 10-year Treasury yield forecast 2027",
+       "url": "https://intellectia.ai/blog/10-year-treasury-yield-forecast-2027-5-percent-fed-hikes-investor-guide",
+       "date": "2026-11"
+      }
+     },
+     {
+      "inst": "BMO",
+      "region": "Kanada",
+      "value": 4.5,
+      "h": "yil_sonu",
+      "date": "2026-12-18",
+      "source": {
+       "title": "investingLive: BMO sees two Fed hikes in 2027",
+       "url": "https://investinglive.com/forex/bmo-sees-two-fed-hikes-in-2027-and-wonders-if-bond-buyers-will-get-another-crack-at-5-36/",
+       "date": "2026-12-18"
+      }
+     },
+     {
+      "inst": "Bloomberg anketi (ortalama)",
+      "region": "Anket",
+      "value": 4.82,
+      "h": "yil_sonu",
+      "date": "2026-11",
+      "source": {
+       "title": "ROIC: Goldman expects 10-year yield to fall to 4.6% by December 2027",
+       "url": "https://www.roic.ai/news/goldman-sachs-expects-10-year-treasury-yield-to-fall-to-46-by-december-2027-11-16-2026",
+       "date": "2026-11-16"
+      },
+      "ref": true
+     },
+     {
+      "inst": "Reuters anketi (1 yıl, medyan)",
+      "region": "Anket",
+      "value": 4.75,
+      "h": "12ay",
+      "date": "2026-11-11",
+      "source": {
+       "title": "ROIC: Wall Street sees US 10-year yield falling to 4.75% by late 2027",
+       "url": "https://www.roic.ai/news/wall-street-sees-us-10-year-yield-falling-to-475-by-late-2027-but-upside-risks-dominate-11-11-2026",
+       "date": "2026-11-11"
+      },
+      "ref": true
+     }
+    ],
+    "avg": 4.7625,
+    "median": 4.775,
+    "n": 4,
+    "min": 4.5,
+    "max": 5.0
+   },
+   {
+    "key": "gold",
+    "name": {
+     "tr": "Altın (ons)",
+     "en": "Gold (ounce)"
+    },
+    "unit": {
+     "tr": "$/ons",
+     "en": "$/oz"
+    },
+    "dec": 0,
+    "kind": "level",
+    "base": {
+     "value": 3571.96,
+     "date": "2026-12-30",
+     "source": {
+      "title": "Trading Economics: US stock market",
+      "url": "https://tradingeconomics.com/united-states/stock-market",
+      "date": "2026-12-31"
+     }
+    },
+    "note": {
+     "tr": "Bazı bankalar yalnızca 2027 ortalaması veriyor (HSBC, Bank of America, Citi, Morgan Stanley); ortalamalar yıl sonu hedefiyle karşılaştırılamadığı için listeye alınmadı.",
+     "en": "Some banks give only a 2027 average (HSBC, Bank of America, Citi, Morgan Stanley); averages are not comparable with year-end targets, so they are left out."
+    },
+    "forecasts": [
+     {
+      "inst": "UBS",
+      "region": "Avrupa",
+      "value": 5000,
+      "h": "yil_sonu",
+      "date": "2026-12-01",
+      "source": {
+       "title": "BBN Times: Gold price forecast 2027",
+       "url": "https://www.bbntimes.com/financial/gold-price-forecast-2027-what-goldman-ubs-jpmorgan-and-hsbc-expect",
+       "date": "2026-12-21"
+      }
+     },
+     {
+      "inst": "Société Générale",
+      "region": "Avrupa",
+      "value": 5000,
+      "h": "4c",
+      "date": "2026-11-20",
+      "source": {
+       "title": "BBN Times: Gold price forecast 2027",
+       "url": "https://www.bbntimes.com/financial/gold-price-forecast-2027-what-goldman-ubs-jpmorgan-and-hsbc-expect",
+       "date": "2026-12-21"
+      }
+     },
+     {
+      "inst": "Deutsche Bank Research",
+      "region": "Avrupa",
+      "value": 5000,
+      "h": "yil_sonu",
+      "date": "2026-12",
+      "source": {
+       "title": "CoinCodex: Gold price forecast 2027",
+       "url": "https://coincodex.com/article/97557/gold-price-forecast-2027/",
+       "date": "2026-12-28"
+      }
+     },
+     {
+      "inst": "TD Securities",
+      "region": "Kanada",
+      "value": 5000,
+      "h": "4c",
+      "date": "2026-12-08",
+      "source": {
+       "title": "BBN Times: Gold price forecast 2027",
+       "url": "https://www.bbntimes.com/financial/gold-price-forecast-2027-what-goldman-ubs-jpmorgan-and-hsbc-expect",
+       "date": "2026-12-21"
+      }
+     },
+     {
+      "inst": "LBBW",
+      "region": "Avrupa",
+      "value": 4800,
+      "h": "yil_sonu",
+      "date": "2026-11",
+      "source": {
+       "title": "MeltValue: Gold price forecast 2027",
+       "url": "https://meltvalue.com/gold-price-forecast",
+       "date": "2026-11-27"
+      }
+     },
+     {
+      "inst": "Goldman Sachs",
+      "region": "ABD",
+      "value": 4650,
+      "h": "yil_sonu",
+      "date": "2026-11-14",
+      "source": {
+       "title": "investingLive: Goldman's second gold forecast downgrade in a month",
+       "url": "https://investinglive.com/commodities/goldman-s-second-gold-forecast-downgrade-in-a-month-turns-its-bear-case-into-the-base-case/",
+       "date": "2026-11"
+      }
+     },
+     {
+      "inst": "JPMorgan",
+      "region": "ABD",
+      "value": 4500,
+      "h": "4c",
+      "date": "2026-12",
+      "source": {
+       "title": "EdgeX: Gold price forecasts for 2027",
+       "url": "https://pro.edgex.exchange/en-US/news/article/gold-price-forecast-2027-banks-see-recovery",
+       "date": "2026-12"
+      }
+     },
+     {
+      "inst": "ING",
+      "region": "Avrupa",
+      "value": 4500,
+      "h": "4c",
+      "date": "2026-11",
+      "source": {
+       "title": "EdgeX: Gold price forecasts for 2027",
+       "url": "https://pro.edgex.exchange/en-US/news/article/gold-price-forecast-2027-banks-see-recovery",
+       "date": "2026-12"
+      }
+     },
+     {
+      "inst": "Wells Fargo",
+      "region": "ABD",
+      "value": 4400,
+      "h": "yil_sonu",
+      "date": "2026-11",
+      "source": {
+       "title": "CoinCodex: Gold price forecast 2027",
+       "url": "https://coincodex.com/article/97557/gold-price-forecast-2027/",
+       "date": "2026-12-28"
+      },
+      "note": {
+       "tr": "4.300–4.500 $ aralığının ortası.",
+       "en": "Midpoint of a $4,300–4,500 range."
+      }
+     },
+     {
+      "inst": "Standard Chartered",
+      "region": "Avrupa",
+      "value": 4300,
+      "h": "12ay",
+      "date": "2026-12",
+      "source": {
+       "title": "CoinCodex: Gold price forecast 2027",
+       "url": "https://coincodex.com/article/97557/gold-price-forecast-2027/",
+       "date": "2026-12-28"
+      },
+      "note": {
+       "tr": "4.700 $'dan indirildi.",
+       "en": "Cut from $4,700."
+      }
+     },
+     {
+      "inst": "Commerzbank",
+      "region": "Avrupa",
+      "value": 4100,
+      "h": "yil_sonu",
+      "date": "2026-12",
+      "source": {
+       "title": "CoinCodex: Gold price forecast 2027",
+       "url": "https://coincodex.com/article/97557/gold-price-forecast-2027/",
+       "date": "2026-12-28"
+      }
+     }
+    ],
+    "avg": 4659.09,
+    "median": 4650,
+    "n": 11,
+    "min": 4100,
+    "max": 5000
+   },
+   {
+    "key": "btc",
+    "name": {
+     "tr": "Bitcoin",
+     "en": "Bitcoin"
+    },
+    "unit": {
+     "tr": "$",
+     "en": "$"
+    },
+    "dec": 0,
+    "kind": "level",
+    "base": {
+     "value": 51232,
+     "date": "2026-12-30",
+     "source": {
+      "title": "Trading Economics: US stock market",
+      "url": "https://tradingeconomics.com/united-states/stock-market",
+      "date": "2026-12-31"
+     }
+    },
+    "forecasts": [
+     {
+      "inst": "TD Cowen",
+      "region": "ABD",
+      "value": 104038,
+      "h": "yil_sonu",
+      "date": "2026-12-11",
+      "source": {
+       "title": "CoinCodex: Bitcoin price prediction 2027",
+       "url": "https://coincodex.com/article/97274/bitcoin-price-prediction-2027/",
+       "date": "2026-12-21"
+      },
+      "note": {
+       "tr": "159.159 $'dan indirildi.",
+       "en": "Cut from $159,159."
+      }
+     },
+     {
+      "inst": "Standard Chartered",
+      "region": "Avrupa",
+      "value": 100000,
+      "h": "yil_sonu",
+      "date": "2026-12-04",
+      "source": {
+       "title": "CoinCodex: Bitcoin price prediction 2027",
+       "url": "https://coincodex.com/article/97274/bitcoin-price-prediction-2027/",
+       "date": "2026-12-21"
+      },
+      "note": {
+       "tr": "200.000 $'dan yarıya indirildi.",
+       "en": "Halved from $200,000."
+      }
+     },
+     {
+      "inst": "Citi",
+      "region": "ABD",
+      "value": 72597,
+      "h": "12ay",
+      "date": "2026-12-17",
+      "source": {
+       "title": "CoinCodex: Bitcoin price prediction 2027",
+       "url": "https://coincodex.com/article/97274/bitcoin-price-prediction-2027/",
+       "date": "2026-12-21"
+      },
+      "note": {
+       "tr": "99.532 $'dan indirildi; 2027'de ETF girişi olmadığını varsayıyor.",
+       "en": "Cut from $99,532; assumes no net ETF inflows in 2027."
+      }
+     },
+     {
+      "inst": "Bernstein",
+      "region": "ABD",
+      "value": 150000,
+      "h": "yil_ortasi",
+      "date": "2026-12",
+      "source": {
+       "title": "CoinCodex: Bitcoin price prediction 2027",
+       "url": "https://coincodex.com/article/97274/bitcoin-price-prediction-2027/",
+       "date": "2026-12-21"
+      },
+      "excl": {
+       "tr": "Hedef 2027 ortası için; yıl sonu tahmini değil.",
+       "en": "Target is for mid-2027, not year-end."
+      }
+     }
+    ],
+    "avg": 92211.67,
+    "median": 100000,
+    "n": 3,
+    "min": 72597,
+    "max": 104038
+   },
+   {
+    "key": "usdjpy",
+    "name": {
+     "tr": "USD/JPY",
+     "en": "USD/JPY"
+    },
+    "unit": {
+     "tr": "yen",
+     "en": "yen"
+    },
+    "dec": 1,
+    "kind": "level",
+    "base": {
+     "value": 162.41,
+     "date": "2026-12-30",
+     "source": {
+      "title": "Trading Economics: US stock market",
+      "url": "https://tradingeconomics.com/united-states/stock-market",
+      "date": "2026-12-31"
+     }
+    },
+    "forecasts": [
+     {
+      "inst": "Morgan Stanley",
+      "region": "ABD",
+      "value": 162,
+      "h": "4c",
+      "date": "2026-11-18",
+      "source": {
+       "title": "RoboForex: USD/JPY forecast 2027 — bank targets",
+       "url": "https://roboforex.com/blog/analysis/usdjpy-forecast/",
+       "date": "2026-12-09"
+      }
+     },
+     {
+      "inst": "ING",
+      "region": "Avrupa",
+      "value": 152,
+      "h": "4c",
+      "date": "2026-11-12",
+      "source": {
+       "title": "RoboForex: USD/JPY forecast 2027 — bank targets",
+       "url": "https://roboforex.com/blog/analysis/usdjpy-forecast/",
+       "date": "2026-12-09"
+      }
+     },
+     {
+      "inst": "MUFG",
+      "region": "Asya",
+      "value": 152,
+      "h": "4c",
+      "date": "2026-12-01",
+      "source": {
+       "title": "RoboForex: USD/JPY forecast 2027 — bank targets",
+       "url": "https://roboforex.com/blog/analysis/usdjpy-forecast/",
+       "date": "2026-12-09"
+      }
+     },
+     {
+      "inst": "Nomura",
+      "region": "Asya",
+      "value": 150,
+      "h": "yil_sonu",
+      "date": "2026-11-30",
+      "source": {
+       "title": "RoboForex: USD/JPY forecast 2027 — bank targets",
+       "url": "https://roboforex.com/blog/analysis/usdjpy-forecast/",
+       "date": "2026-12-09"
+      }
+     },
+     {
+      "inst": "Goldman Sachs",
+      "region": "ABD",
+      "value": 150,
+      "h": "12ay",
+      "date": "2026-09-25",
+      "source": {
+       "title": "RoboForex: USD/JPY forecast 2027 — bank targets",
+       "url": "https://roboforex.com/blog/analysis/usdjpy-forecast/",
+       "date": "2026-12-09"
+      },
+      "note": {
+       "tr": "Eylül 2027'ye kadar 12 aylık hedef.",
+       "en": "12-month target, to September 2027."
+      }
+     },
+     {
+      "inst": "Deutsche Bank",
+      "region": "Avrupa",
+      "value": 145,
+      "h": "yil_sonu",
+      "date": "2026-11-25",
+      "source": {
+       "title": "RoboForex: USD/JPY forecast 2027 — bank targets",
+       "url": "https://roboforex.com/blog/analysis/usdjpy-forecast/",
+       "date": "2026-12-09"
+      }
+     }
+    ],
+    "avg": 151.83,
+    "median": 151.0,
+    "n": 6,
+    "min": 145,
+    "max": 162
+   },
+   {
+    "key": "eurusd",
+    "name": {
+     "tr": "EUR/USD",
+     "en": "EUR/USD"
+    },
+    "unit": {
+     "tr": "$",
+     "en": "$"
+    },
+    "dec": 4,
+    "kind": "level",
+    "base": {
+     "value": 1.0593,
+     "date": "2026-12-30",
+     "source": {
+      "title": "Trading Economics: US stock market",
+      "url": "https://tradingeconomics.com/united-states/stock-market",
+      "date": "2026-12-31"
+     }
+    },
+    "forecasts": [
+     {
+      "inst": "Nomura",
+      "region": "Asya",
+      "value": 1.25,
+      "h": "12ay",
+      "date": "2026-11-26",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Bank of America",
+      "region": "ABD",
+      "value": 1.2,
+      "h": "yil_sonu",
+      "date": "2026-10-16",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Crédit Agricole",
+      "region": "Avrupa",
+      "value": 1.17,
+      "h": "yil_sonu",
+      "date": "2026-12-10",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      },
+      "note": {
+       "tr": "Crédit Agricole: 2027'nin ikinci yarısı.",
+       "en": "Crédit Agricole: second half of 2027."
+      }
+     },
+     {
+      "inst": "LBBW",
+      "region": "Avrupa",
+      "value": 1.17,
+      "h": "yil_sonu",
+      "date": "2026-11-13",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "UBS",
+      "region": "Avrupa",
+      "value": 1.16,
+      "h": "yil_sonu",
+      "date": "2026-12-21",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "ING",
+      "region": "Avrupa",
+      "value": 1.16,
+      "h": "yil_sonu",
+      "date": "2026-12-21",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Deutsche Bank",
+      "region": "Avrupa",
+      "value": 1.15,
+      "h": "yil_sonu",
+      "date": "2026-11-23",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Goldman Sachs",
+      "region": "ABD",
+      "value": 1.15,
+      "h": "12ay",
+      "date": "2026-11-19",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "MUFG",
+      "region": "Asya",
+      "value": 1.15,
+      "h": "yil_sonu",
+      "date": "2026-12-03",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Helaba",
+      "region": "Avrupa",
+      "value": 1.15,
+      "h": "yil_sonu",
+      "date": "2026-11-06",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Investec",
+      "region": "Avrupa",
+      "value": 1.13,
+      "h": "yil_sonu",
+      "date": "2026-12-03",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Nordea",
+      "region": "Avrupa",
+      "value": 1.12,
+      "h": "yil_sonu",
+      "date": "2026-12-18",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Rabobank",
+      "region": "Avrupa",
+      "value": 1.12,
+      "h": "12ay",
+      "date": "2026-12-21",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Morgan Stanley",
+      "region": "ABD",
+      "value": 1.08,
+      "h": "yil_sonu",
+      "date": "2026-11-28",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Commerzbank",
+      "region": "Avrupa",
+      "value": 1.08,
+      "h": "yil_sonu",
+      "date": "2026-11-27",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "JPMorgan",
+      "region": "ABD",
+      "value": 1.05,
+      "h": "yil_sonu",
+      "date": "2026-12-07",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "Danske Bank",
+      "region": "Avrupa",
+      "value": 1.05,
+      "h": "12ay",
+      "date": "2026-12-21",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      }
+     }
+    ],
+    "avg": 1.1376,
+    "median": 1.15,
+    "n": 17,
+    "min": 1.05,
+    "max": 1.25
+   },
+   {
+    "key": "usdtry",
+    "name": {
+     "tr": "USD/TRY",
+     "en": "USD/TRY"
+    },
+    "unit": {
+     "tr": "TL",
+     "en": "TRY"
+    },
+    "dec": 2,
+    "kind": "level",
+    "base": {
+     "value": 51.8352,
+     "date": "2026-12-31",
+     "source": {
+      "title": "Bigpara: Döviz",
+      "url": "https://bigpara.hurriyet.com.tr/doviz/",
+      "date": "2026-12-31"
+     }
+    },
+    "forecasts": [
+     {
+      "inst": "ING",
+      "region": "Avrupa",
+      "value": 62.5,
+      "h": "yil_sonu",
+      "date": "2026-12",
+      "source": {
+       "title": "Türkiye: Dolar 2027'de kaç TL olacak? 7 kurumdan yıl sonu tahmini",
+       "url": "https://www.turkiyegazetesi.com.tr/tasarruf-ortagim/dolar-2027de-kac-tl-olacak-7-kurumdan-yil-sonu-tahmini-1837527",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "HSBC",
+      "region": "Avrupa",
+      "value": 62.0,
+      "h": "yil_sonu",
+      "date": "2026-12",
+      "source": {
+       "title": "Türkiye: Dolar 2027'de kaç TL olacak? 7 kurumdan yıl sonu tahmini",
+       "url": "https://www.turkiyegazetesi.com.tr/tasarruf-ortagim/dolar-2027de-kac-tl-olacak-7-kurumdan-yil-sonu-tahmini-1837527",
+       "date": "2026-12-22"
+      }
+     },
+     {
+      "inst": "JPMorgan",
+      "region": "ABD",
+      "value": 61.7,
+      "h": "yil_sonu",
+      "date": "2026-12",
+      "source": {
+       "title": "Yeni Birlik: Yabancı kurumlardan 2027 dolar/TL tahminleri",
+       "url": "https://www.gazetebirlik.com/ekonomi/yabanci-kurumlardan-2026-yil-sonu-ve-2027-dolartl-kuru-tahminleri/1126346",
+       "date": "2026-12-04"
+      }
+     },
+     {
+      "inst": "MUFG",
+      "region": "Asya",
+      "value": 61.5,
+      "h": "yil_sonu",
+      "date": "2026-12",
+      "source": {
+       "title": "Yeni Birlik: Yabancı kurumlardan 2027 dolar/TL tahminleri",
+       "url": "https://www.gazetebirlik.com/ekonomi/yabanci-kurumlardan-2026-yil-sonu-ve-2027-dolartl-kuru-tahminleri/1126346",
+       "date": "2026-12-04"
+      }
+     },
+     {
+      "inst": "Société Générale",
+      "region": "Avrupa",
+      "value": 60.0,
+      "h": "yil_sonu",
+      "date": "2026-11-16",
+      "source": {
+       "title": "Yeni Birlik: Yabancı kurumlardan 2027 dolar/TL tahminleri",
+       "url": "https://www.gazetebirlik.com/ekonomi/yabanci-kurumlardan-2026-yil-sonu-ve-2027-dolartl-kuru-tahminleri/1126346",
+       "date": "2026-12-04"
+      }
+     },
+     {
+      "inst": "TCMB Piyasa Katılımcıları Anketi",
+      "region": "Anket",
+      "value": 61.89,
+      "h": "12ay",
+      "date": "2026-12-11",
+      "source": {
+       "title": "Dünya: Dev bankalardan 2027 döviz tahminleri",
+       "url": "https://www.dunya.com/foto-galeri/ekonomi/dev-bankalardan-2027-doviz-kehaneti-eurodolarda-dev-makas-dolartlde-yeni-zirve-galeri-852255",
+       "date": "2026-12"
+      },
+      "ref": true
+     }
+    ],
+    "avg": 61.54,
+    "median": 61.7,
+    "n": 5,
+    "min": 60.0,
+    "max": 62.5
+   },
+   {
+    "key": "eurtry",
+    "name": {
+     "tr": "EUR/TRY",
+     "en": "EUR/TRY"
+    },
+    "unit": {
+     "tr": "TL",
+     "en": "TRY"
+    },
+    "dec": 2,
+    "kind": "level",
+    "base": {
+     "value": 54.933,
+     "date": "2026-12-31",
+     "source": {
+      "title": "Bigpara: Döviz",
+      "url": "https://bigpara.hurriyet.com.tr/doviz/",
+      "date": "2026-12-31"
+     }
+    },
+    "note": {
+     "tr": "Bankalar EUR/TRY için doğrudan tahmin yayınlamıyor. Buradaki değerler, aynı kurumun USD/TRY ve EUR/USD yıl sonu tahminlerinin çarpımıdır.",
+     "en": "Banks do not publish EUR/TRY forecasts directly. These values multiply the same institution's year-end USD/TRY and EUR/USD forecasts."
+    },
+    "forecasts": [
+     {
+      "inst": "ING",
+      "region": "Avrupa",
+      "value": 72.5,
+      "h": "turetilmis",
+      "date": "2026-12",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      },
+      "note": {
+       "tr": "Türetilmiş: USD/TRY 62,50 × EUR/USD 1,16",
+       "en": "Derived: USD/TRY 62.50 × EUR/USD 1.16"
+      }
+     },
+     {
+      "inst": "MUFG",
+      "region": "Asya",
+      "value": 70.72,
+      "h": "turetilmis",
+      "date": "2026-12",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      },
+      "note": {
+       "tr": "Türetilmiş: USD/TRY 61,50 × EUR/USD 1,15",
+       "en": "Derived: USD/TRY 61.50 × EUR/USD 1.15"
+      }
+     },
+     {
+      "inst": "JPMorgan",
+      "region": "ABD",
+      "value": 64.79,
+      "h": "turetilmis",
+      "date": "2026-12",
+      "source": {
+       "title": "aktiencheck: Euro-Dollar Prognose 2027",
+       "url": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027",
+       "date": "2026-12-22"
+      },
+      "note": {
+       "tr": "Türetilmiş: USD/TRY 61,70 × EUR/USD 1,05",
+       "en": "Derived: USD/TRY 61.70 × EUR/USD 1.05"
+      }
+     }
+    ],
+    "avg": 69.3367,
+    "median": 70.72,
+    "n": 3,
+    "min": 64.79,
+    "max": 72.5
+   },
+   {
+    "key": "brent",
+    "name": {
+     "tr": "Brent petrol",
+     "en": "Brent crude"
+    },
+    "unit": {
+     "tr": "$/varil",
+     "en": "$/bbl"
+    },
+    "dec": 1,
+    "kind": "level",
+    "base": {
+     "value": 87.32,
+     "date": "2026-12-30",
+     "source": {
+      "title": "Trading Economics: US stock market",
+      "url": "https://tradingeconomics.com/united-states/stock-market",
+      "date": "2026-12-31"
+     }
+    },
+    "note": {
+     "tr": "Çoğu banka yalnızca 2027 ortalaması veriyor (Barclays 85 $, HSBC 85 $, Citi 65 $); bunlar yıl sonu hedefi olmadığı için listeye alınmadı. JPMorgan 2027'nin ikinci yarısı için yalnızca \"60'ların üstü\" diyor.",
+     "en": "Most banks give only a 2027 average (Barclays $85, HSBC $85, Citi $65); these are not year-end targets, so they are left out. JPMorgan only says the \"upper $60s\" for the second half of 2027."
+    },
+    "forecasts": [
+     {
+      "inst": "UBS",
+      "region": "Avrupa",
+      "value": 80,
+      "h": "yil_sonu",
+      "date": "2026-12",
+      "source": {
+       "title": "MoneyMagpie: Oil price forecast December 2026",
+       "url": "https://www.moneymagpie.com/investment-articles/oil-price-forecast-december-2026",
+       "date": "2026-12-08"
+      }
+     },
+     {
+      "inst": "Goldman Sachs",
+      "region": "ABD",
+      "value": 78,
+      "h": "yil_sonu",
+      "date": "2026-11-15",
+      "source": {
+       "title": "Morningstar: Oil price forecast 2027",
+       "url": "https://global.morningstar.com/en-eu/markets/oil-price-forecast-2027-how-far-could-brent-crude-fall",
+       "date": "2026-11"
+      }
+     },
+     {
+      "inst": "Morgan Stanley",
+      "region": "ABD",
+      "value": 75,
+      "h": "4c",
+      "date": "2026-12",
+      "source": {
+       "title": "Oninvest: Banks expect oil prices to fall in 2027 (FT)",
+       "url": "https://en.oninvest.com/article/banks-expect-oil-prices-to-fall-in-2027-but-gasoline-and-jet-fuel-may-become-more-expensive",
+       "date": "2026-12-23"
+      }
+     },
+     {
+      "inst": "Bank of America",
+      "region": "ABD",
+      "value": 74,
+      "h": "4c",
+      "date": "2026-10-14",
+      "source": {
+       "title": "ExchangeRates.org.uk: Brent and WTI forecasts",
+       "url": "https://www.exchangerates.org.uk/news/47447/2026-10-14-brent-and-wti-crude-oil-price-forecasts-still-points-to-cheaper-oil-prices.html",
+       "date": "2026-10-14"
+      }
+     },
+     {
+      "inst": "ABD Enerji Bilgi İdaresi (EIA)",
+      "region": "Kamu",
+      "value": 76.94,
+      "h": "4c",
+      "date": "2026-12-08",
+      "source": {
+       "title": "Anadolu Ajansı: Global oil markets brace for 2027 surplus",
+       "url": "https://www.aa.com.tr/en/economy/year-ender-global-oil-markets-brace-for-2027-surplus-after-turbulent-year/4170622",
+       "date": "2026-12-25"
+      },
+      "ref": true
+     }
+    ],
+    "avg": 76.75,
+    "median": 76.5,
+    "n": 4,
+    "min": 74,
+    "max": 80
+   },
+   {
+    "key": "sx5e",
+    "name": {
+     "tr": "Euro Stoxx 50",
+     "en": "Euro Stoxx 50"
+    },
+    "unit": {
+     "tr": "puan",
+     "en": "points"
+    },
+    "dec": 0,
+    "kind": "level",
+    "base": {
+     "value": 6324.6,
+     "date": "2026-12-30",
+     "source": {
+      "title": "Trading Economics: Euro area stock market",
+      "url": "https://tradingeconomics.com/euro-area/stock-market",
+      "date": "2026-12-30"
+     }
+    },
+    "forecasts": [
+     {
+      "inst": "UBS Global Wealth Management",
+      "region": "Avrupa",
+      "value": 7000,
+      "h": "yil_sonu",
+      "date": "2026-12",
+      "source": {
+       "title": "Poland Insight: 2027 investment outlook",
+       "url": "https://polandinsight.com/2027-investment-outlook-global-banks-42592/",
+       "date": "2026-12-10"
+      }
+     },
+     {
+      "inst": "JPMorgan",
+      "region": "ABD",
+      "value": 6800,
+      "h": "yil_sonu",
+      "date": "2026-12",
+      "source": {
+       "title": "Poland Insight: 2027 investment outlook",
+       "url": "https://polandinsight.com/2027-investment-outlook-global-banks-42592/",
+       "date": "2026-12-10"
+      }
+     },
+     {
+      "inst": "DZ Bank",
+      "region": "Avrupa",
+      "value": 6800,
+      "h": "yil_sonu",
+      "date": "2026-11-12",
+      "source": {
+       "title": "DZ BANK Research – Outlook for 2027",
+       "url": "https://www.dzbank.com/content/dzbank/en/home/about-us/press-center-of-dz-bank/press-releases-and-key-themes.html",
+       "date": "2026-11-12"
+      }
+     },
+     {
+      "inst": "Deutsche Bank (Özel Bankacılık)",
+      "region": "Avrupa",
+      "value": 6750,
+      "h": "yil_sonu",
+      "date": "2026-11-26",
+      "source": {
+       "title": "MarketScreener: Deutsche Bank Capital Market Outlook 2027",
+       "url": "https://www.marketscreener.com/news/deutsche-bank-capital-market-outlook-2027-ce7851d8de8ff323",
+       "date": "2026-11-26"
+      }
+     }
+    ],
+    "avg": 6837.5,
+    "median": 6800.0,
+    "n": 4,
+    "min": 6750,
+    "max": 7000
+   }
+  ]
+ },
+ "current": {
+  "asOf": "2026-12-31T08:30:00+03:00",
+  "note": "İlk değerler: başlangıç (sabitleme günü) değerleri.",
+  "values": {
+   "spx": {
+    "value": 7316.74,
+    "date": "2026-12-30",
+    "source": {
+     "title": "Trading Economics: US stock market",
+     "url": "https://tradingeconomics.com/united-states/stock-market",
+     "date": "2026-12-31"
+    }
+   },
+   "ndx": {
+    "value": 27527.61,
+    "date": "2026-12-30",
+    "source": {
+     "title": "Trading Economics: US stock market",
+     "url": "https://tradingeconomics.com/united-states/stock-market",
+     "date": "2026-12-31"
+    }
+   },
+   "ust10": {
+    "value": 5.087,
+    "date": "2026-12-30",
+    "source": {
+     "title": "Trading Economics: US stock market",
+     "url": "https://tradingeconomics.com/united-states/stock-market",
+     "date": "2026-12-31"
+    }
+   },
+   "gold": {
+    "value": 3571.96,
+    "date": "2026-12-30",
+    "source": {
+     "title": "Trading Economics: US stock market",
+     "url": "https://tradingeconomics.com/united-states/stock-market",
+     "date": "2026-12-31"
+    }
+   },
+   "btc": {
+    "value": 51232,
+    "date": "2026-12-30",
+    "source": {
+     "title": "Trading Economics: US stock market",
+     "url": "https://tradingeconomics.com/united-states/stock-market",
+     "date": "2026-12-31"
+    }
+   },
+   "usdjpy": {
+    "value": 162.41,
+    "date": "2026-12-30",
+    "source": {
+     "title": "Trading Economics: US stock market",
+     "url": "https://tradingeconomics.com/united-states/stock-market",
+     "date": "2026-12-31"
+    }
+   },
+   "eurusd": {
+    "value": 1.0593,
+    "date": "2026-12-30",
+    "source": {
+     "title": "Trading Economics: US stock market",
+     "url": "https://tradingeconomics.com/united-states/stock-market",
+     "date": "2026-12-31"
+    }
+   },
+   "usdtry": {
+    "value": 51.8352,
+    "date": "2026-12-31",
+    "source": {
+     "title": "Bigpara: Döviz",
+     "url": "https://bigpara.hurriyet.com.tr/doviz/",
+     "date": "2026-12-31"
+    }
+   },
+   "eurtry": {
+    "value": 54.933,
+    "date": "2026-12-31",
+    "source": {
+     "title": "Bigpara: Döviz",
+     "url": "https://bigpara.hurriyet.com.tr/doviz/",
+     "date": "2026-12-31"
+    }
+   },
+   "brent": {
+    "value": 87.32,
+    "date": "2026-12-30",
+    "source": {
+     "title": "Trading Economics: US stock market",
+     "url": "https://tradingeconomics.com/united-states/stock-market",
+     "date": "2026-12-31"
+    }
+   },
+   "sx5e": {
+    "value": 6324.6,
+    "date": "2026-12-30",
+    "source": {
+     "title": "Trading Economics: Euro area stock market",
+     "url": "https://tradingeconomics.com/euro-area/stock-market",
+     "date": "2026-12-30"
+    }
+   }
+  }
+ },
+ "final": null
+}

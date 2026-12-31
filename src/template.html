@@ -626,6 +626,7 @@ function dt(iso, lg){ if (!iso) return ""; const m = String(iso).match(/^(\d{4})
 const col = () => "inherit";
 const ok = v => typeof v === "number" && Number.isFinite(v);
 function link(s, lg){ if (!s) return ""; const t = esc(s.title || s.url || ""); return (s.url && /^https:\/\//.test(s.url)) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">${t}</a>` : t; }
+const ths = (list, nums) => list.map((h, i) => `<th${nums.includes(i) ? ' class="fcn"' : ""}>${h}</th>`).join("");
 function inAvg(f){ return !f.ref && !f.excl && isFinite(f.value); }
 function stats(a){ const v = arr(a.forecasts).filter(inAvg).map(f => +f.value).sort((x,y)=>x-y); if (!v.length) return null;
   const avg = v.reduce((t,x)=>t+x,0)/v.length, med = v.length % 2 ? v[(v.length-1)/2] : (v[v.length/2-1]+v[v.length/2])/2; return {avg, med, min:v[0], max:v[v.length-1], n:v.length}; }
@@ -679,7 +680,7 @@ function render(doc, cur, fin, lg){
       </div>
       ${bar(a, s, c, f, lg)}
       ${a.note ? `<p class="muted" style="font-size:12.5px">${esc(tx(a.note, lg))}</p>` : ""}
-      <div class="tablewrap"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${trs}</tbody></table></div>
+      <div class="tablewrap"><table><thead><tr>${ths(head, f !== null ? [2,5,6,7] : [2,5,6])}</tr></thead><tbody>${trs}</tbody></table></div>
     </section>`;
   }).join("");
   let card = `<div class="card"><h3>${t.cardTitle}</h3><p class="muted" style="font-size:13px">${t.cardWait}</p></div>`;
@@ -688,12 +689,12 @@ function render(doc, cur, fin, lg){
     for (const a of doc.assets){ const f = fv(a.key); if (f === null) continue;
       for (const r of arr(a.forecasts).filter(inAvg)){ const e = Math.abs(chg(+r.value, f)); const o = m.get(r.inst) || {inst:r.inst, n:0, sum:0}; o.n++; o.sum += e; m.set(r.inst, o); } }
     const ranked = [...m.values()].map(o => ({...o, avg:o.sum/o.n})).sort((x,y) => x.avg - y.avg);
-    card = `<div class="card"><h3>${t.cardTitle}</h3><div class="tablewrap"><table><thead><tr>${t.cardHead.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${ranked.map((o,i) => `<tr><td class="num">${i+1}</td><td><b>${esc(o.inst)}</b></td><td class="num">${o.n}</td><td class="num">${pct(o.avg, lg, false)}</td></tr>`).join("")}</tbody></table></div><p class="muted" style="font-size:12px">${t.cardNote}</p></div>`;
+    card = `<div class="card"><h3>${t.cardTitle}</h3><div class="tablewrap"><table><thead><tr>${ths(t.cardHead, [0,2,3])}</tr></thead><tbody>${ranked.map((o,i) => `<tr><td class="num">${i+1}</td><td><b>${esc(o.inst)}</b></td><td class="num">${o.n}</td><td class="num">${pct(o.avg, lg, false)}</td></tr>`).join("")}</tbody></table></div><p class="muted" style="font-size:12px">${t.cardNote}</p></div>`;
   }
   return `<div class="card fcintro"><span class="eyebrow">${t.frozen} · ${esc(tx(doc.frozenLabel, lg))}</span><h2>${esc(tx(doc.title, lg))}</h2>
       <p>${esc(tx(doc.intro, lg))}</p><p class="muted" style="font-size:12.5px">${esc(tx(doc.method, lg))}</p>
       <p class="mono muted" style="font-size:12px">${cur && cur.asOf ? esc(t.curNote(dt(cur.asOf, lg))) : esc(t.noCur)}</p></div>
-    <div class="card"><h3>${t.sumTitle}</h3><div class="tablewrap"><table><thead><tr>${t.sumHead.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>
+    <div class="card"><h3>${t.sumTitle}</h3><div class="tablewrap"><table><thead><tr>${ths(t.sumHead, [1,2,3,4,5])}</tr></thead><tbody>${rows}</tbody></table></div></div>
     ${card}${cards}`;
 }
 const CSS = `.fckv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
@@ -709,6 +710,7 @@ const CSS = `.fckv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170
 .fclg{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--muted)}
 .fclg.a{background:var(--accent)} .fclg.c{background:var(--takip)} .fclg.f{background:var(--al)} .fclg.d{background:color-mix(in srgb,var(--accent) 22%,transparent)}
 tr.fcmuted td{opacity:.62}
+th.fcn{text-align:right}
 .fccard td .small{font-size:12px;color:var(--muted);display:block;margin-top:2px}
 td.num .small{display:block;font-size:11.5px}`;
 return {render, CSS, stats};
